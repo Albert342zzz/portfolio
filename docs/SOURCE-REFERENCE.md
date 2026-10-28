@@ -1,0 +1,142 @@
+# Referensi situs lama
+
+Dokumen ini menggantikan kebutuhan membuka project Laravel lama (`D:\Projects\Portfolio`). Isinya: setiap section di situs lama dipetakan ke komponen yang harus dibuat dan ke modul `src/content/` yang sudah berisi teksnya, ditambah semua temuan dan edit konten yang terjadi saat migrasi.
+
+Project lama **jangan dihapus** sampai perbandingan konten akhir (plan §11 poin 12) selesai. Selain itu tidak perlu dibuka.
+
+---
+
+## 1. Pemetaan section → komponen → konten
+
+Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ulang.
+
+### Layout bersama (`dashboard/dashboard.blade.php` + header yang di-copy-paste ke 6 view)
+
+| Section lama                                                               | Komponen baru                         | Konten                                              | Catatan                                                                                                                |
+| -------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Header: logo, nav About Me / Works / Contact, tombol "Email Me", hamburger | `layout/Header` + `layout/MobileMenu` | `site.logo`, `site.nav`, `site.email`, `layoutCopy` | Header lama di-copy-paste identik ke 6 file; kini satu komponen. "Contact" lama scroll ke `#footer` → kini `/#contact` |
+| Footer: 4 social icon, email, telepon, LinkedIn, copyright                 | `layout/Footer` (`id="contact"`)      | `site.socials`, `site.email`, `site.phone`          | Copyright lama **"© 2023 All Rights Reserved by Canvas Inc."** → ganti "© {tahun build} Albert David"                  |
+| `#gotoTop`                                                                 | `layout/GoToTop`                      | —                                                   |                                                                                                                        |
+
+### Home (`home.blade.php`)
+
+| Baris   | Section lama                                                                       | Komponen baru                                  | Konten                                  |
+| ------- | ---------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------- |
+| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/RotatingWords`           | `homeCopy.hero`                         |
+| 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                               | `homeCopy.intro`                        |
+| 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                        | `homeCopy.showcaseTags`                 |
+| 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`             | `stats`                                 |
+| 130–200 | "What People Say About Me" + carousel 5 testimoni                                  | `sections/Testimonials` + `ui/Carousel`        | `homeCopy.testimonials`, `testimonials` |
+| 204–272 | "Latest Creative Works…" + 3 kartu project                                         | `sections/FeaturedProjects` + `ui/ProjectCard` | `homeCopy.works`, `featuredProjects`    |
+| 276–347 | "The ways I can help you" + 5 kartu service                                        | `sections/ServicesGrid`                        | `homeCopy.services`, `services`         |
+| 351–366 | "I value our relationships" + 2 logo klien                                         | `sections/ClientLogos`                         | `homeCopy.clients`, `clients`           |
+
+### About (`about.blade.php`)
+
+| Baris   | Section lama                                           | Komponen baru                                             | Konten                                                                 |
+| ------- | ------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                                     | `aboutCopy.statement` (RichText)                                       |
+| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/AboutIntro` atau `PersonalInfo` + `ui/Lightbox` | `aboutCopy.photo` — tilt dibuang                                       |
+| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                                   | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv` |
+| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                                    | `aboutCopy.skills`, `skillGroups`                                      |
+| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)                     | `homeCopy.showcaseTags`                                                |
+| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)                         | `stats`                                                                |
+| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                                        | `aboutCopy.whatIDo` — 2 gambar dibuang (foto stok)                     |
+| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ClientLogos` (pakai ulang)                      | `aboutCopy.forThem`, `clients`                                         |
+
+### Works (`works.blade.php`)
+
+| Section lama                                                           | Komponen baru                       | Konten      |
+| ---------------------------------------------------------------------- | ----------------------------------- | ----------- |
+| Heading "Latest Creative **Works** & Selected **Projects**" + paragraf | `app/works/page.tsx`                | `worksCopy` |
+| 3 kartu project dengan overlay hover                                   | `ui/ProjectCard` (sama dengan home) | `projects`  |
+
+### Detail project (`car.blade.php`, `hope.blade.php`, `car-intern.blade.php` → satu `app/works/[slug]/page.tsx`)
+
+| Section lama                                         | Komponen baru                                             | Field `Project`                                  |
+| ---------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| Page title: `<h1>` + subjudul                        | header halaman                                            | `heading`, `subtitle`                            |
+| Galeri FlexSlider                                    | `sections/ProjectGallery` + `ui/Carousel` + `ui/Lightbox` | `gallery`                                        |
+| "About this Project" + "Visit this Project"          | isi halaman                                               | `description`, `liveUrl`, label di `projectCopy` |
+| Sidebar: Created by / Completed on / Skills / Client | `sections/ProjectMeta`                                    | `createdBy`, `completedOn`, `stack`, `client`    |
+| Prev / ikon grid / Next                              | `sections/ProjectNav`                                     | `adjacentProjects(slug)`                         |
+
+Route lama → baru: `/car` → `/works/car`, `/hope` → `/works/hope`, `/car-intern` → `/works/car-intern`. `/home` dihapus (duplikat `/`).
+
+---
+
+## 2. Aset
+
+Semua file asli dari `public/asset/` (33 file). Yang lain di `public/` lama (616 MB) adalah sisa template dan tidak dibawa.
+
+| Asal (`public/asset/…`)                                                                  | Tujuan                                         | Ukuran     | Perlakuan                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | ---------------------------------------------------------------------- |
+| `me.jpg`                                                                                 | `public/images/me.jpg`                         | 1200×1800  | disalin                                                                |
+| `portfolio/logo/logo-me2x.png`                                                           | `public/images/logo/wordmark.png`              | 891×63     | margin putih dipangkas (`sharp.trim`)                                  |
+| `portfolio/logo/logo-me-square.png`                                                      | `src/app/icon.png`                             | 250×250    | disalin → favicon                                                      |
+| `portfolio/logo/logo-me-square.png`                                                      | `src/app/apple-icon.png`                       | 180×180    | di-resize                                                              |
+| `portfolio/logo/logo-me.png`                                                             | —                                              | 500×500    | **tidak dibawa**: wordmark yang sama di kanvas persegi                 |
+| `logo-car.png`                                                                           | `public/images/clients/central-asia-raya.png`  | 300×121    | disalin                                                                |
+| `logo-hope.png`                                                                          | `public/images/clients/hope-indonesia.png`     | 600×487    | di-resize dari 2159 px (522 KB → 38 KB)                                |
+| `works-icare.jpg`                                                                        | `public/images/projects/covers/car.jpg`        | 1502×1080  | disalin                                                                |
+| `works-hope.jpg`                                                                         | `public/images/projects/covers/hope.jpg`       | 1502×1080  | disalin                                                                |
+| `works-icare2.jpg`                                                                       | `public/images/projects/covers/car-intern.jpg` | 1502×1080  | disalin                                                                |
+| `portfolio/{car,hope,car-intern}/*.jpg` (17)                                             | `public/images/projects/{slug}/`               | ≤1600 px   | disalin, nama file tetap                                               |
+| `testimony/*.jpeg` (5)                                                                   | `public/images/testimonials/`                  | 100–200 px | disalin                                                                |
+| `icon-frontend-development.png`, `icon-mobile-development.png`, `icon-miscellaneous.png` | —                                              | 512×512    | **tidak dibawa**: diganti ikon lucide supaya 5 kartu service konsisten |
+
+### Catatan desain dari aset (penting untuk Fase 3, 7, 8)
+
+- **`me.jpg` adalah pas foto formal berlatar biru jenuh**, potret 2:3. Biru itu bertabrakan dengan aksen merah-oranye. Jangan dipakai sebagai latar full-bleed. Pakai sebagai kartu potret di About dengan crop yang disengaja, atau minta foto lain ke pemilik.
+- **`hope-indonesia.png` transparan dengan huruf kuning** ("INDONESIA / TRAINING CENTER"). Di latar putih kontrasnya sangat rendah. `ClientLogos` butuh latar gelap atau tinted untuk logo ini. Logo CAR (biru/merah di transparan) aman di latar putih.
+- **Wordmark adalah gambar teks** "ALBERT DAVID." huruf kapital dengan letter-spacing lebar. Alternatif yang layak dipertimbangkan di Fase 3: render sebagai teks dengan `tracking-[0.3em]` — lebih tajam di semua density dan bisa diwarnai.
+- Screenshot project berlatar terang dengan UI biru (i-CARe) atau foto ramai (Hope). Card dan galeri sebaiknya diberi border `line` tipis supaya tidak "lebur" ke latar `surface`.
+
+---
+
+## 3. Temuan dan bug di situs lama
+
+| Temuan                                                  | Lokasi                                                                                                                                        | Penanganan                                                            |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **3 foto stok orang asing** tampil sebagai foto pemilik | `demos/freelancer/images/me.jpg` (band parallax, home:92 & about:228), `about/1.jpg` & `about/2.jpg` (about:278, 281)                         | tidak dibawa                                                          |
+| Prev/next project rusak                                 | `car` kolom Next kosong; `car-intern` tanpa Previous                                                                                          | `adjacentProjects()` dengan wrap-around                               |
+| Route duplikat                                          | `/` dan `/home`                                                                                                                               | `/home` dihapus                                                       |
+| Kontainer skill `height:470px; overflow-y:scroll`       | about:101                                                                                                                                     | dihapus; jadi grid grup tag                                           |
+| Link mati `href="#"`                                    | tag `#developer`/`#programmer`; judul & panah overlay foto About; nama Client di sidebar project; ikon grid di nav project (`<div href="#">`) | tag jadi teks biasa; ikon grid → link ke `/works`; sisanya bukan link |
+| Copyright "Canvas Inc."                                 | footer                                                                                                                                        | diganti nama pemilik                                                  |
+| Counter kedua mulai dari 4                              | `data-from="4" data-to="98"`                                                                                                                  | mulai dari 0                                                          |
+| Init carousel mati                                      | `jQuery('#oc-services')` di layout, elemennya tidak ada                                                                                       | tidak relevan                                                         |
+| Semua alt placeholder                                   | `alt="Image"`, `alt="Portfoio Item"`, `alt=""`                                                                                                | ditulis ulang di `src/content/`                                       |
+| `favicon.ico` 0 byte                                    | `public/`                                                                                                                                     | diganti `src/app/icon.png`                                            |
+| Title & description identik di 7 halaman                | layout                                                                                                                                        | metadata per halaman di Fase 9                                        |
+
+---
+
+## 4. Edit konten yang sudah diterapkan
+
+Kembalikan kalau pemilik tidak setuju.
+
+| Lokasi                    | Teks lama                                                        | Teks baru                                                   | Alasan                         |
+| ------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------ |
+| `aboutCopy.whatIDo.body`  | "**At Your Company,** I specialize in creating…"                 | "I specialize in creating…"                                 | sisa placeholder template      |
+| `projects[hope].subtitle` | "Company Web **Profie**: …"                                      | "Company Web **Profile**: …"                                | typo                           |
+| `projects[hope].stack`    | "**Javacript**"                                                  | "JavaScript"                                                | typo                           |
+| `skillGroups`             | 8 bar: "Vue. js", "Angular. js", "Flutter Dart", … dengan persen | grup tanpa angka: "Vue.js", "Angular", "Flutter", "Dart", … | keputusan pemilik + typo spasi |
+| `homeCopy.works.heading`  | "Latest Creative Works,`<br>`and Selected Projects"              | tanpa `<br>`                                                | line break urusan layout       |
+| `stats[1]`                | animasi dari 4 ke 98                                             | dari 0                                                      | keanehan Canvas                |
+| footer                    | "Copyrights © 2023 All Rights Reserved by Canvas Inc."           | "© {tahun} Albert David" (diterapkan di Fase 4)             | sisa template                  |
+
+**Sengaja tidak diedit:** kelima testimoni disalin kata per kata, termasuk tata bahasa dan huruf kecilnya — itu kata-kata orang lain.
+
+---
+
+## 5. Perlu dikonfirmasi pemilik
+
+Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu keputusan:
+
+1. **Statistik basi.** "2+ Years of Experience" dan "2 Companies" — dengan "Since 2021", per 2026 itu 5+ tahun. Ada di `src/content/stats.ts`.
+2. **Tidak ada project setelah 2022.** Project terbaru tertulis "2022 \*Still being updated regularly." Kalau ada pekerjaan baru, tinggal tambah entri di `src/content/projects.ts` — halaman, sitemap, dan prev/next ikut otomatis.
+3. **Tanggal lahir dipublikasikan** ("14 September 2000" di Personal Information). Pertimbangkan dari sisi privasi; menghapusnya cukup satu baris di `src/content/personal.ts`.
+4. **Link CV Google Drive** — pastikan masih bisa diakses publik. Pertimbangkan menyimpan salinan PDF di `public/` sebagai fallback.
+5. **Foto profil** — lihat catatan `me.jpg` di §2.
+6. **Domain produksi** — belum ada. Set `NEXT_PUBLIC_SITE_URL` saat deploy.

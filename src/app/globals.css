@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — the whole visual language lives here (Tailwind v4 is CSS-first;
+ * there is no tailwind.config.js, do not add one). Every token below becomes both
+ * a CSS variable and a utility: --color-ink -> text-ink / bg-ink / border-ink.
+ *
+ * Direction: minimal, light, one accent. No dark mode — do not add a
+ * prefers-color-scheme block, a `dark` custom variant, or a second token set.
+ *
+ * Phase 1 skeleton: values are a starting point to be tuned in Phase 3.
+ */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* one neutral scale + one accent, nothing more */
+  --color-ink: oklch(0.18 0.005 265);
+  --color-ink-muted: oklch(0.52 0.008 265);
+  --color-line: oklch(0.9 0.004 265);
+  --color-surface: oklch(1 0 0);
+  --color-surface-alt: oklch(0.975 0.002 265);
+  --color-accent: oklch(0.62 0.2 32);
+  --color-accent-soft: oklch(0.96 0.03 32);
+
+  --spacing-section: 7rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem; /* sticky header offset for /#contact etc. */
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-surface;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
