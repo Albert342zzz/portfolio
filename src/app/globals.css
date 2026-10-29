@@ -7,33 +7,72 @@
  *
  * Direction: minimal, light, one accent. No dark mode — do not add a
  * prefers-color-scheme block, a `dark` custom variant, or a second token set.
- *
- * Phase 1 skeleton: values are a starting point to be tuned in Phase 3.
  */
 @theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
-  /* one neutral scale + one accent, nothing more */
-  --color-ink: oklch(0.18 0.005 265);
-  --color-ink-muted: oklch(0.52 0.008 265);
-  --color-line: oklch(0.9 0.004 265);
-  --color-surface: oklch(1 0 0);
-  --color-surface-alt: oklch(0.975 0.002 265);
-  --color-accent: oklch(0.62 0.2 32);
-  --color-accent-soft: oklch(0.96 0.03 32);
+  /*
+   * Palette. `--color-*: initial` drops Tailwind's default palette so only these
+   * tokens exist as utilities; a stray `bg-blue-500` fails to generate instead of
+   * slipping in. Contrast (WCAG 2), measured:
+   *   ink on surface 18.8 · ink-muted on surface 5.5 / on surface-alt 5.1
+   *   accent on surface 5.1 / on surface-alt 4.8 · surface on accent 5.1
+   *   accent-strong on accent-soft 5.8
+   * Keep accent text and white-on-accent at or above 4.5 if these are retuned.
+   */
+  --color-*: initial;
+  --color-ink: oklch(0.18 0.005 265); /* primary text */
+  --color-ink-muted: oklch(0.52 0.008 265); /* secondary text */
+  --color-line: oklch(0.9 0.004 265); /* hairline borders, decorative only */
+  --color-surface: oklch(1 0 0); /* page background */
+  --color-surface-alt: oklch(0.975 0.002 265); /* alternating sections, cards */
+  /* accent: links, primary button, one emphasised run per heading */
+  --color-accent: oklch(0.56 0.19 32);
+  --color-accent-strong: oklch(0.5 0.17 32); /* hover / pressed accent */
+  /* accent-soft: badge and highlight backgrounds */
+  --color-accent-soft: oklch(0.96 0.02 32);
 
-  --spacing-section: 7rem;
+  /*
+   * Fluid type for headings only; body copy stays on Tailwind's fixed scale.
+   * Each clamp mixes rem with vw so browser zoom still scales the text (WCAG 1.4.4).
+   */
+  --text-display: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  --text-lead--line-height: 1.6;
+
+  /* py-section: vertical rhythm between sections */
+  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  /* max-w-page: the one content width */
+  --container-page: 72rem;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  :root {
+    color-scheme: light; /* light-only site: keep native controls and scrollbars light */
+  }
+
   html {
     scroll-padding-top: 5rem; /* sticky header offset for /#contact etc. */
   }
 
   body {
     @apply bg-surface font-sans text-ink antialiased;
+  }
+
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  :where(p, li, blockquote) {
+    text-wrap: pretty;
   }
 
   ::selection {

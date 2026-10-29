@@ -7,10 +7,11 @@
 | 1    | Scaffold + config                                              | ✅ selesai       |
 | 2    | Aset + content layer                                           | ✅ selesai       |
 | 2b   | Serah-terima (`CLAUDE.md`, dokumen ini, `SOURCE-REFERENCE.md`) | ✅ selesai       |
-| 3    | Design system                                                  | ⏭ **berikutnya** |
-| 4–10 | Shell, primitif animasi, works, home, about, SEO, polish       | belum            |
+| 3    | Design system                                                  | ✅ selesai       |
+| 4    | Shell                                                          | ⏭ **berikutnya** |
+| 5–10 | Primitif animasi, works, home, about, SEO, polish              | belum            |
 
-Per akhir Fase 2: `typecheck`, `lint`, `build`, dan `build:static` lolos; halaman `/` masih placeholder yang menampilkan token desain.
+Per akhir Fase 3: `typecheck`, `lint`, `build`, dan `build:static` lolos; `/` adalah style guide sementara (`noindex`) yang memakai konten asli untuk menilai token, `Button`, `Card`, `SectionHeading`.
 
 ## Koreksi terhadap plan ini (ditemukan saat eksekusi Fase 1–2)
 
@@ -29,6 +30,10 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 10. **Path aset berbeda dari §2** — lihat tabel aset di `docs/SOURCE-REFERENCE.md`. `logo-me.png` (duplikat wordmark) dan 3 PNG ikon service tidak dibawa. `src/app/icon.png` 250×250 (sumbernya memang 250 px, bukan 512).
 11. **`site.url`** dibaca dari env `NEXT_PUBLIC_SITE_URL` dengan fallback `http://localhost:3000`. Set saat deploy.
 12. Helper global `PageProps<"/route">` dan `LayoutProps<"/route">` di-generate otomatis — pakai itu untuk tipe `params`.
+13. **Aksen di §1 gagal WCAG AA** (`oklch(0.62 0.2 32)` = 4.0:1 di putih) dan `accent-soft` di luar gamut sRGB. Fase 3 menggantinya: `accent` `oklch(0.56 0.19 32)` (5.1:1), `accent-strong` `oklch(0.5 0.17 32)` untuk hover, `accent-soft` `oklch(0.96 0.02 32)`. Angka kontras tercatat di komentar `@theme`. Palet default Tailwind dimatikan (`--color-*: initial`) — hanya token proyek yang ada sebagai utility.
+14. **Keyframes `word-cycle` dan CSS `Reveal` dipindah ke Fase 5**, bersama komponen yang memakainya, supaya Fase 3 tidak membawa CSS yatim.
+15. **Primitif Fase 3:** `ui/Container` (`page` | `narrow`), `ui/Button` (`Button` = `<button>`, `ButtonLink` = `next/link`; varian `primary` | `secondary` | `ghost`, ukuran `md` 44px | `lg` 52px), `ui/Card` (`tone` `alt` | `surface`), `ui/SectionHeading` (`level` 1 | 2, `id` untuk `aria-labelledby`), dan `ui/RichText` (render `RichText` content; run `{ em }` → serif italic aksen). Token tipografi fluid: `text-display`, `text-title`, `text-lead`; layout: `py-section`, `max-w-page`. Tanpa `tailwind-merge`: `className` hanya untuk tambahan layout, bukan override varian.
+16. **`next dev` meng-generate `.next/dev/types/validator.ts` dengan import tak terpakai**, sehingga `npm run typecheck` gagal (TS6133/TS6196) setelah dev server pernah jalan. File hasil `next build` (`.next/types/`) bersih. Belum diperbaiki di config — menunggu keputusan pemilik; sementara hapus `.next/dev` sebelum typecheck.
 
 ---
 
