@@ -50,7 +50,7 @@ const serviceIcons: Record<ServiceIcon, LucideIcon> = {
 
 export default function DesignSystemPage() {
   return (
-    <main className="flex-1">
+    <>
       <section aria-labelledby="ds-hero" className="py-section">
         <Container>
           <SectionHeading
@@ -163,6 +163,6 @@ export default function DesignSystemPage() {
           </ul>
         </Container>
       </section>
-    </main>
+    </>
   );
 }

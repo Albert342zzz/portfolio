@@ -13,6 +13,19 @@ export const layoutCopy = {
   emailCta: "Email Me",
   backToTop: "Back to top",
   skipToContent: "Skip to content",
+  /** Accessible names for the two <nav> landmarks and the mobile menu dialog. */
+  mainNav: "Main",
+  footerNav: "Footer",
+  menu: "Menu",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  footer: {
+    heading: "Contact",
+    phone: "Phone",
+    socials: "Social",
+    /** Rendered as "© {build year} {site.name}. {rights}" */
+    rights: "All rights reserved.",
+  },
 } as const;
 
 export const homeCopy = {

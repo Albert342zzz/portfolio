@@ -9,7 +9,7 @@ Migrasi dari situs Laravel 11 + template "Canvas" (jQuery) ke Next.js 16 statis,
 
 ## Status
 
-Fase 1 (scaffold + config), Fase 2 (aset + content layer), dan Fase 3 (design system) **selesai**. Berikutnya: **Fase 4 — shell**. Urutan fase sisanya ada di plan §12 (catatan: `/works` dikerjakan sebelum home). Pemilik ingin tiap langkah seukuran satu commit; pecah fase besar bila perlu.
+Fase 1 (scaffold + config), Fase 2 (aset + content layer), Fase 3 (design system), dan Fase 4a (header, menu mobile, footer) **selesai**. Berikutnya: **Fase 4b — nav aktif, `GoToTop`, `not-found`**. Urutan fase sisanya ada di plan §12 (catatan: `/works` dikerjakan sebelum home). Pemilik ingin tiap langkah seukuran satu commit; pecah fase besar bila perlu.
 
 ## Perintah
 

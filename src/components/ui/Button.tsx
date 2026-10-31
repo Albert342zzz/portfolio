@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 
 type Variant = "primary" | "secondary" | "ghost";
-type Size = "md" | "lg";
+type Size = "md" | "lg" | "icon";
 
 interface StyleProps {
   variant?: Variant;
@@ -23,6 +23,9 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   md: "h-11 px-5 text-sm",
   lg: "h-13 px-7 text-base",
+  // Square, for icon-only buttons; text-lg sizes the svg (1.125em) to ~20px.
+  // Icon-only buttons must carry an aria-label.
+  icon: "size-11 text-lg",
 };
 
 // No tailwind-merge: `className` is for layout additions (margins, width),
@@ -55,7 +58,7 @@ export function Button({
 
 type ButtonLinkProps = ComponentProps<typeof Link> & StyleProps;
 
-/** Navigation styled as a button. Anything that changes the URL uses this, not <Button>. */
+/** Route navigation styled as a button. Anything that changes the URL uses this, not <Button>. */
 export function ButtonLink({
   variant,
   size,
@@ -64,5 +67,25 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   return (
     <Link className={buttonClasses({ variant, size }, className)} {...props} />
+  );
+}
+
+type ButtonAnchorProps = ComponentProps<"a"> & StyleProps & { href: string };
+
+/**
+ * A plain <a> styled as a button, for hrefs that are not app routes: mailto:,
+ * tel:, and external sites. next/link is only for navigating between routes.
+ */
+export function ButtonAnchor({
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: ButtonAnchorProps) {
+  return (
+    <a className={buttonClasses({ variant, size }, className)} {...props}>
+      {children}
+    </a>
   );
 }

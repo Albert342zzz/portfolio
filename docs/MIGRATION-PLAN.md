@@ -8,10 +8,11 @@
 | 2    | Aset + content layer                                           | ✅ selesai       |
 | 2b   | Serah-terima (`CLAUDE.md`, dokumen ini, `SOURCE-REFERENCE.md`) | ✅ selesai       |
 | 3    | Design system                                                  | ✅ selesai       |
-| 4    | Shell                                                          | ⏭ **berikutnya** |
+| 4a   | Shell: Header, MobileMenu, Footer `#contact`, ikon, skip link  | ✅ selesai       |
+| 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ⏭ **berikutnya** |
 | 5–10 | Primitif animasi, works, home, about, SEO, polish              | belum            |
 
-Per akhir Fase 3: `typecheck`, `lint`, `build`, dan `build:static` lolos; `/` adalah style guide sementara (`noindex`) yang memakai konten asli untuk menilai token, `Button`, `Card`, `SectionHeading`.
+Per akhir Fase 4a: `typecheck`, `lint`, `build`, dan `build:static` lolos; semua route sudah dibungkus header + footer. `/` masih style guide sementara (`noindex`). Link nav ke `/about` dan `/works` masih 404 sampai Fase 6/8.
 
 ## Koreksi terhadap plan ini (ditemukan saat eksekusi Fase 1–2)
 
@@ -34,6 +35,12 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 14. **Keyframes `word-cycle` dan CSS `Reveal` dipindah ke Fase 5**, bersama komponen yang memakainya, supaya Fase 3 tidak membawa CSS yatim.
 15. **Primitif Fase 3:** `ui/Container` (`page` | `narrow`), `ui/Button` (`Button` = `<button>`, `ButtonLink` = `next/link`; varian `primary` | `secondary` | `ghost`, ukuran `md` 44px | `lg` 52px), `ui/Card` (`tone` `alt` | `surface`), `ui/SectionHeading` (`level` 1 | 2, `id` untuk `aria-labelledby`), dan `ui/RichText` (render `RichText` content; run `{ em }` → serif italic aksen). Token tipografi fluid: `text-display`, `text-title`, `text-lead`; layout: `py-section`, `max-w-page`. Tanpa `tailwind-merge`: `className` hanya untuk tambahan layout, bukan override varian.
 16. **`next dev` meng-generate `.next/dev/types/validator.ts` dengan import tak terpakai**, sehingga `npm run typecheck` gagal (TS6133/TS6196) setelah dev server pernah jalan. File hasil `next build` (`.next/types/`) bersih. Belum diperbaiki di config — menunggu keputusan pemilik; sementara hapus `.next/dev` sebelum typecheck.
+17. **Fase 4 dipecah 4a/4b** supaya tiap langkah seukuran satu commit.
+18. **`MobileMenu` memakai native `<dialog>` + `showModal()`**, bukan focus trap tulisan sendiri (§5 menyebut "focus trap, Escape, body scroll lock"): browser sudah memberi focus trap, Escape, background inert, dan fokus kembali ke pemicu. Scroll lock = `html:has(dialog:modal) { overflow: hidden }` di `globals.css` (dipakai ulang oleh Lightbox). Dialog ditutup otomatis saat viewport melewati `md`. Tanpa JS, nav di footer jadi fallback mobile.
+19. **`<main id="main">` tinggal di `layout.tsx`**, bukan di tiap `page.tsx`; halaman mengembalikan section saja. Skip link menunjuk `#main`.
+20. **Wordmark dirender sebagai teks** (`layout/Wordmark`, `site.name` + titik aksen), bukan `wordmark.png`. `site.logo` tetap ada untuk OG/JSON-LD di Fase 9.
+21. **`ui/Button` punya tiga ekspor:** `Button` (`<button>`), `ButtonLink` (`next/link`, hanya route internal), `ButtonAnchor` (`<a>` untuk `mailto:`, `tel:`, situs eksternal — sesuai docs Next, `<Link>` hanya untuk navigasi antar-route). Ukuran baru `icon` (44×44, wajib `aria-label`).
+22. **Link sosial dibuka di tab yang sama** (tanpa `target="_blank"`), supaya tidak ada perpindahan konteks tanpa peringatan. Telepon di footer memakai `tel:`; WhatsApp tetap lewat link sosial.
 
 ---
 
