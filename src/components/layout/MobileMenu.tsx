@@ -1,11 +1,11 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Button, ButtonAnchor } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import type { NavItem } from "@/content/types";
+import { NavLink } from "./NavLink";
 import { Wordmark } from "./Wordmark";
 
 interface MobileMenuProps {
@@ -74,13 +74,13 @@ export function MobileMenu({ nav, email, labels }: MobileMenuProps) {
             <ul className="flex flex-col">
               {nav.map((item) => (
                 <li key={item.href} className="border-b border-line">
-                  <Link
+                  <NavLink
                     href={item.href}
                     onClick={close}
-                    className="block py-5 text-title font-medium transition-colors hover:text-accent"
+                    className="block py-5 text-title font-medium transition-colors hover:text-accent aria-[current=page]:text-accent"
                   >
                     {item.label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>

@@ -9,10 +9,11 @@
 | 2b   | Serah-terima (`CLAUDE.md`, dokumen ini, `SOURCE-REFERENCE.md`) | ✅ selesai       |
 | 3    | Design system                                                  | ✅ selesai       |
 | 4a   | Shell: Header, MobileMenu, Footer `#contact`, ikon, skip link  | ✅ selesai       |
-| 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ⏭ **berikutnya** |
-| 5–10 | Primitif animasi, works, home, about, SEO, polish              | belum            |
+| 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ✅ selesai       |
+| 5    | Primitif animasi                                               | ⏭ **berikutnya** |
+| 6–10 | Works, home, about, SEO, polish                                | belum            |
 
-Per akhir Fase 4a: `typecheck`, `lint`, `build`, dan `build:static` lolos; semua route sudah dibungkus header + footer. `/` masih style guide sementara (`noindex`). Link nav ke `/about` dan `/works` masih 404 sampai Fase 6/8.
+Per akhir Fase 4b: `typecheck`, `lint`, `build`, dan `build:static` lolos; shell lengkap (header, menu mobile, footer, back-to-top, 404). `/` masih style guide sementara (`noindex`). Link nav ke `/about` dan `/works` masih mendarat di 404 sampai Fase 6/8.
 
 ## Koreksi terhadap plan ini (ditemukan saat eksekusi Fase 1–2)
 
@@ -41,6 +42,9 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 20. **Wordmark dirender sebagai teks** (`layout/Wordmark`, `site.name` + titik aksen), bukan `wordmark.png`. `site.logo` tetap ada untuk OG/JSON-LD di Fase 9.
 21. **`ui/Button` punya tiga ekspor:** `Button` (`<button>`), `ButtonLink` (`next/link`, hanya route internal), `ButtonAnchor` (`<a>` untuk `mailto:`, `tel:`, situs eksternal — sesuai docs Next, `<Link>` hanya untuk navigasi antar-route). Ukuran baru `icon` (44×44, wajib `aria-label`).
 22. **Link sosial dibuka di tab yang sama** (tanpa `target="_blank"`), supaya tidak ada perpindahan konteks tanpa peringatan. Telepon di footer memakai `tel:`; WhatsApp tetap lewat link sosial.
+23. **Nav aktif = `layout/NavLink`** (client leaf, `usePathname`), dipakai header, menu mobile, dan footer. Menandai `aria-current="page"` **hanya pada kecocokan persis** (trailing slash dinormalisasi; link `#hash` tidak pernah aktif). Prefix match (`/works/car` → "Works") sengaja tidak dipakai: di static host, `404.html` yang diprerender untuk path lain akan bentrok saat hydrate di URL `/works/…` tak dikenal. Atribut sudah ada di HTML statis (terverifikasi di `out/about/index.html` dengan halaman uji sementara). Gaya: varian `aria-[current=page]:`.
+24. **`GoToTop` adalah link `href="#top"`** (target `<body id="top">`), bukan `scrollTo()` di tombol (§6): browser ikut memindahkan titik awal fokus keyboard ke atas, dan smooth scroll datang dari CSS yang sudah dimatikan untuk reduced motion. Visibilitas lewat `useSyncExternalStore` (re-render hanya saat melewati 600px); saat tersembunyi wrapper-nya `inert`. Tanpa JS tombol tidak tampil — enhancement murni. Efek samping: URL mendapat `#top`.
+25. **`not-found.tsx`** memakai `notFoundCopy` (copy baru, situs lama tak punya 404). `noindex` disuntik otomatis oleh Next; static export menghasilkan `out/404.html`.
 
 ---
 

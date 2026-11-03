@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
+import { GoToTop } from "@/components/layout/GoToTop";
 import { Header } from "@/components/layout/Header";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
@@ -36,7 +37,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      {/* id="top" is the GoToTop link target. */}
+      <body id="top" className="flex min-h-dvh flex-col">
         <a
           href="#main"
           className="sr-only rounded-full bg-ink px-5 py-3 text-sm font-medium text-surface focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <GoToTop label={layoutCopy.backToTop} />
       </body>
     </html>
   );

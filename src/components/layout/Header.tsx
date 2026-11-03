@@ -4,9 +4,10 @@ import { Container } from "@/components/ui/Container";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
 import { MobileMenu } from "./MobileMenu";
+import { NavLink } from "./NavLink";
 import { Wordmark } from "./Wordmark";
 
-/** Sticky site header. Server-rendered; only the mobile menu ships JS. */
+/** Sticky site header. Server-rendered; only the nav links and mobile menu ship JS. */
 export function Header() {
   const email = { href: `mailto:${site.email}`, label: layoutCopy.emailCta };
 
@@ -21,12 +22,12 @@ export function Header() {
           <ul className="flex items-center gap-8">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <Link
+                <NavLink
                   href={item.href}
-                  className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+                  className="text-sm font-medium text-ink-muted decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
                 >
                   {item.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>

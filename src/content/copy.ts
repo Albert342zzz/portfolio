@@ -28,6 +28,15 @@ export const layoutCopy = {
   },
 } as const;
 
+/** app/not-found.tsx: unknown URLs and notFound() calls. New copy; the old site had no 404 page. */
+export const notFoundCopy = {
+  title: "Page not found",
+  eyebrow: "404",
+  heading: ["This page ", { em: "doesn't exist." }] satisfies RichText,
+  body: "The link may be broken, or the page may have moved.",
+  home: { label: "Back to home", href: "/" },
+} as const;
+
 export const homeCopy = {
   hero: {
     eyebrow: "Hi, I'm Albert. I'm Experienced as a",

@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { socialIcons } from "@/components/icons";
 import { ButtonAnchor } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
+import { NavLink } from "./NavLink";
 
 const labelClass =
   "text-sm font-medium tracking-widest text-ink-muted uppercase";
@@ -74,12 +74,12 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {site.nav.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <NavLink
                     href={item.href}
-                    className="transition-colors hover:text-ink"
+                    className="transition-colors hover:text-ink aria-[current=page]:text-ink"
                   >
                     {item.label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
