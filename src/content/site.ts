@@ -6,6 +6,8 @@ export const site: SiteConfig = {
   description:
     "Albert David is a full stack developer based in Yogyakarta, Indonesia, building web and mobile applications with Flutter, Java Spring Boot, Laravel and Angular.",
   location: "Yogyakarta, Indonesia",
+  address: { locality: "Yogyakarta", countryCode: "ID" },
+  alumniOf: "Atma Jaya Yogyakarta University",
   since: 2021,
   email: "albertdavidmulyadi@gmail.com",
   phone: {

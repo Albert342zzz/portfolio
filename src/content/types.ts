@@ -36,6 +36,10 @@ export interface SiteConfig {
   /** Default meta description. */
   description: string;
   location: string;
+  /** Structured parts of `location`, for JSON-LD (ISO 3166-1 alpha-2 country). */
+  address: { locality: string; countryCode: string };
+  /** University, for JSON-LD `alumniOf`. */
+  alumniOf: string;
   /** Year the career started; the old copy says "Since 2021". */
   since: number;
   email: string;
@@ -108,5 +112,7 @@ export interface PersonalInfoItem {
 export interface Client {
   name: string;
   logo: ImageAsset;
+  /** Tile colour the logo needs to stay legible (light lettering needs `dark`). */
+  backdrop: "light" | "dark";
   url?: string;
 }

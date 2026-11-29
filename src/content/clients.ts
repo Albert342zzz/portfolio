@@ -9,17 +9,18 @@ export const clients: Client[] = [
       width: 300,
       height: 121,
     },
+    backdrop: "light",
   },
   {
     name: "Hope Indonesia Training Center",
-    // Transparent PNG with yellow lettering: low contrast on a white surface.
-    // Needs a dark or tinted backdrop in ClientLogos.
     logo: {
       src: "/images/clients/hope-indonesia.png",
       alt: "Hope Indonesia Training Center",
       width: 600,
       height: 487,
     },
+    // Transparent PNG with yellow lettering: unreadable on a white surface.
+    backdrop: "dark",
     url: "https://hopeindonesiatc.com/",
   },
 ];

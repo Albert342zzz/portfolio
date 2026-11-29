@@ -9,13 +9,13 @@ Migrasi dari situs Laravel 11 + template "Canvas" (jQuery) ke Next.js 16 statis,
 
 ## Status
 
-Fase 1 (scaffold + config), Fase 2 (aset + content layer), Fase 3 (design system), dan Fase 4 (shell: header, menu mobile, footer, nav aktif, back-to-top, 404) **selesai**. Berikutnya: **Fase 5 — primitif animasi**. Urutan fase sisanya ada di plan §12 (catatan: `/works` dikerjakan sebelum home). Pemilik ingin tiap langkah seukuran satu commit; pecah fase besar bila perlu.
+Semua fase plan (1–10) **selesai**: home, about, works, detail project, 404, SEO. Sisa pekerjaan adalah pengecekan manual (keyboard, screen reader, Lighthouse, perbandingan konten dengan situs lama) dan konten yang perlu dikonfirmasi pemilik (`docs/SOURCE-REFERENCE.md` §5). Pemilik ingin tiap langkah seukuran satu commit; pecah pekerjaan besar bila perlu.
 
 ## Perintah
 
 ```bash
 npm run dev            # dev server
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # next typegen && tsc --noEmit
 npm run lint           # eslint (next lint sudah tidak ada di Next 16)
 npm run format         # prettier + urutan kelas Tailwind
 npm run build          # build untuk host Node / Vercel

@@ -12,7 +12,7 @@ interface StyleProps {
 
 // Heights keep every button at or above the 44px touch target.
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-200 ease-out-expo disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:size-[1.125em] [&_svg]:shrink-0";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-200 ease-out-expo disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 [&_svg]:size-[1.125em] [&_svg]:shrink-0";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-surface hover:bg-accent-strong",

@@ -2,18 +2,24 @@
 
 ## Status
 
-| Fase | Isi                                                            | Status           |
-| ---- | -------------------------------------------------------------- | ---------------- |
-| 1    | Scaffold + config                                              | ✅ selesai       |
-| 2    | Aset + content layer                                           | ✅ selesai       |
-| 2b   | Serah-terima (`CLAUDE.md`, dokumen ini, `SOURCE-REFERENCE.md`) | ✅ selesai       |
-| 3    | Design system                                                  | ✅ selesai       |
-| 4a   | Shell: Header, MobileMenu, Footer `#contact`, ikon, skip link  | ✅ selesai       |
-| 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ✅ selesai       |
-| 5    | Primitif animasi                                               | ⏭ **berikutnya** |
-| 6–10 | Works, home, about, SEO, polish                                | belum            |
+| Fase | Isi                                                            | Status     |
+| ---- | -------------------------------------------------------------- | ---------- |
+| 1    | Scaffold + config                                              | ✅ selesai |
+| 2    | Aset + content layer                                           | ✅ selesai |
+| 2b   | Serah-terima (`CLAUDE.md`, dokumen ini, `SOURCE-REFERENCE.md`) | ✅ selesai |
+| 3    | Design system                                                  | ✅ selesai |
+| 4a   | Shell: Header, MobileMenu, Footer `#contact`, ikon, skip link  | ✅ selesai |
+| 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ✅ selesai |
+| 5    | Primitif animasi (`Reveal`, `Counter`, `WordReveal`)           | ✅ selesai |
+| 6    | Works index + project detail                                   | ✅ selesai |
+| 7    | Home                                                           | ✅ selesai |
+| 8    | About                                                          | ✅ selesai |
+| 9    | SEO                                                            | ✅ selesai |
+| 10   | Polish + gate                                                  | ✅ selesai |
 
-Per akhir Fase 4b: `typecheck`, `lint`, `build`, dan `build:static` lolos; shell lengkap (header, menu mobile, footer, back-to-top, 404). `/` masih style guide sementara (`noindex`). Link nav ke `/about` dan `/works` masih mendarat di 404 sampai Fase 6/8.
+Per akhir Fase 10: `typecheck`, `lint`, `format:check`, `build`, dan `build:static` lolos di Next 16.4.6; `npm audit --omit=dev` 0 kerentanan. Semua route `○`/`●` statis: `/`, `/about`, `/works`, `/works/{car,hope,car-intern}`, `/sitemap.xml`, `/robots.txt`, dua `opengraph-image`, `404`. Diverifikasi di HTML export: satu `<h1>` per halaman, semua `<img>` punya `alt` + `width`/`height`, canonical + sitemap sama-sama ber-trailing-slash di static export, JSON-LD `Person` valid, nilai counter/testimoni ada di HTML tanpa JS. Screenshot headless Edge (desktop 1280 dan iframe 320/375) tanpa overflow horizontal.
+
+**Yang belum bisa diverifikasi otomatis — cek manual:** navigasi keyboard penuh (menu mobile, carousel, lightbox, fokus kembali ke pemicu), NVDA, Lighthouse di build produksi, dan perbandingan konten akhir dengan situs Laravel (§11 poin 4, 5, 6, 12).
 
 ## Koreksi terhadap plan ini (ditemukan saat eksekusi Fase 1–2)
 
@@ -45,6 +51,20 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 23. **Nav aktif = `layout/NavLink`** (client leaf, `usePathname`), dipakai header, menu mobile, dan footer. Menandai `aria-current="page"` **hanya pada kecocokan persis** (trailing slash dinormalisasi; link `#hash` tidak pernah aktif). Prefix match (`/works/car` → "Works") sengaja tidak dipakai: di static host, `404.html` yang diprerender untuk path lain akan bentrok saat hydrate di URL `/works/…` tak dikenal. Atribut sudah ada di HTML statis (terverifikasi di `out/about/index.html` dengan halaman uji sementara). Gaya: varian `aria-[current=page]:`.
 24. **`GoToTop` adalah link `href="#top"`** (target `<body id="top">`), bukan `scrollTo()` di tombol (§6): browser ikut memindahkan titik awal fokus keyboard ke atas, dan smooth scroll datang dari CSS yang sudah dimatikan untuk reduced motion. Visibilitas lewat `useSyncExternalStore` (re-render hanya saat melewati 600px); saat tersembunyi wrapper-nya `inert`. Tanpa JS tombol tidak tampil — enhancement murni. Efek samping: URL mendapat `#top`.
 25. **`not-found.tsx`** memakai `notFoundCopy` (copy baru, situs lama tak punya 404). `noindex` disuntik otomatis oleh Next; static export menghasilkan `out/404.html`.
+26. **`RotatingWords` diganti `ui/WordReveal`**: dua kata hero muncul berurutan **sekali** (CSS murni, Server Component), tidak berputar terus. Gerak otomatis tanpa henti >5 detik butuh kontrol pause (WCAG 2.2.2). Keyframes `word-in` di `@theme`; blok reduced-motion global kini juga menolkan `animation-delay`/`transition-delay`.
+27. **`Reveal` dan `Counter` tidak memakai hook** (`useInView`/`useCountUp`/`usePrefersReducedMotion` di §5–6 tidak dibuat): cukup tiga fungsi di `lib/motion.ts`. Elemen hanya disembunyikan **setelah hydrate dan bila mulai di bawah lipatan** (`data-reveal="hidden"`), CSS-nya dibatasi `@media screen and (prefers-reduced-motion: no-preference)` — jadi JS mati, cetak, reduced motion, dan konten di atas lipatan selalu terlihat tanpa kedip. `Counter` menulis `Text.data` langsung per frame (nol re-render), nilai akhir di HTML server + salinan `sr-only`.
+28. **Carousel**: tanpa dot dan tanpa strip thumbnail (§6). Tombol prev/next memakai `aria-disabled` (bukan `disabled`) di ujung supaya fokus keyboard tidak hilang. Track tidak diberi `tabIndex` (jsx-a11y `no-noninteractive-tabindex`); keyboard lewat tombol, dan Chrome 130+/Firefox sudah membuat scroller bisa difokus sendiri.
+29. **Galeri = `ui/Gallery`** (Carousel + lightbox `<dialog>` dalam satu leaf client), bukan `ProjectGallery` server + `Lightbox` terpisah, karena slide dan dialog berbagi state indeks. Panah kiri/kanan berpindah gambar; caption `aria-live`.
+30. **Foto About tanpa lightbox** (§2 menyebut "foto + Lightbox"): satu potret cukup ditampilkan sebagai kartu 4:5.
+31. **`ShowcaseBand`** tipografis di latar `surface-alt` (tetap terang), dengan drift horizontal `animation-timeline: view()` di dalam `@supports` + no-preference. Token `text-mega`.
+32. **`Client.backdrop`** (`light` | `dark`) ditambahkan ke content type: logo Hope kuning butuh tile gelap.
+33. **`site.address` dan `site.alumniOf`** ditambahkan untuk JSON-LD (bukan di-hardcode di `lib/jsonld.ts`). `sameAs` hanya LinkedIn + GitHub.
+34. **Metadata halaman lewat `lib/metadata.ts` → `pageMetadata()`**: canonical + blok Open Graph/Twitter lengkap per halaman (Next menggabung metadata secara dangkal; `openGraph` halaman menggantikan milik layout seluruhnya). Tanpa `title` → key dihilangkan agar default layout dipakai (`title: undefined` justru menghapus `<title>` — bug ini sempat terjadi di home).
+35. **Metadata route (`robots.ts`, `sitemap.ts`, kedua `opengraph-image.tsx`) wajib `export const dynamic = "force-static"`** untuk `output: "export"`. Sitemap tanpa `lastModified` (tidak ada tanggal jujur per halaman) dan menambah trailing slash saat `NEXT_STATIC_EXPORT=1` agar cocok dengan canonical.
+36. **OG image di static export tidak berekstensi** (`out/opengraph-image`). PNG valid, tapi host yang menentukan `Content-Type` dari ekstensi (GitHub Pages) akan menyajikannya sebagai `octet-stream`. Dicatat di README; aman di Vercel/host Node. Warna OG di `lib/og.tsx` adalah padanan hex token (Satori tidak membaca `oklch`).
+37. **Next 16.4.3 → 16.4.6** (`next` + `eslint-config-next`, exact). 16.4.3 kena advisory moderate (GHSA-mfr8-8qww-v76h dkk., dikonfirmasi `npm audit`) dan `next build` menolak jalan (`SecurityFatalError`). `postinstall` `unrs-resolver` diblokir `allowScripts` npm; lint tetap jalan tanpanya, jadi tidak diizinkan.
+38. **`typecheck` = `next typegen && tsc --noEmit`**, supaya tipe `PageProps<"/works/[slug]">` tersedia tanpa build. Masalah `.next/dev` (koreksi 16) tetap ada setelah `next dev`.
+39. **Target First Load JS < 100 kB (§11 poin 3) tidak realistis**: baseline React 19 + runtime Next App Router ≈ 175 kB gzip (sama di halaman 404 yang kosong). Kode proyek sendiri ≈ 7 kB per halaman + ≈ 14 kB bersama di layout. Total ≈ 186 kB gzip per halaman.
 
 ---
 

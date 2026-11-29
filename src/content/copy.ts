@@ -40,7 +40,10 @@ export const notFoundCopy = {
 export const homeCopy = {
   hero: {
     eyebrow: "Hi, I'm Albert. I'm Experienced as a",
-    /** Cycled by RotatingWords; the old site animated these two words. */
+    /**
+     * The old site cycled these two words endlessly; WordReveal now brings them
+     * in once, in order (endless motion would need a pause control, WCAG 2.2.2).
+     */
     rotatingWords: ["Full Stack", "Developer"],
     body: "With a solid background in both front-end and back-end development, I have successfully delivered numerous web and mobile applications tailored to meet diverse business needs. My expertise in various programming languages and frameworks ensures that I can build scalable, efficient, and user-friendly solutions.",
     primaryCta: { label: "View my Works", href: "/works" },
@@ -57,6 +60,8 @@ export const homeCopy = {
   showcaseTags: ["#developer", "#programmer"],
   testimonials: {
     heading: "What People Say About Me",
+    /** Accessible name of the carousel list. */
+    listLabel: "Testimonials",
   },
   works: {
     heading: "Latest Creative Works, and Selected Projects",
@@ -74,6 +79,10 @@ export const homeCopy = {
 } as const;
 
 export const aboutCopy = {
+  /** Page <h1> and nav label; the old About page had no visible title. */
+  title: "About Me",
+  metaDescription:
+    "About Albert David: Informatics graduate and full stack developer in Yogyakarta, Indonesia. Skills, background, and the companies he has worked with.",
   statement: [
     "A ",
     { em: "2022" },
@@ -120,6 +129,9 @@ export const aboutCopy = {
 } as const;
 
 export const worksCopy = {
+  title: "Works",
+  metaDescription:
+    "Selected projects by Albert David: the i-CARe web and mobile apps for Central Asia Raya and a company profile site for Hope Indonesia Training Center.",
   heading: [
     "Latest Creative ",
     { em: "Works" },
@@ -140,4 +152,19 @@ export const projectCopy = {
   prev: "Previous Project",
   next: "Next Project",
   backToAll: "All Works",
+  /** Accessible name of the prev/next nav at the foot of a project page. */
+  navLabel: "More projects",
+  gallery: "Gallery",
+  /** Accessible name of the screenshot carousel. */
+  galleryLabel: "Project screenshots",
+} as const;
+
+/** Labels for the interactive ui/ leaves (Carousel, Gallery lightbox). */
+export const uiCopy = {
+  previous: "Previous",
+  next: "Next",
+  close: "Close",
+  /** Prefixed to an image's alt on the button that opens it full size. */
+  enlarge: "View full size",
+  imageViewer: "Image viewer",
 } as const;

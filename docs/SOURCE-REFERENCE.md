@@ -20,29 +20,29 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 ### Home (`home.blade.php`)
 
-| Baris   | Section lama                                                                       | Komponen baru                                  | Konten                                  |
-| ------- | ---------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------- |
-| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/RotatingWords`           | `homeCopy.hero`                         |
-| 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                               | `homeCopy.intro`                        |
-| 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                        | `homeCopy.showcaseTags`                 |
-| 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`             | `stats`                                 |
-| 130–200 | "What People Say About Me" + carousel 5 testimoni                                  | `sections/Testimonials` + `ui/Carousel`        | `homeCopy.testimonials`, `testimonials` |
-| 204–272 | "Latest Creative Works…" + 3 kartu project                                         | `sections/FeaturedProjects` + `ui/ProjectCard` | `homeCopy.works`, `featuredProjects`    |
-| 276–347 | "The ways I can help you" + 5 kartu service                                        | `sections/ServicesGrid`                        | `homeCopy.services`, `services`         |
-| 351–366 | "I value our relationships" + 2 logo klien                                         | `sections/ClientLogos`                         | `homeCopy.clients`, `clients`           |
+| Baris   | Section lama                                                                       | Komponen baru                                    | Konten                                  |
+| ------- | ---------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
+| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/WordReveal` (sekali jalan) | `homeCopy.hero`                         |
+| 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                                 | `homeCopy.intro`                        |
+| 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                          | `homeCopy.showcaseTags`                 |
+| 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`               | `stats`                                 |
+| 130–200 | "What People Say About Me" + carousel 5 testimoni                                  | `sections/Testimonials` + `ui/Carousel`          | `homeCopy.testimonials`, `testimonials` |
+| 204–272 | "Latest Creative Works…" + 3 kartu project                                         | `sections/FeaturedProjects` + `ui/ProjectCard`   | `homeCopy.works`, `featuredProjects`    |
+| 276–347 | "The ways I can help you" + 5 kartu service                                        | `sections/ServicesGrid`                          | `homeCopy.services`, `services`         |
+| 351–366 | "I value our relationships" + 2 logo klien                                         | `sections/ClientLogos`                           | `homeCopy.clients`, `clients`           |
 
 ### About (`about.blade.php`)
 
-| Baris   | Section lama                                           | Komponen baru                                             | Konten                                                                 |
-| ------- | ------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                                     | `aboutCopy.statement` (RichText)                                       |
-| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/AboutIntro` atau `PersonalInfo` + `ui/Lightbox` | `aboutCopy.photo` — tilt dibuang                                       |
-| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                                   | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv` |
-| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                                    | `aboutCopy.skills`, `skillGroups`                                      |
-| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)                     | `homeCopy.showcaseTags`                                                |
-| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)                         | `stats`                                                                |
-| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                                        | `aboutCopy.whatIDo` — 2 gambar dibuang (foto stok)                     |
-| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ClientLogos` (pakai ulang)                      | `aboutCopy.forThem`, `clients`                                         |
+| Baris   | Section lama                                           | Komponen baru                          | Konten                                                                 |
+| ------- | ------------------------------------------------------ | -------------------------------------- | ---------------------------------------------------------------------- |
+| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                  | `aboutCopy.statement` (RichText)                                       |
+| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/AboutIntro` (tanpa lightbox) | `aboutCopy.photo` — tilt dibuang                                       |
+| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv` |
+| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                 | `aboutCopy.skills`, `skillGroups`                                      |
+| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)  | `homeCopy.showcaseTags`                                                |
+| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)      | `stats`                                                                |
+| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                     | `aboutCopy.whatIDo` — 2 gambar dibuang (foto stok)                     |
+| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ClientLogos` (pakai ulang)   | `aboutCopy.forThem`, `clients`                                         |
 
 ### Works (`works.blade.php`)
 
@@ -53,13 +53,13 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 ### Detail project (`car.blade.php`, `hope.blade.php`, `car-intern.blade.php` → satu `app/works/[slug]/page.tsx`)
 
-| Section lama                                         | Komponen baru                                             | Field `Project`                                  |
-| ---------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------ |
-| Page title: `<h1>` + subjudul                        | header halaman                                            | `heading`, `subtitle`                            |
-| Galeri FlexSlider                                    | `sections/ProjectGallery` + `ui/Carousel` + `ui/Lightbox` | `gallery`                                        |
-| "About this Project" + "Visit this Project"          | isi halaman                                               | `description`, `liveUrl`, label di `projectCopy` |
-| Sidebar: Created by / Completed on / Skills / Client | `sections/ProjectMeta`                                    | `createdBy`, `completedOn`, `stack`, `client`    |
-| Prev / ikon grid / Next                              | `sections/ProjectNav`                                     | `adjacentProjects(slug)`                         |
+| Section lama                                         | Komponen baru                                                    | Field `Project`                                  |
+| ---------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------ |
+| Page title: `<h1>` + subjudul                        | header halaman                                                   | `heading`, `subtitle`                            |
+| Galeri FlexSlider                                    | `sections/ProjectGallery` + `ui/Gallery` (Carousel + `<dialog>`) | `gallery`                                        |
+| "About this Project" + "Visit this Project"          | isi halaman                                                      | `description`, `liveUrl`, label di `projectCopy` |
+| Sidebar: Created by / Completed on / Skills / Client | `sections/ProjectMeta`                                           | `createdBy`, `completedOn`, `stack`, `client`    |
+| Prev / ikon grid / Next                              | `sections/ProjectNav`                                            | `adjacentProjects(slug)`                         |
 
 Route lama → baru: `/car` → `/works/car`, `/hope` → `/works/hope`, `/car-intern` → `/works/car-intern`. `/home` dihapus (duplikat `/`).
 

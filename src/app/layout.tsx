@@ -5,6 +5,8 @@ import { GoToTop } from "@/components/layout/GoToTop";
 import { Header } from "@/components/layout/Header";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
+import { skillGroups } from "@/content/skills";
+import { personJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 const sans = Geist({
@@ -21,8 +23,8 @@ const display = Instrument_Serif({
   display: "swap",
 });
 
-// Phase 1: base metadata only. Per-page metadata, OG images, sitemap and JSON-LD
-// are Phase 9.
+// Site-wide defaults. Pages override title/description/canonical/openGraph via
+// lib/metadata.ts; the OG image comes from app/opengraph-image.tsx.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -30,8 +32,15 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: site.description,
-  authors: [{ name: site.name }],
+  keywords: [site.role, ...skillGroups.flatMap((group) => group.items)],
+  authors: [{ name: site.name, url: "/" }],
   creator: site.name,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.name,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -51,6 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <GoToTop label={layoutCopy.backToTop} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd()) }}
+        />
       </body>
     </html>
   );
