@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Heebo, PT_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { GoToTop } from "@/components/layout/GoToTop";
 import { Header } from "@/components/layout/Header";
@@ -9,14 +9,16 @@ import { skillGroups } from "@/content/skills";
 import { personJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
-const sans = Geist({
-  variable: "--font-geist",
+// The old site's pair: Heebo for everything, PT Serif for quotes and emphasis.
+// Heebo is a variable font, so every weight from 100 to 900 comes in one file.
+const sans = Heebo({
+  variable: "--font-heebo",
   subsets: ["latin"],
   display: "swap",
 });
 
-const display = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const serif = PT_Serif({
+  variable: "--font-pt-serif",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       {/* id="top" is the GoToTop link target. */}
       <body id="top" className="flex min-h-dvh flex-col">
         <a

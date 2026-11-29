@@ -20,8 +20,9 @@ export const layoutCopy = {
   openMenu: "Open menu",
   closeMenu: "Close menu",
   footer: {
+    /** Visually hidden heading of the footer (the /#contact target). */
     heading: "Contact",
-    phone: "Phone",
+    /** Accessible name of the social icon list. */
     socials: "Social",
     /** Rendered as "© {build year} {site.name}. {rights}" */
     rights: "All rights reserved.",
@@ -62,6 +63,8 @@ export const homeCopy = {
     heading: "What People Say About Me",
     /** Accessible name of the carousel list. */
     listLabel: "Testimonials",
+    /** Dot buttons: "Show testimonial 1", "Show testimonial 2", … */
+    goTo: "Show testimonial",
   },
   works: {
     heading: "Latest Creative Works, and Selected Projects",

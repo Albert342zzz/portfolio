@@ -1,20 +1,23 @@
-import { socialIcons } from "@/components/icons";
-import { ButtonAnchor } from "@/components/ui/Button";
+import { Mail, Phone } from "lucide-react";
+import { LinkedInIcon, socialIcons } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
 import { NavLink } from "./NavLink";
 
-const labelClass =
-  "text-sm font-medium tracking-widest text-ink-muted uppercase";
+const linkClass = "transition-colors hover:text-surface";
 
 /**
- * Site footer and the `/#contact` target. Also repeats the main nav, which is
- * the mobile fallback when JS (and so the menu dialog) is unavailable.
+ * Site footer and the `/#contact` target, after the old dark copyright bar:
+ * copyright left; social icons and an email · phone · LinkedIn line right. The
+ * small nav under the copyright is new: it is the mobile fallback when JS (and
+ * so the menu dialog) is unavailable. Focus rings switch to white here, since
+ * the accent ring is too dark on this background.
  */
 export function Footer() {
   const { footer } = layoutCopy;
   const [emailUser, emailDomain] = site.email.split("@");
+  const linkedIn = site.socials.find((social) => social.icon === "linkedin");
   // Evaluated at build time for static pages, so server and client always agree.
   const year = new Date().getFullYear();
 
@@ -22,61 +25,23 @@ export function Footer() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-line bg-surface-alt"
+      className="border-t-[5px] border-surface/15 bg-night text-sm text-surface/65 [&_a:focus-visible]:outline-surface"
     >
-      <Container className="pt-section pb-10">
-        <h2 id="contact-heading" className={labelClass}>
-          {footer.heading}
-        </h2>
-        <a
-          href={`mailto:${site.email}`}
-          className="mt-4 inline-block text-2xl font-medium tracking-tight transition-colors hover:text-accent sm:text-title"
-        >
-          {/* <wbr> lets narrow screens break after the @ without copying a stray character. */}
-          {emailUser}
-          <wbr />@{emailDomain}
-        </a>
-
-        <div className="mt-16 grid gap-10 sm:grid-cols-3">
-          <div>
-            <h3 className={labelClass}>{footer.phone}</h3>
-            <a
-              href={`tel:+${site.phone.e164}`}
-              className="mt-3 inline-block transition-colors hover:text-accent"
-            >
-              {site.phone.display}
-            </a>
-          </div>
-
-          <div className="sm:col-span-2">
-            <h3 className={labelClass}>{footer.socials}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {site.socials.map((social) => {
-                const Icon = socialIcons[social.icon];
-                return (
-                  <li key={social.label}>
-                    <ButtonAnchor href={social.href} variant="secondary">
-                      <Icon aria-hidden />
-                      {social.label}
-                    </ButtonAnchor>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-16 flex flex-col-reverse gap-6 border-t border-line pt-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <h2 id="contact-heading" className="sr-only">
+        {footer.heading}
+      </h2>
+      <Container className="flex flex-col items-center gap-8 py-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
+        <div>
           <p>
             © {year} {site.name}. {footer.rights}
           </p>
-          <nav aria-label={layoutCopy.footerNav}>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav aria-label={layoutCopy.footerNav} className="mt-3">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
               {site.nav.map((item) => (
                 <li key={item.href}>
                   <NavLink
                     href={item.href}
-                    className="transition-colors hover:text-ink aria-[current=page]:text-ink"
+                    className={`${linkClass} aria-[current=page]:text-surface`}
                   >
                     {item.label}
                   </NavLink>
@@ -84,6 +49,60 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
+
+        <div className="flex flex-col items-center gap-3 md:items-end">
+          <ul aria-label={footer.socials} className="-mr-2 flex">
+            {site.socials.map((social) => {
+              const Icon = socialIcons[social.icon];
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    aria-label={social.label}
+                    className="grid size-10 place-items-center rounded-full transition-colors hover:bg-surface/10 hover:text-surface"
+                  >
+                    <Icon aria-hidden className="size-4" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <address className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 not-italic md:justify-end">
+            <a
+              href={`mailto:${site.email}`}
+              className={`${linkClass} inline-flex items-center gap-1.5`}
+            >
+              <Mail aria-hidden className="size-4 shrink-0" />
+              {/* <wbr> lets narrow screens break after the @ without copying a stray character. */}
+              <span>
+                {emailUser}
+                <wbr />@{emailDomain}
+              </span>
+            </a>
+            <span aria-hidden>·</span>
+            <a
+              href={`tel:+${site.phone.e164}`}
+              className={`${linkClass} inline-flex items-center gap-1.5`}
+            >
+              <Phone aria-hidden className="size-4 shrink-0" />
+              {site.phone.international}
+            </a>
+            {linkedIn && (
+              <>
+                <span aria-hidden>·</span>
+                <a
+                  href={linkedIn.href}
+                  className={`${linkClass} inline-flex items-center gap-1.5`}
+                >
+                  <LinkedInIcon aria-hidden className="size-4 shrink-0" />
+                  {/* Visible text is just the name; the network goes to screen readers. */}
+                  <span className="sr-only">{linkedIn.label}: </span>
+                  {site.name}
+                </a>
+              </>
+            )}
+          </address>
         </div>
       </Container>
     </footer>

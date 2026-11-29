@@ -26,7 +26,7 @@ Sebelum menyatakan fase selesai: `typecheck`, `lint`, `build`, **dan** `build:st
 
 ## Keputusan yang sudah dikunci — jangan dibuka ulang tanpa pemilik
 
-- **Visual: minimal terang + satu aksen** (`accent`, merah-oranye). **Tanpa dark mode**: jangan tambah `prefers-color-scheme`, `@custom-variant dark`, token tema kedua, atau `next-themes`.
+- **Visual: mengikuti situs lama** (template Canvas demo "freelancer"), keputusan pemilik setelah redesign minimal pertama ditolak. Heebo + PT Serif, heading bold, teks gradien (`text-gradient-spectrum` / `text-gradient-horizon`), tepi gelombang (`ui/Wave`), kartu pastel (`tint-*`), bentuk dekoratif (`pop-*`). Tiru gaya dan susunannya, tapi **jangan salin aset template** (SVG/ilustrasi/foto stok); gambar ulang dengan CSS. Halaman dipindah bertahap: home, header, dan footer sudah; about/works/detail belum. Setiap warna teks tetap harus lolos kontras (gradien ≥3:1 karena hanya untuk teks besar). **Tanpa dark mode**: jangan tambah `prefers-color-scheme`, `@custom-variant dark`, token tema kedua, atau `next-themes`.
 - **Tailwind v4 CSS-first.** Semua token di `@theme` dalam `src/app/globals.css`. **Jangan buat `tailwind.config.*` atau `postcss.config.*`** — Tailwind dimuat lewat loader `@tailwindcss/turbopack` di `next.config.ts`.
 - **Nol library animasi/carousel/lightbox.** Jangan pasang `motion`/`framer-motion`, Embla, Swiper, `react-countup`, lightbox apa pun. Pakai IntersectionObserver + transisi CSS, CSS scroll-snap, dan native `<dialog>` (plan §6).
 - **SSG murni, deploy-agnostic.** Jangan pakai `redirects`/`rewrites`/`headers`, Server Actions, cookies, atau route handler yang membaca request — semua itu merusak `build:static`. Route dinamis wajib `generateStaticParams` + `export const dynamicParams = false`.

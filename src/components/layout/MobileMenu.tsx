@@ -54,7 +54,8 @@ export function MobileMenu({ nav, email, labels }: MobileMenuProps) {
         aria-label={labels.menu}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-surface p-0 text-ink"
       >
-        <Container className="flex h-16 items-center justify-between gap-6">
+        {/* Same height as the page header, so the wordmark doesn't jump. */}
+        <Container className="flex h-20 items-center justify-between gap-6">
           <span aria-hidden>
             <Wordmark />
           </span>
@@ -77,7 +78,7 @@ export function MobileMenu({ nav, email, labels }: MobileMenuProps) {
                   <NavLink
                     href={item.href}
                     onClick={close}
-                    className="block py-5 text-title font-medium transition-colors hover:text-accent aria-[current=page]:text-accent"
+                    className="block py-5 text-xl font-semibold tracking-widest uppercase decoration-accent decoration-2 underline-offset-8 hover:text-gradient-horizon aria-[current=page]:text-gradient-horizon aria-[current=page]:underline"
                   >
                     {item.label}
                   </NavLink>
@@ -85,7 +86,12 @@ export function MobileMenu({ nav, email, labels }: MobileMenuProps) {
               ))}
             </ul>
           </nav>
-          <ButtonAnchor href={email.href} size="lg" className="mt-10 w-full">
+          <ButtonAnchor
+            href={email.href}
+            variant="outline"
+            size="lg"
+            className="mt-10 w-full"
+          >
             {email.label}
           </ButtonAnchor>
         </Container>

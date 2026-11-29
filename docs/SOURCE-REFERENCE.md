@@ -88,7 +88,7 @@ Semua file asli dari `public/asset/` (33 file). Yang lain di `public/` lama (616
 ### Catatan desain dari aset (penting untuk Fase 3, 7, 8)
 
 - **`me.jpg` adalah pas foto formal berlatar biru jenuh**, potret 2:3. Biru itu bertabrakan dengan aksen merah-oranye. Jangan dipakai sebagai latar full-bleed. Pakai sebagai kartu potret di About dengan crop yang disengaja, atau minta foto lain ke pemilik.
-- **`hope-indonesia.png` transparan dengan huruf kuning** ("INDONESIA / TRAINING CENTER"). Di latar putih kontrasnya sangat rendah. `ClientLogos` butuh latar gelap atau tinted untuk logo ini. Logo CAR (biru/merah di transparan) aman di latar putih.
+- **`hope-indonesia.png` transparan dengan huruf kuning** ("INDONESIA / TRAINING CENTER"). Kontrasnya rendah di latar terang. Sejak Fase 11a, `ClientLogos` kembali menaruhnya di panel abu-abu terang seperti situs lama, atas permintaan pemilik. Logotype dikecualikan dari WCAG 1.4.3, dan nama klien ada di `alt`.
 - **Wordmark adalah gambar teks** "ALBERT DAVID." huruf kapital dengan letter-spacing lebar. Alternatif yang layak dipertimbangkan di Fase 3: render sebagai teks dengan `tracking-[0.3em]` — lebih tajam di semua density dan bisa diwarnai.
 - Screenshot project berlatar terang dengan UI biru (i-CARe) atau foto ramai (Hope). Card dan galeri sebaiknya diberi border `line` tipis supaya tidak "lebur" ke latar `surface`.
 

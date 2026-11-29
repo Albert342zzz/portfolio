@@ -1,8 +1,8 @@
 import type { Service } from "./types";
 
-// "The ways I can help you" cards. The old site gave each card its own pastel
-// background and a mix of SVG/PNG icons; the redesign uses one surface colour
-// and lucide icons (see ServiceIcon in types.ts).
+// "The ways I can help you" cards. Each card gets the old site's pastel
+// background by position (ServicesGrid); the old mix of template SVG and PNG
+// icons is replaced by one lucide set (see ServiceIcon in types.ts).
 export const services: Service[] = [
   {
     title: "Full Stack Developer",

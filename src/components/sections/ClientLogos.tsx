@@ -1,4 +1,3 @@
-import { clsx } from "clsx";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,21 +5,23 @@ import { homeCopy } from "@/content/copy";
 import { clients } from "@/content/clients";
 
 /**
- * Client logos (home and about). Each tile takes the backdrop its logo needs,
- * from content: the Hope logo is yellow on transparent and needs a dark tile.
+ * Client logos (home and about): heading, then the logos spread across one
+ * light grey panel, as on the old site. Logos are exempt from the text-contrast
+ * rule (WCAG 1.4.3 "logotypes"), and each carries its name as alt text.
  */
 export function ClientLogos() {
   const { clients: copy } = homeCopy;
 
   return (
-    <section aria-labelledby="clients-heading" className="py-section">
-      <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
+    <section aria-labelledby="clients-heading" className="pb-section">
+      <Container>
         <SectionHeading
           id="clients-heading"
           title={copy.heading}
           description={copy.body}
+          className="lg:ml-[calc(100%/12)]"
         />
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="mt-10 flex flex-wrap items-center justify-evenly gap-x-8 gap-y-10 rounded-xl bg-surface-alt px-6 py-10 sm:py-12">
           {clients.map((client) => {
             const logo = (
               <Image
@@ -28,22 +29,14 @@ export function ClientLogos() {
                 alt={client.logo.alt}
                 width={client.logo.width}
                 height={client.logo.height}
-                sizes="200px"
-                className="h-20 w-auto max-w-full object-contain"
+                sizes="256px"
+                className="h-auto w-52 max-w-full sm:w-64"
               />
             );
             return (
-              <li
-                key={client.name}
-                className={clsx(
-                  "flex aspect-3/2 items-center justify-center rounded-2xl border p-8",
-                  client.backdrop === "dark"
-                    ? "border-ink bg-ink"
-                    : "border-line bg-surface-alt",
-                )}
-              >
+              <li key={client.name}>
                 {client.url ? (
-                  <a href={client.url} className="rounded-md">
+                  <a href={client.url} className="block rounded-md">
                     {logo}
                   </a>
                 ) : (

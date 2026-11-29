@@ -1,7 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
-import { ArrowUp } from "lucide-react";
+import { ChevronsUp } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { ButtonAnchor } from "@/components/ui/Button";
 
@@ -43,9 +43,10 @@ export function GoToTop({ label }: { label: string }) {
         variant="secondary"
         size="icon"
         aria-label={label}
-        className="shadow-md"
+        className="shadow-lg"
       >
-        <ArrowUp aria-hidden />
+        {/* The old site's double chevron in a white circle. */}
+        <ChevronsUp aria-hidden />
       </ButtonAnchor>
     </div>
   );

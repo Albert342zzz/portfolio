@@ -1,8 +1,29 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDownCircle, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { homeCopy } from "@/content/copy";
+
+/**
+ * Soft shapes scattered behind the hero, after the old site's background. Drawn
+ * with CSS rather than the template's SVG; purely decorative.
+ */
+function HeroShapes() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div className="absolute top-[12%] -left-16 size-36 rounded-full border-[6px] border-pop-yellow/40" />
+      <div className="absolute top-[14%] left-[38%] size-36 rounded-full bg-surface-alt" />
+      <div className="absolute top-[48%] right-[22%] hidden h-36 w-18 rounded-r-full bg-tint-sky/70 md:block" />
+      <div className="absolute top-[64%] right-0 hidden size-36 rounded-bl-full bg-pop-pink/80 sm:block" />
+      <div className="absolute right-[18%] bottom-[10%] hidden size-14 rounded-full bg-tint-stone md:block" />
+      <div className="absolute bottom-0 left-[30%] size-24 rounded-tr-full bg-surface-alt" />
+    </div>
+  );
+}
 
 /**
  * Home opener. The eyebrow sits inside the <h1>, so the heading reads as the
@@ -11,42 +32,39 @@ import { homeCopy } from "@/content/copy";
  */
 export function Hero() {
   const { hero } = homeCopy;
-  const lastWord = hero.rotatingWords.length - 1;
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="pt-16 pb-section sm:pt-24"
+      className="relative isolate overflow-hidden"
     >
-      <Container>
-        <h1 id="hero-heading" className="max-w-5xl">
-          <span className="block text-lg font-medium text-ink-muted sm:text-xl">
+      <HeroShapes />
+      {/* Fills the first screen below the 6rem header from md up. */}
+      <Container className="flex flex-col items-center py-20 text-center md:min-h-[calc(100svh-6rem)] md:justify-center">
+        <h1 id="hero-heading">
+          <span className="block text-xl font-bold tracking-wider sm:text-2xl">
             {hero.eyebrow}
           </span>
-          <span className="mt-4 block text-display font-medium">
+          <span className="mt-4 block text-hero font-black uppercase">
             <WordReveal
               words={hero.rotatingWords}
-              wordClassName={(i) =>
-                i === lastWord
-                  ? "font-display font-normal text-accent italic"
-                  : undefined
-              }
+              wordClassName={() => "text-gradient-spectrum"}
             />
           </span>
         </h1>
-        <p className="mt-8 max-w-2xl text-lead text-ink-muted">{hero.body}</p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href={hero.primaryCta.href} size="lg">
+        <p className="mt-8 max-w-xl text-lead">{hero.body}</p>
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <ButtonLink href={hero.primaryCta.href} size="xl" variant="dark">
             {hero.primaryCta.label}
             <ArrowRight aria-hidden />
           </ButtonLink>
-          <ButtonLink
+          <Link
             href={hero.secondaryCta.href}
-            size="lg"
-            variant="secondary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md font-medium underline underline-offset-4 hover:text-accent"
           >
+            <ArrowDownCircle aria-hidden className="size-5" />
             {hero.secondaryCta.label}
-          </ButtonLink>
+          </Link>
         </div>
       </Container>
     </section>

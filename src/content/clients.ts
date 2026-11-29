@@ -9,7 +9,6 @@ export const clients: Client[] = [
       width: 300,
       height: 121,
     },
-    backdrop: "light",
   },
   {
     name: "Hope Indonesia Training Center",
@@ -19,8 +18,6 @@ export const clients: Client[] = [
       width: 600,
       height: 487,
     },
-    // Transparent PNG with yellow lettering: unreadable on a white surface.
-    backdrop: "dark",
     url: "https://hopeindonesiatc.com/",
   },
 ];

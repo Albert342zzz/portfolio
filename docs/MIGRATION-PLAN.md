@@ -16,6 +16,9 @@
 | 8    | About                                                          | ✅ selesai |
 | 9    | SEO                                                            | ✅ selesai |
 | 10   | Polish + gate                                                  | ✅ selesai |
+| 11a  | Restyle mengikuti situs lama: home                             | ✅ selesai |
+| 11b  | Restyle: header + footer                                       | ✅ selesai |
+| 11c  | Restyle: about, works, detail project                          | ⏳ berikut |
 
 Per akhir Fase 10: `typecheck`, `lint`, `format:check`, `build`, dan `build:static` lolos di Next 16.4.6; `npm audit --omit=dev` 0 kerentanan. Semua route `○`/`●` statis: `/`, `/about`, `/works`, `/works/{car,hope,car-intern}`, `/sitemap.xml`, `/robots.txt`, dua `opengraph-image`, `404`. Diverifikasi di HTML export: satu `<h1>` per halaman, semua `<img>` punya `alt` + `width`/`height`, canonical + sitemap sama-sama ber-trailing-slash di static export, JSON-LD `Person` valid, nilai counter/testimoni ada di HTML tanpa JS. Screenshot headless Edge (desktop 1280 dan iframe 320/375) tanpa overflow horizontal.
 
@@ -65,6 +68,27 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 37. **Next 16.4.3 → 16.4.6** (`next` + `eslint-config-next`, exact). 16.4.3 kena advisory moderate (GHSA-mfr8-8qww-v76h dkk., dikonfirmasi `npm audit`) dan `next build` menolak jalan (`SecurityFatalError`). `postinstall` `unrs-resolver` diblokir `allowScripts` npm; lint tetap jalan tanpanya, jadi tidak diizinkan.
 38. **`typecheck` = `next typegen && tsc --noEmit`**, supaya tipe `PageProps<"/works/[slug]">` tersedia tanpa build. Masalah `.next/dev` (koreksi 16) tetap ada setelah `next dev`.
 39. **Target First Load JS < 100 kB (§11 poin 3) tidak realistis**: baseline React 19 + runtime Next App Router ≈ 175 kB gzip (sama di halaman 404 yang kosong). Kode proyek sendiri ≈ 7 kB per halaman + ≈ 14 kB bersama di layout. Total ≈ 186 kB gzip per halaman.
+40. **Fase 11 — arah visual dibalik oleh pemilik.** Redesign "minimal terang + satu aksen" ditolak setelah selesai; pemilik ingin tampilan yang mirip situs lama (Canvas demo "freelancer"). Dikerjakan per halaman. Aturan: tiru gaya dan susunan, gambar ulang dengan CSS, jangan salin aset template (`hero-bg.svg`, ilustrasi testimoni berisi wajah stok, ikon SVG demo SEO, foto stok band parallax). Yang dipertahankan dari redesign: semua perbaikan aksesibilitas, konten, SEO, dan arsitektur.
+41. **Home (11a), yang berubah:**
+    - **Font:** Geist + Instrument Serif → **Heebo** (variable, semua bobot) + **PT Serif** (kutipan, emphasis). Token `--font-display` diganti `--font-serif`.
+    - **Hero:** teks di tengah, eyebrow bold, judul `text-hero` hitam-900 kapital bergradien, tombol gelap `Button variant="dark" size="xl"`, link "Contact Me" bergaris bawah, bentuk dekoratif CSS.
+    - **Intro:** latar abu-abu dibuka gelombang, rata tengah. Emphasis memakai gradien `RichText emphasis="gradient"`.
+    - **ShowcaseBand:** band gelap dengan cahaya gradien dan gelombang putih di bawah. Melebar ke full-bleed saat di-scroll lewat `animation-timeline: view()`, hanya ≥ md dan hanya bila motion diizinkan. Animasi drift `.showcase-drift` dan token `text-mega` dihapus.
+    - **StatsRow:** angka besar dengan label di sampingnya, garis di bawah.
+    - **Testimonials:** satu kutipan per slide. `Carousel controls="dots"` (titik aktif lebih lebar, tidak hanya beda warna; titik pucat 3,2:1). Di sebelahnya mozaik bentuk geometris berisi foto kelima pemberi testimoni, `aria-hidden`.
+    - **FeaturedProjects:** dua kolom, kartu ganjil terakhir di tengah, `ProjectCard variant="overlay"` (judul + role di pita kosong bagian atas cover). Varian `stacked` masih dipakai `/works` sampai 11c.
+    - **ServicesGrid:** kartu pastel `tint-*` per posisi, ikon lucide hitam 48 px.
+    - **ClientLogos:** dua logo di satu panel abu-abu terang. Field `Client.backdrop` dihapus. Logo Hope kembali ke latar terang seperti situs lama (logotype dikecualikan dari aturan kontras, WCAG 1.4.3).
+    - **Gradien:** stop hijau, kuning, dan amber situs lama hanya 1,4–2,4:1 di putih, jadi diganti oranye `#e8590c` (3,58:1). Semua stop ≥ 3,4:1, cukup untuk teks besar. `forced-colors` jatuh ke `CanvasText`.
+    - **Ikut berubah di halaman lain:** `SectionHeading` sekarang bold, font baru berlaku di seluruh situs, dan StatsRow, ShowcaseBand, serta ClientLogos juga tampil di About.
+42. **Header + footer (11b), yang berubah:**
+    - **Header:** tidak lagi sticky dan tanpa garis bawah, seperti `no-sticky transparent-header` di semua halaman lama. Tinggi `h-20`/`md:h-24`; hero menyesuaikan `calc(100svh-6rem)`. `scroll-padding-top` dihapus karena tidak ada lagi header yang menutupi target anchor.
+    - **Nav:** kapital, semibold, `tracking-widest`, rata kanan di samping tombol. Hover dan halaman aktif memakai `text-gradient-horizon`; halaman aktif juga digaris bawah supaya tidak hanya dibedakan lewat warna. "Email Me" sekarang `Button variant="outline"`.
+    - **Wordmark:** extrabold, `tracking-[0.4em]`, titik hitam (dulu aksen).
+    - **`text-gradient-horizon` digelapkan** (`#833ab4 → #e11d1d → #c9480f`, semua ≥ 4,75:1) agar aman untuk teks nav yang kecil. Heading Intro ikut sedikit lebih gelap.
+    - **Footer:** bar gelap `bg-night` (`#2b2f33`) dengan garis atas 5px lebih terang. Copyright di kiri; ikon sosial dan baris email · telepon · LinkedIn di kanan, dalam `<address>`. Teks `surface/65` (6,6:1); ring fokus putih di footer karena aksen terlalu gelap di latar ini.
+    - **Footer, yang tetap dari redesign:** `id="contact"` (target nav "Contact") dan `<h2>` "Contact" yang kini `sr-only`. Nav footer kecil di bawah copyright juga tetap ada, karena itu satu-satunya jalan ke About/Works di HP saat JS mati. Kunci copy `footer.phone` dihapus.
+    - **GoToTop:** ikon `ChevronsUp` dengan bayangan lebih tebal, seperti tombol lama.
 
 ---
 

@@ -5,12 +5,13 @@
  * there is no tailwind.config.js, do not add one). Every token below becomes both
  * a CSS variable and a utility: --color-ink -> text-ink / bg-ink / border-ink.
  *
- * Direction: minimal, light, one accent. No dark mode — do not add a
+ * Direction: light, after the old Canvas "freelancer" site — Heebo, bold
+ * headings, gradient text, pastel tiles. No dark mode — do not add a
  * prefers-color-scheme block, a `dark` custom variant, or a second token set.
  */
 @theme {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-pt-serif), ui-serif, Georgia, serif;
 
   /*
    * Palette. `--color-*: initial` drops Tailwind's default palette so only these
@@ -34,22 +35,42 @@
   --color-accent-soft: oklch(0.96 0.02 32);
 
   /*
+   * Decorative colours from the old site. Never for text: the tints sit behind
+   * ink text (all ≥ 12:1), the pops are shapes only.
+   */
+  /* tint-*: service card backgrounds */
+  --color-tint-sky: #c2dfec;
+  --color-tint-sage: #e2e8d8;
+  --color-tint-rose: #fadce4;
+  --color-tint-stone: #e4e4e4;
+  --color-tint-mint: #c9d6cf;
+  /* pop-*: hero shapes and the testimonial mosaic */
+  --color-pop-blue: #0a8bd0;
+  --color-pop-sky: #93c3d6;
+  --color-pop-yellow: #fcd630;
+  --color-pop-orange: #f45b17;
+  --color-pop-pink: #f5a3df;
+  /* night: the old dark footer. surface/65 text on it measures 6.6:1. */
+  --color-night: #2b2f33;
+
+  /*
    * Fluid type for headings only; body copy stays on Tailwind's fixed scale.
    * Each clamp mixes rem with vw so browser zoom still scales the text (WCAG 1.4.4).
    */
   --text-display: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
-  --text-title: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.025em;
+  --text-title: clamp(1.875rem, 1.5rem + 1.2vw, 2.625rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.01em;
   --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
   --text-lead--line-height: 1.6;
-  /* text-mega: the ShowcaseBand hashtags only */
-  /* Floor sized so "#programmer" still fits a 320px screen at rest. */
-  --text-mega: clamp(2.5rem, 0.5rem + 11vw, 11rem);
-  --text-mega--line-height: 0.95;
-  --text-mega--letter-spacing: -0.045em;
+  /* text-hero: the home <h1> only. Floor keeps "FULL STACK" on one 320px line. */
+  --text-hero: clamp(2.25rem, 0.75rem + 7.5vw, 7.5rem);
+  --text-hero--line-height: 1.05;
+  /* text-band: the ShowcaseBand hashtags */
+  --text-band: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+  --text-band--line-height: 1.2;
 
   /* py-section: vertical rhythm between sections */
   --spacing-section: clamp(4.5rem, 3rem + 6vw, 8rem);
@@ -71,10 +92,6 @@
 @layer base {
   :root {
     color-scheme: light; /* light-only site: keep native controls and scrollbars light */
-  }
-
-  html {
-    scroll-padding-top: 5rem; /* sticky header offset for /#contact etc. */
   }
 
   /* Scroll lock while a modal <dialog> (mobile menu, later the lightbox) is open. */
@@ -122,28 +139,79 @@
     }
   }
 
+  /* ShowcaseBand: dark band lit by the hero gradient's colours. */
+  .showcase-band {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(55% 75% at 12% 15%, rgb(232 89 12 / 0.45), transparent),
+      radial-gradient(50% 70% at 88% 25%, rgb(255 24 189 / 0.32), transparent),
+      radial-gradient(60% 80% at 50% 110%, rgb(26 75 255 / 0.45), transparent);
+  }
+
   /*
-   * ShowcaseBand: each line drifts sideways as the band scrolls through the
-   * viewport. Pure progressive enhancement — scroll-driven animations are not in
-   * Firefox stable yet, and there the lines simply stay put. Motion follows the
-   * user's own scrolling, so it is not autoplaying content.
+   * The band widens to full bleed as it scrolls in, like the old skrollr effect.
+   * Progressive enhancement: scroll-driven animations are not in Firefox stable
+   * yet, and there the band is simply full width. Motion follows the user's own
+   * scrolling, so it is not autoplaying content. Off on small screens, where a
+   * narrowed band would clip the hashtags.
    */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .showcase-drift {
-        animation: showcase-drift linear both;
+    @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+      .showcase-band {
+        animation: band-expand linear both;
         animation-timeline: view();
+        animation-range: entry 0% cover 50%;
       }
     }
   }
 }
 
-@keyframes showcase-drift {
+@keyframes band-expand {
   from {
-    translate: var(--drift, 8%) 0;
+    clip-path: inset(0 30% round 1.5rem);
   }
   to {
-    translate: calc(var(--drift, 8%) * -1) 0;
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+/*
+ * Gradient text, as on the old site. In forced colours the background is
+ * dropped, so both fall back to the system text colour.
+ *
+ * spectrum (hero <h1> only): the old stops minus the green, yellow and amber,
+ * which measured 1.4–2.4:1 on white. Every stop left is ≥ 3.4:1 — large text only.
+ * horizon (nav links, emphasised heading runs): the old purple-red-orange,
+ * deepened so every stop is ≥ 4.75:1 and it is safe on small text too.
+ */
+@utility text-gradient-spectrum {
+  background-image: linear-gradient(
+    110deg,
+    #e8590c 0%,
+    rgb(236 81 87) 30%,
+    rgb(255 24 189) 62%,
+    rgb(26 75 255) 100%
+  );
+  background-clip: text;
+  color: transparent;
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+
+@utility text-gradient-horizon {
+  background-image: linear-gradient(
+    90deg,
+    #833ab4 0%,
+    #e11d1d 50%,
+    #c9480f 100%
+  );
+  background-clip: text;
+  color: transparent;
+
+  @media (forced-colors: active) {
+    color: CanvasText;
   }
 }
 

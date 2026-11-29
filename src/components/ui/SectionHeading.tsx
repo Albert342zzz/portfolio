@@ -42,7 +42,7 @@ export function SectionHeading({
       <Heading
         id={id}
         className={clsx(
-          "font-medium",
+          "font-bold",
           level === 1 ? "text-display" : "text-title",
         )}
       >

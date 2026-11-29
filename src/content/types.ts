@@ -112,7 +112,5 @@ export interface PersonalInfoItem {
 export interface Client {
   name: string;
   logo: ImageAsset;
-  /** Tile colour the logo needs to stay legible (light lettering needs `dark`). */
-  backdrop: "light" | "dark";
   url?: string;
 }
