@@ -79,7 +79,7 @@ export function Carousel({
           ref={trackRef}
           aria-label={label}
           onScroll={update}
-          className="flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto overscroll-x-contain scroll-smooth"
+          className="flex snap-x snap-mandatory scrollbar-none gap-6 overflow-x-auto overscroll-x-contain scroll-smooth"
         >
           {Children.map(children, (child) => (
             <li className="w-full shrink-0 snap-start">{child}</li>

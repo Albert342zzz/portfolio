@@ -46,7 +46,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    // data-scroll-behavior: smooth scrolling (globals.css) is for in-page links;
+    // this has Next jump straight to the top when the route changes.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${sans.variable} ${serif.variable}`}
+    >
       {/* id="top" is the GoToTop link target. */}
       <body id="top" className="flex min-h-dvh flex-col">
         <a

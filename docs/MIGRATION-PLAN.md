@@ -98,6 +98,12 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Nav:** "Works" tetap ditandai di halaman detail (`aria-current="true"`), lewat daftar path eksplisit di `lib/nav.ts`, bukan pencocokan prefix (prefix akan menandai 404 `/works/…` dan memicu hydration mismatch).
     - **ShowcaseBand:** gelombang jadi elemen di luar band; garis gelap 1px di tepi bawahnya hilang.
     - **Dihapus:** `ui/Card`, token `text-band` (nilainya jadi `text-display`) dan `accent-soft`, kunci copy `projectCopy.gallery`.
+44. **Peringatan dibersihkan.** Tiga perbaikan setelah restyle:
+    - `<html data-scroll-behavior="smooth">`: sejak Next 16 atribut ini wajib supaya pindah halaman langsung ke atas, tanpa animasi gulir. Link dalam halaman tetap halus.
+    - `noUnusedLocals`/`noUnusedParameters` (§11) dilepas dari `tsconfig.json`, diganti `@typescript-eslint/no-unused-vars` sebagai error. File tipe buatan `next dev` di `.next/dev/types` punya import tak terpakai, sehingga `typecheck` dan `build` gagal setiap kali dev server pernah jalan.
+    - `Carousel`: `[scrollbar-width:none]` → `scrollbar-none`.
+    - ESLint tetap versi 9: `eslint-plugin-jsx-a11y` belum mendukung ESLint 10.
+    - Paket: `npm audit fix` (`cross-spawn`, `minimatch`, `typescript-eslint`; hanya alat development), React 19.3.1, Tailwind 4.3.5, `@types/react` 19.3.3.
 
 ---
 

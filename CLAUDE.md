@@ -45,6 +45,6 @@ Sebelum menyatakan fase selesai: `typecheck`, `lint`, `build`, **dan** `build:st
 
 ## Kualitas
 
-- TS strict + `noUncheckedIndexedAccess` + `noUnusedLocals`/`Parameters`.
+- TS strict + `noUncheckedIndexedAccess`. Kode tak terpakai dicek ESLint (`no-unused-vars` sebagai error), **bukan** `noUnusedLocals`/`Parameters`: aturan itu ikut memeriksa `.next/dev/types` dan membuat `typecheck` dan `build` gagal setelah `npm run dev`.
 - ESLint memakai aturan recommended lengkap `jsx-a11y` di atas config Next. Jangan matikan aturan a11y untuk membungkam error — perbaiki markup-nya.
 - Setiap elemen interaktif wajib punya `:focus-visible` yang terlihat dan bisa dipakai lewat keyboard. Konten harus tetap terbaca dengan JS mati dan dengan `prefers-reduced-motion: reduce`.

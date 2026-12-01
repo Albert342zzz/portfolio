@@ -10,6 +10,18 @@ const eslintConfig = defineConfig([
   // handful of its rules. Turn on the full recommended set without re-registering
   // the plugin (which would throw "Cannot redefine plugin").
   { rules: jsxA11y.flatConfigs.recommended.rules },
+  // Unused code is checked here, not by tsc's noUnused*: those also cover the
+  // type files `next dev` generates in .next/dev, which have unused imports and
+  // then fail typecheck and build. As strict as tsc was: an error, every
+  // parameter counts, and a leading underscore marks one as deliberate.
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { args: "all", argsIgnorePattern: "^_" },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
