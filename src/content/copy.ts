@@ -118,6 +118,8 @@ export const aboutCopy = {
     width: 1200,
     height: 1800,
   },
+  /** Printed over the photo, above the name. */
+  photoLabel: "Me:",
   personalInfo: { heading: "Personal Information" },
   cv: { label: "Download CV", hint: "Opens in Google Drive" },
   skills: { heading: "Skills" },
@@ -157,9 +159,10 @@ export const projectCopy = {
   backToAll: "All Works",
   /** Accessible name of the prev/next nav at the foot of a project page. */
   navLabel: "More projects",
-  gallery: "Gallery",
-  /** Accessible name of the screenshot carousel. */
+  /** Accessible name of the screenshot slider. */
   galleryLabel: "Project screenshots",
+  /** Dot buttons: "Show screenshot 1", "Show screenshot 2", … */
+  goTo: "Show screenshot",
 } as const;
 
 /** Labels for the interactive ui/ leaves (Carousel, Gallery lightbox). */

@@ -12,6 +12,8 @@ interface GalleryProps {
   labels: {
     /** Accessible name of the slide list. */
     list: string;
+    /** Names the dots; followed by the slide number. */
+    goTo: string;
     previous: string;
     next: string;
     close: string;
@@ -21,7 +23,7 @@ interface GalleryProps {
 }
 
 /**
- * Screenshot carousel whose slides open a full-size lightbox. The lightbox is a
+ * Screenshot slider whose slides open a full-size lightbox. The lightbox is a
  * native modal <dialog>: focus trap, Escape, inert page and focus return to the
  * slide that opened it all come from the browser. Arrow keys step through the
  * images, and the caption is a live region so the change is announced.
@@ -63,25 +65,25 @@ export function Gallery({ images, labels }: GalleryProps) {
 
   return (
     <>
-      <Carousel
-        label={labels.list}
-        labels={labels}
-        itemClassName="w-[88%] sm:w-[75%] lg:w-[62%]"
-      >
+      <Carousel label={labels.list} goToLabel={labels.goTo} arrows={labels}>
         {images.map((image, i) => (
           <button
             key={image.src}
             type="button"
             aria-label={`${labels.enlarge}: ${image.alt}`}
             onClick={() => open(i)}
-            className="block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface-alt focus-visible:-outline-offset-4"
+            // Never upscaled: the oldest screenshots are narrower than the page.
+            style={{ maxWidth: image.width }}
+            className="mx-auto block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface-alt focus-visible:-outline-offset-4"
           >
             <Image
               src={image.src}
               alt=""
               width={image.width}
               height={image.height}
-              sizes="(min-width: 1152px) 675px, (min-width: 1024px) 62vw, (min-width: 640px) 75vw, 88vw"
+              sizes="(min-width: 1152px) 1088px, 94vw"
+              // The first slide is the project page's LCP element.
+              {...(i === 0 && { fetchPriority: "high", loading: "eager" })}
               className="h-auto w-full"
             />
           </button>

@@ -1,5 +1,5 @@
 import { AboutIntro } from "@/components/sections/AboutIntro";
-import { ClientLogos } from "@/components/sections/ClientLogos";
+import { ForThem } from "@/components/sections/ForThem";
 import { PersonalInfo } from "@/components/sections/PersonalInfo";
 import { ShowcaseBand } from "@/components/sections/ShowcaseBand";
 import { SkillGroups } from "@/components/sections/SkillGroups";
@@ -23,7 +23,7 @@ export default function AboutPage() {
       <ShowcaseBand />
       <StatsRow />
       <WhatIDo />
-      <ClientLogos />
+      <ForThem />
     </>
   );
 }

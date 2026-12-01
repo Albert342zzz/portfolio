@@ -1,7 +1,5 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { ProjectMeta } from "@/components/sections/ProjectMeta";
@@ -41,55 +39,48 @@ export default async function ProjectPage({
   return (
     <>
       <article aria-labelledby="project-heading">
-        <Container className="pt-12 sm:pt-16">
-          <Link
-            href="/works"
-            className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          >
-            <ArrowLeft aria-hidden className="size-4" />
-            {projectCopy.backToAll}
-          </Link>
-
-          <header className="mt-10 max-w-3xl">
-            <h1 id="project-heading" className="text-title font-medium">
+        <header className="border-b border-line py-12 text-center sm:py-16">
+          <Container>
+            <h1
+              id="project-heading"
+              className="mx-auto max-w-4xl text-title font-bold"
+            >
               {project.heading}
             </h1>
-            <p className="mt-4 text-lead text-ink-muted">{project.subtitle}</p>
-          </header>
+            <p className="mx-auto mt-3 max-w-2xl text-lead text-ink-muted">
+              {project.subtitle}
+            </p>
+          </Container>
+        </header>
 
-          {/* The cover is this page's LCP element: fetch it first (Next 16 guidance over `preload`). */}
-          <div className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface-alt">
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              width={project.cover.width}
-              height={project.cover.height}
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              fetchPriority="high"
-              loading="eager"
-              className="h-auto w-full"
-            />
-          </div>
+        <Container className="pt-12 sm:pt-16">
+          <ProjectGallery images={project.gallery} />
 
-          <div className="grid gap-12 py-section lg:grid-cols-[1fr_24rem] lg:gap-20">
-            <section aria-labelledby="about-project-heading">
-              <h2
-                id="about-project-heading"
-                className="text-2xl font-medium tracking-tight"
-              >
+          {/* The description comes first in the source; from lg the meta sits left of it. */}
+          <div className="grid gap-12 pt-14 pb-section lg:grid-cols-[20rem_1fr] lg:gap-20">
+            <section
+              aria-labelledby="about-project-heading"
+              className="lg:order-last"
+            >
+              <h2 id="about-project-heading" className="text-3xl font-bold">
                 {projectCopy.about}
               </h2>
-              <p className="mt-5 text-lg/relaxed text-ink-muted">
-                {project.description}
-              </p>
+              <p className="mt-5 text-lg/relaxed">{project.description}</p>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  className="group mt-8 inline-flex items-center gap-2.5 rounded-md text-lg font-medium text-accent transition-colors hover:text-accent-strong"
+                >
+                  {projectCopy.visit}
+                  <span className="grid size-7 place-items-center rounded-full bg-accent text-surface transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-accent-strong">
+                    <ArrowUpRight aria-hidden className="size-4" />
+                  </span>
+                </a>
+              )}
             </section>
             <ProjectMeta project={project} />
           </div>
         </Container>
-
-        <div className="border-t border-line">
-          <ProjectGallery images={project.gallery} />
-        </div>
       </article>
 
       <ProjectNav slug={project.slug} />

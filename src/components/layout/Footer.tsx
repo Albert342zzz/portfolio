@@ -3,6 +3,7 @@ import { LinkedInIcon, socialIcons } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
+import { navItems } from "@/lib/nav";
 import { NavLink } from "./NavLink";
 
 const linkClass = "transition-colors hover:text-surface";
@@ -37,11 +38,12 @@ export function Footer() {
           </p>
           <nav aria-label={layoutCopy.footerNav} className="mt-3">
             <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
-              {site.nav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <NavLink
                     href={item.href}
-                    className={`${linkClass} aria-[current=page]:text-surface`}
+                    childPaths={item.childPaths}
+                    className={`${linkClass} aria-[current]:text-surface`}
                   >
                     {item.label}
                   </NavLink>
@@ -80,7 +82,9 @@ export function Footer() {
                 <wbr />@{emailDomain}
               </span>
             </a>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="hidden lg:inline">
+              ·
+            </span>
             <a
               href={`tel:+${site.phone.e164}`}
               className={`${linkClass} inline-flex items-center gap-1.5`}
@@ -90,7 +94,9 @@ export function Footer() {
             </a>
             {linkedIn && (
               <>
-                <span aria-hidden>·</span>
+                <span aria-hidden className="hidden lg:inline">
+                  ·
+                </span>
                 <a
                   href={linkedIn.href}
                   className={`${linkClass} inline-flex items-center gap-1.5`}

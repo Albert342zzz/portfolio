@@ -14,15 +14,21 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section aria-labelledby="not-found-heading" className="py-section">
-      <Container>
+      <Container className="flex flex-col items-center">
         <SectionHeading
           level={1}
+          align="center"
           id="not-found-heading"
           eyebrow={notFoundCopy.eyebrow}
           title={notFoundCopy.heading}
           description={notFoundCopy.body}
         />
-        <ButtonLink href={notFoundCopy.home.href} size="lg" className="mt-10">
+        <ButtonLink
+          href={notFoundCopy.home.href}
+          size="xl"
+          variant="dark"
+          className="mt-10"
+        >
           <ArrowLeft aria-hidden />
           {notFoundCopy.home.label}
         </ButtonLink>

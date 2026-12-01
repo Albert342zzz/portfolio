@@ -3,6 +3,7 @@ import { ButtonAnchor } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
+import { navItems } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
 import { Wordmark } from "./Wordmark";
@@ -27,11 +28,12 @@ export function Header() {
         <div className="flex items-center gap-2 md:gap-8">
           <nav aria-label={layoutCopy.mainNav} className="hidden md:block">
             <ul className="flex items-center gap-8">
-              {site.nav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <NavLink
                     href={item.href}
-                    className="text-sm font-semibold tracking-widest uppercase decoration-accent decoration-2 underline-offset-8 hover:text-gradient-horizon aria-[current=page]:text-gradient-horizon aria-[current=page]:underline"
+                    childPaths={item.childPaths}
+                    className="text-sm font-semibold tracking-widest uppercase decoration-accent decoration-2 underline-offset-8 hover:text-gradient-horizon aria-[current]:text-gradient-horizon aria-[current]:underline"
                   >
                     {item.label}
                   </NavLink>
@@ -46,7 +48,7 @@ export function Header() {
             </ButtonAnchor>
           </div>
           <MobileMenu
-            nav={site.nav}
+            nav={navItems}
             email={email}
             labels={{
               menu: layoutCopy.menu,

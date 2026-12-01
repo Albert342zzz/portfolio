@@ -9,7 +9,7 @@ import { skillGroups } from "@/content/skills";
 import { personJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
-// The old site's pair: Heebo for everything, PT Serif for quotes and emphasis.
+// The old site's pair: Heebo for everything, PT Serif for quotes.
 // Heebo is a variable font, so every weight from 100 to 900 comes in one file.
 const sans = Heebo({
   variable: "--font-heebo",
@@ -21,7 +21,6 @@ const serif = PT_Serif({
   variable: "--font-pt-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 

@@ -2,17 +2,9 @@ import { serviceIcons } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TintCard } from "@/components/ui/TintCard";
 import { homeCopy } from "@/content/copy";
 import { services } from "@/content/services";
-
-/** The old site's card colours, in its order; a sixth card would wrap to the first. */
-const tints = [
-  "bg-tint-sky",
-  "bg-tint-sage",
-  "bg-tint-rose",
-  "bg-tint-stone",
-  "bg-tint-mint",
-] as const;
 
 /** The five service cards, each on its own pastel, as on the old site. */
 export function ServicesGrid() {
@@ -33,15 +25,13 @@ export function ServicesGrid() {
             return (
               <li key={service.title}>
                 <Reveal delay={(i % 3) * 100}>
-                  <div
-                    className={`rounded-md p-8 sm:p-10 ${tints[i % tints.length]}`}
-                  >
+                  <TintCard index={i}>
                     <Icon aria-hidden strokeWidth={1.5} className="size-12" />
                     <h3 className="mt-6 text-2xl font-bold">{service.title}</h3>
                     <p className="mt-3 leading-relaxed font-light">
                       {service.description}
                     </p>
-                  </div>
+                  </TintCard>
                 </Reveal>
               </li>
             );

@@ -9,7 +9,7 @@ import { NavLink } from "./NavLink";
 import { Wordmark } from "./Wordmark";
 
 interface MobileMenuProps {
-  nav: NavItem[];
+  nav: readonly NavItem[];
   email: { href: string; label: string };
   labels: { menu: string; open: string; close: string; nav: string };
 }
@@ -77,8 +77,9 @@ export function MobileMenu({ nav, email, labels }: MobileMenuProps) {
                 <li key={item.href} className="border-b border-line">
                   <NavLink
                     href={item.href}
+                    childPaths={item.childPaths}
                     onClick={close}
-                    className="block py-5 text-xl font-semibold tracking-widest uppercase decoration-accent decoration-2 underline-offset-8 hover:text-gradient-horizon aria-[current=page]:text-gradient-horizon aria-[current=page]:underline"
+                    className="block py-5 text-xl font-semibold tracking-widest uppercase decoration-accent decoration-2 underline-offset-8 hover:text-gradient-horizon aria-[current]:text-gradient-horizon aria-[current]:underline"
                   >
                     {item.label}
                   </NavLink>

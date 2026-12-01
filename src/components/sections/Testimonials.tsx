@@ -120,12 +120,7 @@ export function Testimonials() {
         <div>
           <SectionHeading id="testimonials-heading" title={copy.heading} />
           <div className="mt-10">
-            <Carousel
-              controls="dots"
-              label={copy.listLabel}
-              labels={{ goTo: copy.goTo }}
-              itemClassName="w-full"
-            >
+            <Carousel label={copy.listLabel} goToLabel={copy.goTo}>
               {testimonials.map((t) => (
                 <figure key={t.author}>
                   <blockquote className="font-serif text-xl/relaxed">

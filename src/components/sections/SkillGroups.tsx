@@ -1,45 +1,50 @@
-import { Card } from "@/components/ui/Card";
+import { clsx } from "clsx";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
+import { TintCard } from "@/components/ui/TintCard";
+import { Wave } from "@/components/ui/Wave";
 import { aboutCopy } from "@/content/copy";
 import { skillGroups } from "@/content/skills";
 
 /**
- * Skills as grouped tags, deliberately without percentages (owner's decision).
- * No inner scroll container: the old 470px scrolling box is gone.
+ * Skills as grouped tags on pastel cards, deliberately without percentages
+ * (owner's decision, confirmed again for the restyle). Opens with the wave and
+ * sits on grey, which ShowcaseBand continues, like Intro does on home.
  */
 export function SkillGroups() {
   return (
-    <section
-      aria-labelledby="skills-heading"
-      className="bg-surface-alt py-section"
-    >
-      <Container>
-        <h2 id="skills-heading" className="text-title font-medium">
-          {aboutCopy.skills.heading}
-        </h2>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group, i) => (
-            <li key={group.label}>
-              <Reveal delay={(i % 3) * 100} className="h-full">
-                <Card tone="surface" className="h-full">
-                  <h3 className="text-sm font-medium tracking-widest text-ink-muted uppercase">
-                    {group.label}
-                  </h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li key={item}>
-                        <Tag>{item}</Tag>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </Container>
+    <section aria-labelledby="skills-heading">
+      <Wave className="text-surface-alt" />
+      <div className="bg-surface-alt pt-6 pb-16 sm:pb-20">
+        <Container>
+          <h2 id="skills-heading" className="text-center text-title font-bold">
+            {aboutCopy.skills.heading}
+          </h2>
+          {/* Three cards, then two wider ones, so the five fill both rows. */}
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+            {skillGroups.map((group, i) => (
+              <li
+                key={group.label}
+                className={clsx(i < 3 ? "lg:col-span-2" : "lg:col-span-3")}
+              >
+                <Reveal delay={(i % 3) * 100} className="h-full">
+                  <TintCard index={i} className="h-full">
+                    <h3 className="text-2xl font-bold">{group.label}</h3>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <li key={item}>
+                          <Tag tone="surface">{item}</Tag>
+                        </li>
+                      ))}
+                    </ul>
+                  </TintCard>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
     </section>
   );
 }

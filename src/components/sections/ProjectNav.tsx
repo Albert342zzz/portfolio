@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { projectCopy } from "@/content/copy";
@@ -6,63 +6,71 @@ import { adjacentProjects } from "@/content/projects";
 import type { Project, ProjectSlug } from "@/content/types";
 
 const linkClass =
-  "group flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-ink sm:p-8";
+  "flex min-h-11 items-center gap-3 rounded-md transition-colors hover:text-accent";
 
-function ProjectLabel({ project }: { project: Project }) {
+/** Title and role: two projects share a title, so the role is always included. */
+function ProjectName({ project }: { project: Project }) {
   return (
-    <>
-      <span className="text-lg font-medium transition-colors group-hover:text-accent">
-        {project.title}
-      </span>
-      <span className="text-sm text-ink-muted">{project.roleLabel}</span>
-    </>
+    <span className="hidden text-sm text-ink-muted md:block">
+      {project.title}, {project.roleLabel}
+    </span>
   );
 }
 
 /**
- * Previous / next project, derived from `order` with wrap-around (the old site
- * had a blank "Next" on one page and no "Previous" on another).
+ * The old bar: previous, grid icon to all works, next. Derived from `order`
+ * with wrap-around (the old site had a blank "Next" on one page and no
+ * "Previous" on another), and the project's name is new. Below md there is no
+ * room for the names, so there they go to assistive tech only, via aria-label.
  */
 export function ProjectNav({ slug }: { slug: ProjectSlug }) {
   const { prev, next } = adjacentProjects(slug);
+  const nameOf = (label: string, project: Project) =>
+    `${label}: ${project.title}, ${project.roleLabel}`;
 
   return (
     <nav
       aria-label={projectCopy.navLabel}
-      className="border-t border-line bg-surface-alt py-section"
+      className="mb-16 border-y border-line py-5"
     >
       <Container>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
           <li>
-            <Link href={`/works/${prev.slug}`} className={linkClass}>
-              <span className="flex items-center gap-2 text-sm font-medium text-ink-muted">
-                <ArrowLeft aria-hidden className="size-4" />
-                {projectCopy.prev}
+            <Link
+              href={`/works/${prev.slug}`}
+              aria-label={nameOf(projectCopy.prev, prev)}
+              className={linkClass}
+            >
+              <ChevronLeft aria-hidden className="size-6 shrink-0" />
+              <span>
+                <span className="block font-medium">{projectCopy.prev}</span>
+                <ProjectName project={prev} />
               </span>
-              <ProjectLabel project={prev} />
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/works"
+              aria-label={projectCopy.backToAll}
+              className="grid size-11 place-items-center rounded-md transition-colors hover:text-accent"
+            >
+              <LayoutGrid aria-hidden className="size-6" />
             </Link>
           </li>
           <li>
             <Link
               href={`/works/${next.slug}`}
-              className={`${linkClass} sm:items-end sm:text-right`}
+              aria-label={nameOf(projectCopy.next, next)}
+              className={`${linkClass} justify-end text-right`}
             >
-              <span className="flex items-center gap-2 text-sm font-medium text-ink-muted">
-                {projectCopy.next}
-                <ArrowRight aria-hidden className="size-4" />
+              <span>
+                <span className="block font-medium">{projectCopy.next}</span>
+                <ProjectName project={next} />
               </span>
-              <ProjectLabel project={next} />
+              <ChevronRight aria-hidden className="size-6 shrink-0" />
             </Link>
           </li>
         </ul>
-        <p className="mt-10 text-center">
-          <Link
-            href="/works"
-            className="text-sm font-medium underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-          >
-            {projectCopy.backToAll}
-          </Link>
-        </p>
       </Container>
     </nav>
   );

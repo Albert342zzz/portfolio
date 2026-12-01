@@ -1,49 +1,35 @@
-import { ArrowUpRight } from "lucide-react";
-import { ButtonAnchor } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { projectCopy } from "@/content/copy";
 import type { Project } from "@/content/types";
 
-/** Client / created by / completed on / skills, plus the live-site link. */
+/** Created by / completed on / skills / client, stacked, as on the old site. */
 export function ProjectMeta({ project }: { project: Project }) {
   const rows = [
-    { label: projectCopy.client, value: project.client },
     { label: projectCopy.createdBy, value: project.createdBy },
     { label: projectCopy.completedOn, value: project.completedOn },
+    {
+      label: projectCopy.skills,
+      value: (
+        <ul className="mt-1 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <li key={tech}>
+              <Tag>{tech}</Tag>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    { label: projectCopy.client, value: project.client },
   ];
 
   return (
-    <div>
-      <dl className="divide-y divide-line border-y border-line text-sm">
-        {rows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-            <dt className="text-ink-muted">{row.label}</dt>
-            <dd>{row.value}</dd>
-          </div>
-        ))}
-        <div className="grid grid-cols-[8rem_1fr] gap-4 py-4">
-          <dt className="text-ink-muted">{projectCopy.skills}</dt>
-          <dd>
-            <ul className="flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <li key={tech}>
-                  <Tag>{tech}</Tag>
-                </li>
-              ))}
-            </ul>
-          </dd>
+    <dl className="divide-y divide-line">
+      {rows.map((row) => (
+        <div key={row.label} className="py-4 first:pt-0">
+          <dt className="text-lg font-bold">{row.label}</dt>
+          <dd className="mt-1 text-ink-muted">{row.value}</dd>
         </div>
-      </dl>
-      {project.liveUrl && (
-        <ButtonAnchor
-          href={project.liveUrl}
-          variant="secondary"
-          className="mt-8"
-        >
-          {projectCopy.visit}
-          <ArrowUpRight aria-hidden />
-        </ButtonAnchor>
-      )}
-    </div>
+      ))}
+    </dl>
   );
 }

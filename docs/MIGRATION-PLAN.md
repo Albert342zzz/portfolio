@@ -18,7 +18,7 @@
 | 10   | Polish + gate                                                  | ✅ selesai |
 | 11a  | Restyle mengikuti situs lama: home                             | ✅ selesai |
 | 11b  | Restyle: header + footer                                       | ✅ selesai |
-| 11c  | Restyle: about, works, detail project                          | ⏳ berikut |
+| 11c  | Restyle: about, works, detail project, 404                     | ✅ selesai |
 
 Per akhir Fase 10: `typecheck`, `lint`, `format:check`, `build`, dan `build:static` lolos di Next 16.4.6; `npm audit --omit=dev` 0 kerentanan. Semua route `○`/`●` statis: `/`, `/about`, `/works`, `/works/{car,hope,car-intern}`, `/sitemap.xml`, `/robots.txt`, dua `opengraph-image`, `404`. Diverifikasi di HTML export: satu `<h1>` per halaman, semua `<img>` punya `alt` + `width`/`height`, canonical + sitemap sama-sama ber-trailing-slash di static export, JSON-LD `Person` valid, nilai counter/testimoni ada di HTML tanpa JS. Screenshot headless Edge (desktop 1280 dan iframe 320/375) tanpa overflow horizontal.
 
@@ -89,6 +89,15 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Footer:** bar gelap `bg-night` (`#2b2f33`) dengan garis atas 5px lebih terang. Copyright di kiri; ikon sosial dan baris email · telepon · LinkedIn di kanan, dalam `<address>`. Teks `surface/65` (6,6:1); ring fokus putih di footer karena aksen terlalu gelap di latar ini.
     - **Footer, yang tetap dari redesign:** `id="contact"` (target nav "Contact") dan `<h2>` "Contact" yang kini `sr-only`. Nav footer kecil di bawah copyright juga tetap ada, karena itu satu-satunya jalan ke About/Works di HP saat JS mati. Kunci copy `footer.phone` dihapus.
     - **GoToTop:** ikon `ChevronsUp` dengan bayangan lebih tebal, seperti tombol lama.
+43. **About, works, detail project, 404 (11c).** Tiga hal diputuskan pemilik: skill tetap tag tanpa persen, dua foto stok About diganti kartu project, dan slider screenshot kembali ke atas halaman detail.
+    - **About:** pernyataan pembuka ringan dengan frasa bergradien (`<h1>` kini `sr-only`, situs lama tidak punya judul). Foto dengan keterangan "Me: Albert David" di samping info personal. Skill di kartu pastel `ui/TintCard` di atas latar bergelombang. "What I Do" memakai `ProjectGrid` dua project pertama. Penutup "I Do It for Them" (`sections/ForThem`) memuat logo klien sendiri lewat `ClientLogoList`, jadi blok "I value our relationships" kini hanya di home, seperti dulu.
+    - **Works:** latar abu-abu, dua kolom, `ProjectGrid` yang sama dengan home.
+    - **Detail:** judul tengah, slider besar dengan panah dan titik (klik untuk layar penuh), meta di kiri dan deskripsi di kanan (deskripsi tetap lebih dulu di sumber), bar Previous / ikon grid / Next. Cover tidak lagi tampil di sini. Screenshot tidak pernah diperbesar melebihi ukuran aslinya.
+    - **`ProjectCard`** tinggal satu varian. Teks di pita cover memakai container query, karena ukuran berbasis viewport membuat judul Hope menimpa gambar di 768px. Ikon panah muncul saat hover/fokus.
+    - **`Carousel`** tinggal satu mode: satu slide, titik, dan panah opsional di tepi. `RichText` tinggal satu gaya (gradien); PT Serif italic tidak dimuat lagi.
+    - **Nav:** "Works" tetap ditandai di halaman detail (`aria-current="true"`), lewat daftar path eksplisit di `lib/nav.ts`, bukan pencocokan prefix (prefix akan menandai 404 `/works/…` dan memicu hydration mismatch).
+    - **ShowcaseBand:** gelombang jadi elemen di luar band; garis gelap 1px di tepi bawahnya hilang.
+    - **Dihapus:** `ui/Card`, token `text-band` (nilainya jadi `text-display`) dan `accent-soft`, kunci copy `projectCopy.gallery`.
 
 ---
 

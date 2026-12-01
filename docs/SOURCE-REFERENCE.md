@@ -33,16 +33,16 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 ### About (`about.blade.php`)
 
-| Baris   | Section lama                                           | Komponen baru                          | Konten                                                                 |
-| ------- | ------------------------------------------------------ | -------------------------------------- | ---------------------------------------------------------------------- |
-| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                  | `aboutCopy.statement` (RichText)                                       |
-| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/AboutIntro` (tanpa lightbox) | `aboutCopy.photo` — tilt dibuang                                       |
-| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv` |
-| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                 | `aboutCopy.skills`, `skillGroups`                                      |
-| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)  | `homeCopy.showcaseTags`                                                |
-| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)      | `stats`                                                                |
-| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                     | `aboutCopy.whatIDo` — 2 gambar dibuang (foto stok)                     |
-| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ClientLogos` (pakai ulang)   | `aboutCopy.forThem`, `clients`                                         |
+| Baris   | Section lama                                           | Komponen baru                            | Konten                                                                 |
+| ------- | ------------------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------- |
+| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                    | `aboutCopy.statement` (RichText)                                       |
+| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/PersonalInfo` (tanpa lightbox) | `aboutCopy.photo` — tilt jadi zoom kecil                               |
+| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                  | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv` |
+| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                   | `aboutCopy.skills`, `skillGroups`                                      |
+| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)    | `homeCopy.showcaseTags`                                                |
+| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)        | `stats`                                                                |
+| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                       | `aboutCopy.whatIDo` — 2 foto stok diganti `ProjectGrid`                |
+| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ForThem` + `ClientLogoList`    | `aboutCopy.forThem`, `clients`                                         |
 
 ### Works (`works.blade.php`)
 

@@ -1,34 +1,35 @@
+import { ProjectGrid } from "@/components/sections/ProjectGrid";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { RichText } from "@/components/ui/RichText";
 import { aboutCopy } from "@/content/copy";
+import { featuredProjects } from "@/content/projects";
 
 /**
- * "What I Do & How I Do" and "I Do It for Them", side by side. Text only: the
- * two images the old page used here were template stock photos of strangers.
+ * "What I Do & How I Do". The old page showed two stock photos of strangers
+ * here; the two project cards keep that layout with the owner's own work.
  */
 export function WhatIDo() {
-  const blocks = [
-    { id: "what-i-do-heading", ...aboutCopy.whatIDo },
-    { id: "for-them-heading", ...aboutCopy.forThem },
-  ];
+  const { whatIDo } = aboutCopy;
 
   return (
-    <div className="border-t border-line py-section">
-      <Container className="grid gap-16 lg:grid-cols-2 lg:gap-20">
-        {blocks.map((block, i) => (
-          <Reveal key={block.id} delay={i * 100}>
-            <section aria-labelledby={block.id}>
-              <h2 id={block.id} className="text-title font-medium">
-                <RichText value={block.heading} />
-              </h2>
-              <p className="mt-6 text-lg/relaxed text-ink-muted">
-                {block.body}
-              </p>
-            </section>
-          </Reveal>
-        ))}
+    <section aria-labelledby="what-i-do-heading" className="pb-section">
+      <Container>
+        <h2
+          id="what-i-do-heading"
+          className="max-w-[8em] text-display font-bold text-wrap uppercase"
+        >
+          <RichText value={whatIDo.heading} />
+        </h2>
+        <Reveal>
+          <p className="mt-6 max-w-3xl text-lead lg:ml-[calc(100%/12)]">
+            {whatIDo.body}
+          </p>
+        </Reveal>
+        <div className="mt-14">
+          <ProjectGrid projects={featuredProjects.slice(0, 2)} />
+        </div>
       </Container>
-    </div>
+    </section>
   );
 }

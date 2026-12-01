@@ -1,106 +1,68 @@
-import { clsx } from "clsx";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/types";
 
-// 1 column below md, 2 from md, 3 from lg; capped by the 72rem container minus gutters and gaps.
-const gridSizes =
-  "(min-width: 1152px) 341px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw";
+// ProjectGrid: two columns from md, capped by the 72rem container minus gutters and gap.
+const sizes = "(min-width: 1152px) 528px, (min-width: 768px) 46vw, 92vw";
 
 interface ProjectCardProps {
   project: Project;
-  /**
-   * `stacked`: cover, then title, role and summary below it.
-   * `overlay`: the old site's card — title and role printed over the blank top
-   * band every cover has, no summary. Needs a card at least ~320px wide.
-   */
-  variant?: "stacked" | "overlay";
   /** 2 when the cards sit directly under the page <h1>, 3 under a section <h2>. */
   headingLevel?: 2 | 3;
-  /** `sizes` for the cover. The default matches the 1/2/3-column project grid. */
-  sizes?: string;
+  /** Fetch the cover early: only for a card that is in the first screen. */
+  eager?: boolean;
 }
 
 /**
- * One project, linking to its page. The whole card is clickable via a stretched
- * link (the ::after of the title link covers the card), so there is still
- * exactly one link per card, and its focus ring outlines the whole card. The
- * role sits inside the link: two cards share the title "Central Asia Raya",
+ * The old site's project card: title and role printed over the blank top band
+ * every cover has. That band scales with the card, so the text does too, via
+ * container queries rather than the viewport. The whole card is clickable via a
+ * stretched link (the ::after of the title link covers the card), so there is
+ * still exactly one link per card, and its focus ring outlines the whole card.
+ * The role sits inside the link: two cards share the title "Central Asia Raya",
  * and the role is what tells them apart for screen readers.
  */
 export function ProjectCard({
   project,
-  variant = "stacked",
   headingLevel = 3,
-  sizes = gridSizes,
+  eager = false,
 }: ProjectCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const overlay = variant === "overlay";
 
   return (
-    <article
-      className={clsx(
-        "group relative",
-        overlay &&
-          "transition-transform duration-300 ease-out-expo hover:-translate-y-1",
-      )}
-    >
-      <div
-        className={clsx(
-          "overflow-hidden bg-surface-alt",
-          overlay ? "rounded-xl" : "rounded-2xl border border-line",
-        )}
-      >
+    <article className="group @container relative transition-transform duration-300 ease-out-expo hover:-translate-y-1">
+      <div className="overflow-hidden rounded-xl bg-surface-alt">
         <Image
           src={project.cover.src}
           alt={project.cover.alt}
           width={project.cover.width}
           height={project.cover.height}
           sizes={sizes}
-          className={clsx(
-            "h-auto w-full",
-            !overlay &&
-              "transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]",
-          )}
+          {...(eager && { fetchPriority: "high", loading: "eager" })}
+          className="h-auto w-full"
         />
       </div>
-      <Heading
-        className={clsx(
-          overlay
-            ? "absolute inset-x-0 top-0 px-5 pt-4 sm:px-10 sm:pt-7"
-            : "mt-6",
-        )}
-      >
+      <Heading className="absolute inset-x-0 top-0 px-4 pt-3 @xs:px-5 @xs:pt-4 @md:px-10 @md:pt-7">
         <Link
           href={`/works/${project.slug}`}
-          className={clsx(
-            "flex flex-col after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent",
-            overlay ? "after:rounded-xl" : "gap-1 after:rounded-2xl",
-          )}
+          className="flex flex-col after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
         >
-          <span
-            className={clsx(
-              overlay
-                ? "text-lg font-bold sm:text-2xl"
-                : "text-xl font-medium transition-colors group-hover:text-accent",
-            )}
-          >
+          <span className="text-base/tight font-bold @xs:text-lg/tight @md:text-2xl/tight">
             {project.title}
           </span>
-          <span
-            className={clsx(
-              overlay
-                ? "text-sm font-semibold sm:text-lg"
-                : "text-sm font-normal text-ink-muted",
-            )}
-          >
+          <span className="text-xs/normal font-semibold @xs:text-sm/normal @md:text-lg/normal">
             {project.roleLabel}
           </span>
         </Link>
       </Heading>
-      {!overlay && (
-        <p className="mt-3 text-sm/relaxed text-ink-muted">{project.summary}</p>
-      )}
+      {/* The old hover badge. Also on keyboard focus; decoration, the link says it all. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute top-6 right-6 hidden size-10 -translate-y-2 place-items-center rounded-full bg-ink text-surface opacity-0 transition duration-300 ease-out-expo group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 @md:grid"
+      >
+        <ArrowUpRight className="size-5" />
+      </span>
     </article>
   );
 }

@@ -20,6 +20,8 @@ export type ProjectSlug = "car" | "hope" | "car-intern";
 export interface NavItem {
   label: string;
   href: string;
+  /** Pages under this item, e.g. the project pages under Works (see lib/nav.ts). */
+  childPaths?: readonly string[];
 }
 
 export type SocialIcon = "github" | "linkedin" | "whatsapp" | "mail";

@@ -17,7 +17,7 @@ export function Intro() {
       <div className="bg-surface-alt pt-6 pb-16 sm:pb-20">
         <Container size="narrow" className="text-center">
           <h2 id="intro-heading" className="text-title font-bold">
-            <RichText value={intro.heading} emphasis="gradient" />
+            <RichText value={intro.heading} />
           </h2>
           <Reveal>
             <p className="mt-6 text-lead font-light text-ink-muted">
