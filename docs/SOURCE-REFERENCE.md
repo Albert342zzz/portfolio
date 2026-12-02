@@ -20,16 +20,16 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 ### Home (`home.blade.php`)
 
-| Baris   | Section lama                                                                       | Komponen baru                                    | Konten                                  |
-| ------- | ---------------------------------------------------------------------------------- | ------------------------------------------------ | --------------------------------------- |
-| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/WordReveal` (sekali jalan) | `homeCopy.hero`                         |
-| 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                                 | `homeCopy.intro`                        |
-| 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                          | `homeCopy.showcaseTags`                 |
-| 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`               | `stats`                                 |
-| 130–200 | "What People Say About Me" + carousel 5 testimoni                                  | `sections/Testimonials` + `ui/Carousel`          | `homeCopy.testimonials`, `testimonials` |
-| 204–272 | "Latest Creative Works…" + 3 kartu project                                         | `sections/FeaturedProjects` + `ui/ProjectCard`   | `homeCopy.works`, `featuredProjects`    |
-| 276–347 | "The ways I can help you" + 5 kartu service                                        | `sections/ServicesGrid`                          | `homeCopy.services`, `services`         |
-| 351–366 | "I value our relationships" + 2 logo klien                                         | `sections/ClientLogos`                           | `homeCopy.clients`, `clients`           |
+| Baris   | Section lama                                                                       | Komponen baru                                                       | Konten                                  |
+| ------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------- |
+| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/WordCycle` (berputar terus, pause saat hover) | `homeCopy.hero`                         |
+| 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                                                    | `homeCopy.intro`                        |
+| 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                                             | `homeCopy.showcaseTags`                 |
+| 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`                                  | `stats`                                 |
+| 130–200 | "What People Say About Me" + carousel 5 testimoni                                  | `sections/Testimonials` + `ui/Carousel`                             | `homeCopy.testimonials`, `testimonials` |
+| 204–272 | "Latest Creative Works…" + 3 kartu project                                         | `sections/FeaturedProjects` + `ui/ProjectCard`                      | `homeCopy.works`, `featuredProjects`    |
+| 276–347 | "The ways I can help you" + 5 kartu service                                        | `sections/ServicesGrid`                                             | `homeCopy.services`, `services`         |
+| 351–366 | "I value our relationships" + 2 logo klien                                         | `sections/ClientLogos`                                              | `homeCopy.clients`, `clients`           |
 
 ### About (`about.blade.php`)
 
@@ -116,15 +116,20 @@ Semua file asli dari `public/asset/` (33 file). Yang lain di `public/` lama (616
 
 Kembalikan kalau pemilik tidak setuju.
 
-| Lokasi                    | Teks lama                                                        | Teks baru                                                   | Alasan                         |
-| ------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------ |
-| `aboutCopy.whatIDo.body`  | "**At Your Company,** I specialize in creating…"                 | "I specialize in creating…"                                 | sisa placeholder template      |
-| `projects[hope].subtitle` | "Company Web **Profie**: …"                                      | "Company Web **Profile**: …"                                | typo                           |
-| `projects[hope].stack`    | "**Javacript**"                                                  | "JavaScript"                                                | typo                           |
-| `skillGroups`             | 8 bar: "Vue. js", "Angular. js", "Flutter Dart", … dengan persen | grup tanpa angka: "Vue.js", "Angular", "Flutter", "Dart", … | keputusan pemilik + typo spasi |
-| `homeCopy.works.heading`  | "Latest Creative Works,`<br>`and Selected Projects"              | tanpa `<br>`                                                | line break urusan layout       |
-| `stats[1]`                | animasi dari 4 ke 98                                             | dari 0                                                      | keanehan Canvas                |
-| footer                    | "Copyrights © 2023 All Rights Reserved by Canvas Inc."           | "© {tahun} Albert David" (diterapkan di Fase 4)             | sisa template                  |
+| Lokasi                                                               | Teks lama                                                        | Teks baru                                                                          | Alasan                                          |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `aboutCopy.whatIDo.body`                                             | "**At Your Company,** I specialize in creating…"                 | "I specialize in creating…"                                                        | sisa placeholder template                       |
+| `projects[hope].subtitle`                                            | "Company Web **Profie**: …"                                      | "Company Web **Profile**: …"                                                       | typo                                            |
+| `projects[hope].stack`                                               | "**Javacript**"                                                  | "JavaScript"                                                                       | typo                                            |
+| `skillGroups`                                                        | 8 bar: "Vue. js", "Angular. js", "Flutter Dart", … dengan persen | grup tanpa angka: "Vue.js", "Angular", "Flutter", "Dart", …                        | keputusan pemilik + typo spasi                  |
+| `homeCopy.works.heading`                                             | "Latest Creative Works,`<br>`and Selected Projects"              | tanpa `<br>`                                                                       | line break urusan layout                        |
+| `stats[1]`                                                           | animasi dari 4 ke 98                                             | dari 0                                                                             | keanehan Canvas                                 |
+| footer                                                               | "Copyrights © 2023 All Rights Reserved by Canvas Inc."           | "© {tahun} Albert David" (diterapkan di Fase 4)                                    | sisa template                                   |
+| `site.role`, hero, intro, project CAR                                | "Full Stack Developer"                                           | "Software Engineer" (jabatan di CV)                                                | update pemilik, Des 2026                        |
+| lokasi (`site`, intro, Personal Information)                         | Yogyakarta                                                       | Jakarta                                                                            | update pemilik, Des 2026                        |
+| `stats`                                                              | 2+ tahun · 98% of works completed · 2 companies                  | 4+ tahun · 4 companies · 2 platforms: web & mobile                                 | update pemilik; "98%" tidak menjelaskan apa-apa |
+| `skillGroups`                                                        | —                                                                | + React, Next.js, PostgreSQL, grup AI (Claude, Claude Code, ChatGPT, Gemini, Grok) | update pemilik                                  |
+| bio hero/intro/about, "What I Do", "I Do It for Them", kartu layanan | teks lama                                                        | ditulis ulang dari CV, gaya santai; menyebut Bank Raya dan kantor pajak Raja Ampat | permintaan pemilik                              |
 
 **Sengaja tidak diedit:** kelima testimoni disalin kata per kata, termasuk tata bahasa dan huruf kecilnya — itu kata-kata orang lain.
 
@@ -134,7 +139,7 @@ Kembalikan kalau pemilik tidak setuju.
 
 Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu keputusan:
 
-1. **Statistik basi.** "2+ Years of Experience" dan "2 Companies" — dengan "Since 2021", per 2026 itu 5+ tahun. Ada di `src/content/stats.ts`.
+1. ~~**Statistik basi.**~~ Selesai Des 2026: diganti pemilik dari CV (lihat §4).
 2. **Tidak ada project setelah 2022.** Project terbaru tertulis "2022 \*Still being updated regularly." Kalau ada pekerjaan baru, tinggal tambah entri di `src/content/projects.ts` — halaman, sitemap, dan prev/next ikut otomatis.
 3. **Tanggal lahir dipublikasikan** ("14 September 2000" di Personal Information). Pertimbangkan dari sisi privasi; menghapusnya cukup satu baris di `src/content/personal.ts`.
 4. **Link CV Google Drive** — pastikan masih bisa diakses publik. Pertimbangkan menyimpan salinan PDF di `public/` sebagai fallback.

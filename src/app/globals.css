@@ -63,8 +63,10 @@
   --text-title--letter-spacing: -0.01em;
   --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
   --text-lead--line-height: 1.6;
-  /* text-hero: the home <h1> only. Floor keeps "FULL STACK" on one 320px line. */
-  --text-hero: clamp(2.25rem, 0.75rem + 7.5vw, 7.5rem);
+  /* text-hero: the home <h1> only, one word at a time. Floor keeps the longer
+     word on one 320px line; the svh cap keeps the whole hero, buttons included,
+     in the first screen of a short laptop window. */
+  --text-hero: clamp(2.5rem, min(0.5rem + 10vw, 16svh), 10rem);
   --text-hero--line-height: 1.05;
 
   /* py-section: vertical rhythm between sections */
@@ -74,12 +76,27 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* animate-word-in: WordReveal. `both` holds the start state during the stagger delay. */
-  --animate-word-in: word-in 0.9s var(--ease-out-expo) both;
-  @keyframes word-in {
-    from {
+  /*
+   * animate-word-cycle: WordCycle, two words taking turns. Each is shown for
+   * the first half of the cycle and hidden for the second; the second word
+   * starts half a cycle late. `both` keeps it hidden while it waits.
+   */
+  --animate-word-cycle: word-cycle var(--word-cycle-duration)
+    var(--ease-out-expo) infinite both;
+  @keyframes word-cycle {
+    0% {
       opacity: 0;
-      translate: 0 0.35em;
+      translate: 0 0.3em;
+    }
+    8%,
+    42% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    50%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.3em;
     }
   }
 }
@@ -87,6 +104,7 @@
 @layer base {
   :root {
     color-scheme: light; /* light-only site: keep native controls and scrollbars light */
+    --word-cycle-duration: 6s; /* WordCycle: both words, so 3s each */
   }
 
   /* Scroll lock while a modal <dialog> (mobile menu, lightbox) is open. */

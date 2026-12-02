@@ -10,7 +10,7 @@
 | 3    | Design system                                                  | ✅ selesai |
 | 4a   | Shell: Header, MobileMenu, Footer `#contact`, ikon, skip link  | ✅ selesai |
 | 4b   | Shell: nav aktif (`aria-current`), `GoToTop`, `not-found.tsx`  | ✅ selesai |
-| 5    | Primitif animasi (`Reveal`, `Counter`, `WordReveal`)           | ✅ selesai |
+| 5    | Primitif animasi (`Reveal`, `Counter`, `WordCycle`)            | ✅ selesai |
 | 6    | Works index + project detail                                   | ✅ selesai |
 | 7    | Home                                                           | ✅ selesai |
 | 8    | About                                                          | ✅ selesai |
@@ -104,6 +104,12 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - `Carousel`: `[scrollbar-width:none]` → `scrollbar-none`.
     - ESLint tetap versi 9: `eslint-plugin-jsx-a11y` belum mendukung ESLint 10.
     - Paket: `npm audit fix` (`cross-spawn`, `minimatch`, `typescript-eslint`; hanya alat development), React 19.3.1, Tailwind 4.3.5, `@types/react` 19.3.3.
+45. **Konten dari CV + kata hero berputar lagi (koreksi atas no. 26).** Pemilik memperbarui konten dari CV-nya (jabatan Software Engineer, Jakarta, statistik, skill, bio; rinciannya di SOURCE-REFERENCE §4) dan meminta dua kata hero bergantian terus seperti situs lama.
+    - `ui/WordReveal` diganti `ui/WordCycle`: satu kata tampil bergantian tanpa henti, CSS murni (keyframes `word-cycle`, `--word-cycle-duration` 6s), jadi tetap Server Component dan jalan tanpa JS.
+    - **Tanpa tombol pause** (keputusan pemilik): sempat dibuat tombol pause kecil, lalu dihapus atas permintaan pemilik, yang sudah tahu bahwa gerak tanpa henti tanpa kontrol pause tidak lolos WCAG 2.2.2. Yang tersisa: hover pada kata menghentikan keduanya.
+    - Screen reader membaca frasa utuh sekali; salinan yang bergerak `aria-hidden`. Dengan reduced motion frasa tampil diam (dua baris).
+    - `text-hero` diperbesar ke `clamp(2.5rem, min(0.5rem + 10vw, 16svh), 10rem)` karena kini hanya satu kata per baris; "SOFTWARE" muat di 320px.
+    - **Seluruh hero, termasuk kedua tombol, terlihat saat halaman pertama dimuat** (permintaan pemilik). Ukuran kata, padding, dan jarak antarbagian kini ikut tinggi layar (`svh`). Di HP, paragraf memakai `text-base` dan kedua tombol satu baris (`size="lg"`, `gap-x-3`). Dicek muat di 1920×950, 1536×730, 1366×657, 1280×590, 1024×600, 768×900, 414×720, 390×664, 375×553, dan 360×640. Di 320×568 tombol turun ke baris kedua dan terpotong 36px.
 
 ---
 

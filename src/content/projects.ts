@@ -26,8 +26,8 @@ const allProjects: Project[] = [
     order: 1,
     featured: true,
     title: "Central Asia Raya",
-    roleLabel: "Full Stack Developer",
-    heading: "Central Asia Raya (Full Stack Developer)",
+    roleLabel: "Software Engineer",
+    heading: "Central Asia Raya (Software Engineer)",
     subtitle:
       "i-CARe App: Web and Mobile Application for Admin and Customer Service",
     summary:
@@ -160,8 +160,8 @@ const allProjects: Project[] = [
     order: 3,
     featured: true,
     title: "Central Asia Raya",
-    roleLabel: "Full Stack Developer (Internship)",
-    heading: "Central Asia Raya (Full Stack Developer - Internship)",
+    roleLabel: "Software Engineer (Internship)",
+    heading: "Central Asia Raya (Software Engineer - Internship)",
     subtitle: "i-CARe App: Web Application for Admin and Customer Service",
     summary:
       "Internship on the i-CARe web app with Angular and Spring Boot, plus automated testing with Selenium and Appium.",

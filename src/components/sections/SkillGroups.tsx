@@ -13,6 +13,13 @@ import { skillGroups } from "@/content/skills";
  * sits on grey, which ShowcaseBand continues, like Intro does on home.
  */
 export function SkillGroups() {
+  // Rows of three on large screens; a short last row splits its width evenly.
+  const lastRowStart = skillGroups.length - (skillGroups.length % 3);
+  const lastRowSpan = {
+    1: "lg:col-span-6",
+    2: "lg:col-span-3",
+  }[skillGroups.length % 3];
+
   return (
     <section aria-labelledby="skills-heading">
       <Wave className="text-surface-alt" />
@@ -21,12 +28,13 @@ export function SkillGroups() {
           <h2 id="skills-heading" className="text-center text-title font-bold">
             {aboutCopy.skills.heading}
           </h2>
-          {/* Three cards, then two wider ones, so the five fill both rows. */}
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {skillGroups.map((group, i) => (
               <li
                 key={group.label}
-                className={clsx(i < 3 ? "lg:col-span-2" : "lg:col-span-3")}
+                className={clsx(
+                  i < lastRowStart ? "lg:col-span-2" : lastRowSpan,
+                )}
               >
                 <Reveal delay={(i % 3) * 100} className="h-full">
                   <TintCard index={i} className="h-full">

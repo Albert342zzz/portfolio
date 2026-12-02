@@ -34,6 +34,7 @@ Sebelum menyatakan fase selesai: `typecheck`, `lint`, `build`, **dan** `build:st
 - **Konten tinggal di `src/content/`**, tidak pernah di-hardcode di JSX. Setiap gambar adalah `ImageAsset` dengan `alt` nyata dan `width`/`height`.
 - **Skill ditampilkan sebagai grup tag tanpa persentase** (keputusan pemilik, ditegaskan lagi saat restyle 11c).
 - **Tanpa form kontak** — mailto, WhatsApp, dan social link saja.
+- **Kata hero berputar terus tanpa tombol pause** (`ui/WordCycle`), seperti situs lama. Pemilik memilih ini dengan sadar bahwa itu tidak lolos WCAG 2.2.2; jangan tambahkan tombol lagi. Pause saat hover dan versi diam untuk reduced motion tetap dipertahankan.
 - **Git dipegang pemilik.** Jangan jalankan `git init`, `commit`, `push`, atau perintah `gh` apa pun. Cukup beri tahu kapan titik commit yang enak.
 
 ## Konvensi Next 16 yang berbeda dari kebiasaan lama

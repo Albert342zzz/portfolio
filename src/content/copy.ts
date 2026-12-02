@@ -41,21 +41,18 @@ export const notFoundCopy = {
 export const homeCopy = {
   hero: {
     eyebrow: "Hi, I'm Albert. I'm Experienced as a",
-    /**
-     * The old site cycled these two words endlessly; WordReveal now brings them
-     * in once, in order (endless motion would need a pause control, WCAG 2.2.2).
-     */
-    rotatingWords: ["Full Stack", "Developer"],
-    body: "With a solid background in both front-end and back-end development, I have successfully delivered numerous web and mobile applications tailored to meet diverse business needs. My expertise in various programming languages and frameworks ensures that I can build scalable, efficient, and user-friendly solutions.",
+    /** Shown one at a time, in turn, as on the old site (ui/WordCycle). */
+    rotatingWords: ["Software", "Engineer"],
+    body: "For the past four years I've been building web and mobile apps, mostly with Flutter and Next.js, for banking, insurance and local government. I like screens that are easy to use, and I work closely with backend and QA so features actually ship and keep working.",
     primaryCta: { label: "View my Works", href: "/works" },
     secondaryCta: { label: "Contact Me", href: "/#contact" },
   },
   intro: {
     heading: [
-      "Full Stack Developer, Based in ",
-      { em: "Yogyakarta, Indonesia. Since 2021." },
+      "Software Engineer since 2021. ",
+      { em: "Based in Jakarta." },
     ] satisfies RichText,
-    body: "A graduate of Informatics in 2022. Who successfully obtained a prestigious scholarship in collaboration with an insurance company and has continued to work as a Fullstack Developer to date. Proficient in utilizing cutting-edge technologies to optimize processes and enhance overall efficiency. I have high motivation and enthusiasm at work, am proactive, detail-oriented, responsible, a fast learner, and capable of working well independently or in a team.",
+    body: "I studied Informatics at Atma Jaya Yogyakarta University on a scholarship backed by an insurance company and graduated in 2022. Right now I'm at Bank Raya, building savings features like Saku Bisnis and Uang Saku for the Raya app. I'm proactive, I care about the small details, I pick up new things fast, and I'm just as happy working solo as in a team.",
   },
   /** Text over the old parallax band (home and about). */
   showcaseTags: ["#developer", "#programmer"],
@@ -85,32 +82,28 @@ export const aboutCopy = {
   /** Page <h1> and nav label; the old About page had no visible title. */
   title: "About Me",
   metaDescription:
-    "About Albert David: Informatics graduate and full stack developer in Yogyakarta, Indonesia. Skills, background, and the companies he has worked with.",
+    "About Albert David: Informatics graduate and software engineer in Jakarta, Indonesia. Skills, background, and the companies he has worked with.",
   statement: [
     "A ",
     { em: "2022" },
-    " graduate of ",
+    " ",
     { em: "Informatics" },
-    " who earned a prestigious scholarship through an ",
-    { em: "Insurance Company" },
-    " partnership. Currently working as a ",
-    { em: "Fullstack Developer" },
-    ", leveraging advanced technologies to optimize processes and boost efficiency. ",
-    { em: "Highly motivated" },
-    ", ",
-    { em: "enthusiastic" },
-    ", ",
-    { em: "proactive" },
+    " graduate who studied on an ",
+    { em: "insurance company" },
+    " scholarship, now a ",
+    { em: "Software Engineer" },
+    " in Jakarta with ",
+    { em: "4+ years" },
+    " of building web and mobile apps. ",
+    { em: "Proactive" },
     ", ",
     { em: "detail-oriented" },
     ", ",
-    { em: "responsible" },
-    ", ",
-    { em: "a quick learner" },
-    ", and able to work effectively both ",
-    { em: "independently" },
-    " and in ",
-    { em: "teams." },
+    { em: "quick to learn" },
+    ", and just as good ",
+    { em: "on my own" },
+    " as ",
+    { em: "in a team." },
   ] satisfies RichText,
   photo: {
     src: "/images/me.jpg",
@@ -125,11 +118,11 @@ export const aboutCopy = {
   skills: { heading: "Skills" },
   whatIDo: {
     heading: ["What I Do ", { em: "&" }, " How I Do"] satisfies RichText,
-    body: "I specialize in creating innovative and user-friendly web and mobile applications tailored to meet your business needs. Our process begins with understanding your vision through detailed consultations, followed by a collaborative development approach to ensure every feature aligns perfectly with your goals. Utilizing the latest technologies and best practices, I deliver high-quality solutions that drive results and enhance user experience.",
+    body: "I build web and mobile apps that are easy to use and hold up once they're live. I start by making sure I really get what you need, then turn the designs into screens, connect them to the APIs, and keep testing and fixing with QA until it's solid.",
   },
   forThem: {
     heading: ["I Do It for ", { em: "Them" }] satisfies RichText,
-    body: "Throughout my career, I have had the privilege of working with several esteemed companies where I gained invaluable experience and honed my skills. I have contributed to innovative projects at Central Asia Raya (Intern), collaborated on advanced web development at Hope Indonesia Training Center, and improved customer experience at Central Asia Raya. These diverse roles have provided me with a strong foundation and have prepared me to tackle new challenges in the tech industry.",
+    body: "So far I've worked with four companies. I started as an intern at Central Asia Raya, came back after graduating, and built the i-CARe insurance apps for web and mobile. On the side I made a company profile site for Hope Indonesia Training Center and a tax web app for the Raja Ampat regional tax office. Now I'm at Bank Raya, working on the Raya digital banking app. Each one taught me something new.",
   },
 } as const;
 

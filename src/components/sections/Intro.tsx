@@ -5,7 +5,7 @@ import { Wave } from "@/components/ui/Wave";
 import { homeCopy } from "@/content/copy";
 
 /**
- * "Full Stack Developer, Based in Yogyakarta…" and the bio, centred on the grey
+ * "Software Engineer since 2021. Based in Jakarta." and the bio, centred on the grey
  * band that opens with a wave. ShowcaseBand follows on the same grey.
  */
 export function Intro() {

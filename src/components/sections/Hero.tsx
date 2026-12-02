@@ -2,7 +2,7 @@ import { ArrowDownCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { WordReveal } from "@/components/ui/WordReveal";
+import { WordCycle } from "@/components/ui/WordCycle";
 import { homeCopy } from "@/content/copy";
 
 /**
@@ -27,7 +27,7 @@ function HeroShapes() {
 
 /**
  * Home opener. The eyebrow sits inside the <h1>, so the heading reads as the
- * whole sentence ("Hi, I'm Albert. I'm Experienced as a Full Stack Developer")
+ * whole sentence ("Hi, I'm Albert. I'm Experienced as a Software Engineer")
  * and carries the name, rather than just the job title.
  */
 export function Hero() {
@@ -39,22 +39,34 @@ export function Hero() {
       className="relative isolate overflow-hidden"
     >
       <HeroShapes />
-      {/* Fills the first screen below the 6rem header from md up. */}
-      <Container className="flex flex-col items-center py-20 text-center md:min-h-[calc(100svh-6rem)] md:justify-center">
+      {/*
+       * Fills the first screen below the 6rem header from md up. Padding and
+       * gaps shrink with the screen's height (svh: browser toolbars showing),
+       * so the buttons are on screen at first load on short laptops and phones.
+       */}
+      <Container className="flex flex-col items-center py-[clamp(1.5rem,8svh,5rem)] text-center md:min-h-[calc(100svh-6rem)] md:justify-center">
         <h1 id="hero-heading">
           <span className="block text-xl font-bold tracking-wider sm:text-2xl">
             {hero.eyebrow}
           </span>
           <span className="mt-4 block text-hero font-black uppercase">
-            <WordReveal
+            <WordCycle
               words={hero.rotatingWords}
-              wordClassName={() => "text-gradient-spectrum"}
+              wordClassName="text-gradient-spectrum"
             />
           </span>
         </h1>
-        <p className="mt-8 max-w-xl text-lead">{hero.body}</p>
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-          <ButtonLink href={hero.primaryCta.href} size="xl" variant="dark">
+        <p className="mt-[clamp(1rem,3.5svh,2rem)] max-w-2xl text-base/relaxed sm:text-lead">
+          {hero.body}
+        </p>
+        {/* Both on one row from 360px, so phones don't spend a second row on them. */}
+        <div className="mt-[clamp(1.5rem,5svh,3rem)] flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-8">
+          <ButtonLink
+            href={hero.primaryCta.href}
+            size="lg"
+            variant="dark"
+            className="sm:h-16 sm:px-10"
+          >
             {hero.primaryCta.label}
             <ArrowRight aria-hidden />
           </ButtonLink>

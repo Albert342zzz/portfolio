@@ -11,7 +11,7 @@ export const personalInfo: PersonalInfoItem[] = [
     value: site.phone.display,
     href: `https://wa.me/${site.phone.e164}`,
   },
-  { label: "Current Location", value: "Yogyakarta" },
+  { label: "Current Location", value: "Jakarta" },
   { label: "Degree", value: "Bachelor of Informatics" },
   { label: "Education", value: "Atma Jaya Yogyakarta University" },
 ];
