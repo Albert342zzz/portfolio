@@ -21,9 +21,50 @@ const cover = (slug: ProjectSlug, alt: string): ImageAsset => ({
 });
 
 const allProjects: Project[] = [
+  // From the owner's CV (Dec 2026). No cover or screenshots yet: cards and the
+  // project page show a "coming soon" panel until the owner supplies them.
+  {
+    slug: "bank-raya",
+    period: { start: "2024-09" },
+    featured: true,
+    title: "Bank Raya",
+    roleLabel: "Frontend Developer",
+    heading: "Bank Raya (Frontend Developer)",
+    subtitle: "Raya App: Digital Banking for Everyday Needs",
+    summary:
+      "Savings features like Saku Bisnis and Uang Saku for the Raya digital banking app, built in Flutter with Next.js web views.",
+    description:
+      "At Bank Raya I work on Raya, the bank's digital banking app. Most of my time goes into the savings features, like Saku Bisnis and Uang Saku, which are built around the different things people save for day to day. I build the screens in Flutter, plus some web views in Next.js and React that run inside the app, and hook them up to the backend APIs. I also sort out what each API needs with the backend engineers and outside vendors, and test and fix things together with QA until they're stable.",
+    gallery: [],
+    stack: ["Flutter", "Dart", "Next.js", "React", "REST API"],
+    client: "PT Bank Raya Indonesia Tbk",
+    createdBy: "Albert David",
+    completedOn: "2024 *Still being updated regularly.",
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=id.co.bankraya.apps",
+  },
+  {
+    slug: "raja-ampat",
+    period: { start: "2024-10", end: "2025-04" },
+    featured: true,
+    title: "Raja Ampat Regional Tax Agency",
+    roleLabel: "Frontend Engineer (Freelance)",
+    heading: "Raja Ampat Regional Tax Agency (Frontend Engineer)",
+    subtitle: "Regional Tax Management Web Application",
+    summary:
+      "Freelance frontend work on a web app for managing regional taxes and levies in Raja Ampat, built with Laravel.",
+    description:
+      "As a freelancer, I worked on the frontend of a web app that the Raja Ampat regional tax agency uses to manage local taxes and levies. It's built with Laravel, HTML, CSS and JavaScript. I made clean, modern screens that stay consistent across the whole app and work on any screen size, and I worked with the client and the backend developers to pin down the requirements and connect the pages to the REST APIs.",
+    gallery: [],
+    stack: ["Laravel", "HTML", "CSS", "JavaScript", "REST API"],
+    client: "Badan Pengelola Pajak dan Retribusi Daerah Kabupaten Raja Ampat",
+    createdBy: "Albert David",
+    completedOn: "2025",
+    liveUrl: "https://simpatda.rajaampatkab.go.id/login",
+  },
   {
     slug: "car",
-    order: 1,
+    period: { start: "2022-09", end: "2024-08" },
     featured: true,
     title: "Central Asia Raya",
     roleLabel: "Software Engineer",
@@ -93,16 +134,16 @@ const allProjects: Project[] = [
     stack: ["Flutter", "Spring Boot", "Java", "SQL", "REST API"],
     client: "PT. AJ Central Asia Raya",
     createdBy: "Albert David (i-CARe Team)",
-    completedOn: "2022 *Still being updated regularly.",
-    liveUrl: "https://icare.car.co.id/",
+    completedOn: "2024",
+    liveUrl: "https://play.google.com/store/apps/details?id=co.icare.car",
   },
   {
     slug: "hope",
-    order: 2,
+    period: { start: "2023-03", end: "2023-05" },
     featured: true,
     title: "Hope Indonesia Training Center",
-    roleLabel: "Web Developer (Freelance)",
-    heading: "Hope Indonesia Training Center (Web Developer)",
+    roleLabel: "Frontend Engineer (Freelance)",
+    heading: "Hope Indonesia Training Center (Frontend Engineer)",
     subtitle: "Company Web Profile: Hope Indonesia Training Center",
     summary:
       "Freelance company profile website for Hope Indonesia Training Center, built with Laravel.",
@@ -152,12 +193,12 @@ const allProjects: Project[] = [
     stack: ["HTML", "CSS", "JavaScript", "Laravel"],
     client: "Hope Indonesia Training Center",
     createdBy: "Albert David",
-    completedOn: "2022",
+    completedOn: "2023",
     liveUrl: "https://hopeindonesiatc.com/",
   },
   {
     slug: "car-intern",
-    order: 3,
+    period: { start: "2021-07", end: "2021-12" },
     featured: true,
     title: "Central Asia Raya",
     roleLabel: "Software Engineer (Internship)",
@@ -206,8 +247,19 @@ const allProjects: Project[] = [
   },
 ];
 
+const startYear = (p: Project) => Number(p.period.start.slice(0, 4));
+/** "YYYY-MM" strings sort as dates; no end means still going, so newest. */
+const endKey = (p: Project) => p.period.end ?? "9999-12";
+
+/**
+ * Newest first, the order the works timeline needs: by start year, then within
+ * a year whatever ran latest (so a current job leads), then latest start.
+ */
 export const projects: Project[] = [...allProjects].sort(
-  (a, b) => a.order - b.order,
+  (a, b) =>
+    startYear(b) - startYear(a) ||
+    endKey(b).localeCompare(endKey(a)) ||
+    b.period.start.localeCompare(a.period.start),
 );
 
 export const projectSlugs = projects.map((p) => p.slug);
@@ -218,7 +270,7 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** Previous/next by `order`, wrapping around so every detail page has both. */
+/** Previous/next in listing order, wrapping around so every detail page has both. */
 export function adjacentProjects(slug: ProjectSlug): {
   prev: Project;
   next: Project;

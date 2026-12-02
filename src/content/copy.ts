@@ -129,7 +129,7 @@ export const aboutCopy = {
 export const worksCopy = {
   title: "Works",
   metaDescription:
-    "Selected projects by Albert David: the i-CARe web and mobile apps for Central Asia Raya and a company profile site for Hope Indonesia Training Center.",
+    "Selected projects by Albert David: the Raya digital banking app for Bank Raya, a regional tax web app for Raja Ampat, the i-CARe web and mobile apps for Central Asia Raya, and a company profile site for Hope Indonesia Training Center.",
   heading: [
     "Latest Creative ",
     { em: "Works" },
@@ -156,6 +156,10 @@ export const projectCopy = {
   galleryLabel: "Project screenshots",
   /** Dot buttons: "Show screenshot 1", "Show screenshot 2", … */
   goTo: "Show screenshot",
+  /** Stands in for a missing cover or screenshots. */
+  comingSoon: "Screenshots coming soon",
+  /** End of a period that is still going: "Sep 2024 – Present". */
+  present: "Present",
 } as const;
 
 /** Labels for the interactive ui/ leaves (Carousel, Gallery lightbox). */

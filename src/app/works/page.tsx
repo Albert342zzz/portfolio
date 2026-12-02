@@ -1,4 +1,4 @@
-import { ProjectGrid } from "@/components/sections/ProjectGrid";
+import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { worksCopy } from "@/content/copy";
@@ -25,7 +25,7 @@ export default function WorksPage() {
           description={worksCopy.body}
           className="mb-14 lg:ml-[calc(100%/12)]"
         />
-        <ProjectGrid projects={projects} headingLevel={2} eagerFirst />
+        <ProjectTimeline projects={projects} />
       </Container>
     </section>
   );

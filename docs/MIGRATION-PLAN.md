@@ -111,6 +111,11 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - `text-hero` diperbesar ke `clamp(2.5rem, min(0.5rem + 10vw, 16svh), 10rem)` karena kini hanya satu kata per baris; "SOFTWARE" muat di 320px.
     - **Seluruh hero, termasuk kedua tombol, terlihat saat halaman pertama dimuat** (permintaan pemilik). Ukuran kata, padding, dan jarak antarbagian kini ikut tinggi layar (`svh`). Di HP, paragraf memakai `text-base` dan kedua tombol satu baris (`size="lg"`, `gap-x-3`). Dicek muat di 1920×950, 1536×730, 1366×657, 1280×590, 1024×600, 768×900, 414×720, 390×664, 375×553, dan 360×640. Di 320×568 tombol turun ke baris kedua dan terpotong 36px.
 
+46. **Project dari CV + timeline di halaman Works.** Bank Raya dan Raja Ampat ditambahkan sebagai placeholder (teks dari CV, tanpa cover/screenshot; lihat SOURCE-REFERENCE §5). Hope dan Central Asia Raya disamakan dengan CV.
+    - `Project.order` dihapus, diganti `period: { start, end? }` (`YYYY-MM` dari CV, tanpa `end` = masih berjalan). Urutan di semua tempat (Works, home, Previous/Next) kini dihitung dari periode: tahun mulai terbaru dulu, lalu dalam tahun yang sama yang berakhir paling akhir (pekerjaan aktif di atas). Jadi hanya ada satu sumber urutan.
+    - **Works** memakai `sections/ProjectTimeline`: garis vertikal, satu `<h2>` tahun mulai per grup, kartu `<h3>` di bawahnya, periode (`ui/PeriodRange`, elemen `<time>`) di bawah tiap kartu. Di HP tahun ada di atas garis; mulai `lg` tahun pindah ke kolom kiri. Home tetap grid biasa tanpa periode.
+    - `cover` kini opsional dan `gallery` boleh kosong: `ProjectCard` dan `ProjectGallery` menampilkan panel "Screenshots coming soon". "What I Do" di About hanya memakai project yang punya cover.
+
 ---
 
 ## Context

@@ -7,7 +7,8 @@ import { featuredProjects } from "@/content/projects";
 
 /**
  * "What I Do & How I Do". The old page showed two stock photos of strangers
- * here; the two project cards keep that layout with the owner's own work.
+ * here; the two project cards keep that layout with the owner's own work, so
+ * only projects that already have a cover qualify, never a placeholder.
  */
 export function WhatIDo() {
   const { whatIDo } = aboutCopy;
@@ -27,7 +28,9 @@ export function WhatIDo() {
           </p>
         </Reveal>
         <div className="mt-14">
-          <ProjectGrid projects={featuredProjects.slice(0, 2)} />
+          <ProjectGrid
+            projects={featuredProjects.filter((p) => p.cover).slice(0, 2)}
+          />
         </div>
       </Container>
     </section>

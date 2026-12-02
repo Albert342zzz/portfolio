@@ -15,7 +15,8 @@ export interface ImageAsset {
 /** Inline text with emphasised runs, e.g. ["Based in ", { em: "Yogyakarta" }]. */
 export type RichText = ReadonlyArray<string | { em: string }>;
 
-export type ProjectSlug = "car" | "hope" | "car-intern";
+export type ProjectSlug =
+  "bank-raya" | "raja-ampat" | "car" | "hope" | "car-intern";
 
 export interface NavItem {
   label: string;
@@ -54,6 +55,9 @@ export interface SiteConfig {
   socials: SocialLink[];
 }
 
+/** "2024-09". */
+export type YearMonth = `${number}-${number}`;
+
 export interface Project {
   slug: ProjectSlug;
   /** Client / company name shown as the card title. */
@@ -65,7 +69,9 @@ export interface Project {
   /** One-liner for cards and meta descriptions. */
   summary: string;
   description: string;
-  cover: ImageAsset;
+  /** Missing until the owner supplies one: cards then show a "coming soon" panel. */
+  cover?: ImageAsset;
+  /** Empty until the owner supplies screenshots: the page then shows a placeholder. */
   gallery: ImageAsset[];
   stack: string[];
   client: string;
@@ -73,8 +79,11 @@ export interface Project {
   completedOn: string;
   liveUrl?: string;
   featured: boolean;
-  /** Listing order (1 = first) and the basis for prev/next navigation. */
-  order: number;
+  /**
+   * When the owner worked on it, from the CV. Sets the listing order everywhere
+   * (newest first) and the year groups on the works page.
+   */
+  period: { start: YearMonth; end?: YearMonth };
 }
 
 export interface Testimonial {

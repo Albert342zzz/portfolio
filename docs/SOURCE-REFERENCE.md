@@ -51,6 +51,8 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 | Heading "Latest Creative **Works** & Selected **Projects**" + paragraf | `app/works/page.tsx`                | `worksCopy` |
 | 3 kartu project dengan overlay hover                                   | `ui/ProjectCard` (sama dengan home) | `projects`  |
 
+Sejak Des 2026 kartu di halaman Works disusun sebagai timeline per tahun mulai (`sections/ProjectTimeline`), dengan periode dari CV di bawah tiap kartu. Situs lama hanya grid dua kolom.
+
 ### Detail project (`car.blade.php`, `hope.blade.php`, `car-intern.blade.php` → satu `app/works/[slug]/page.tsx`)
 
 | Section lama                                         | Komponen baru                                                    | Field `Project`                                  |
@@ -129,6 +131,8 @@ Kembalikan kalau pemilik tidak setuju.
 | lokasi (`site`, intro, Personal Information)                         | Yogyakarta                                                       | Jakarta                                                                            | update pemilik, Des 2026                        |
 | `stats`                                                              | 2+ tahun · 98% of works completed · 2 companies                  | 4+ tahun · 4 companies · 2 platforms: web & mobile                                 | update pemilik; "98%" tidak menjelaskan apa-apa |
 | `skillGroups`                                                        | —                                                                | + React, Next.js, PostgreSQL, grup AI (Claude, Claude Code, ChatGPT, Gemini, Grok) | update pemilik                                  |
+| `projects[hope]`                                                     | "Web Developer (Freelance)", selesai 2022                        | "Frontend Engineer (Freelance)", 2023                                              | disamakan dengan CV (Mar–Mei 2023)              |
+| `projects[car].completedOn`                                          | "2022 *Still being updated regularly."                           | "2024"                                                                             | disamakan dengan CV (keluar Agu 2024)           |
 | bio hero/intro/about, "What I Do", "I Do It for Them", kartu layanan | teks lama                                                        | ditulis ulang dari CV, gaya santai; menyebut Bank Raya dan kantor pajak Raja Ampat | permintaan pemilik                              |
 
 **Sengaja tidak diedit:** kelima testimoni disalin kata per kata, termasuk tata bahasa dan huruf kecilnya — itu kata-kata orang lain.
@@ -140,7 +144,7 @@ Kembalikan kalau pemilik tidak setuju.
 Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu keputusan:
 
 1. ~~**Statistik basi.**~~ Selesai Des 2026: diganti pemilik dari CV (lihat §4).
-2. **Tidak ada project setelah 2022.** Project terbaru tertulis "2022 \*Still being updated regularly." Kalau ada pekerjaan baru, tinggal tambah entri di `src/content/projects.ts` — halaman, sitemap, dan prev/next ikut otomatis.
+2. **Project dari CV masih placeholder.** `bank-raya` dan `raja-ampat` belum punya cover dan screenshot; kartu dan halamannya menampilkan panel "Screenshots coming soon" sampai pemilik mengirim gambarnya. Nama "Raja Ampat Regional Tax Agency" adalah terjemahan sementara.
 3. **Tanggal lahir dipublikasikan** ("14 September 2000" di Personal Information). Pertimbangkan dari sisi privasi; menghapusnya cukup satu baris di `src/content/personal.ts`.
 4. **Link CV Google Drive** — pastikan masih bisa diakses publik. Pertimbangkan menyimpan salinan PDF di `public/` sebagai fallback.
 5. **Foto profil** — lihat catatan `me.jpg` di §2.
