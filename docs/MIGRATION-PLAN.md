@@ -118,6 +118,8 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 
 47. **Ikon kartu layanan kembali ke ikon situs lama** (keputusan pemilik, setelah diberi tahu soal lisensi). Lucide diganti lima file di `public/images/services/`: dua SVG dari demo SEO template Canvas (disalin apa adanya; tidak berisi skrip), tiga PNG dari folder `asset/` lama yang dikecilkan dari 512px ke 128px (15–129 KB jadi 2–9 KB). `Service.icon` kini `ImageAsset`; tipe `ServiceIcon` dan peta `serviceIcons` dihapus. Ikon dirender dengan `alt=""` karena judul kartu tepat di bawahnya sudah menyebut layanannya.
 
+48. **Skills di About ditata ulang dari CV.** Tujuh kelompok dan urutan persis seperti CV (Programming Languages, Frontend, Backend, Database, Architecture, Tools, AI); PostgreSQL dan Grok, tambahan pemilik, di akhir kelompoknya. Testing (Selenium, Appium) dihapus karena tidak ada di daftar skill CV. Tampilan bento di grid 6 kolom (3+3, 2+2+2, 3+3). Tiap kartu dibuka ikon berwarna bergaya ikon layanan (garis gelap, isian pastel), digambar sendiri di `public/images/skills/` dan bukan aset template. Awalnya berupa angka urut besar yang pudar; diganti atas permintaan pemilik. Semua tag berukuran sama, tanpa persen (sempat dibuat bertingkat dengan tag teratas bergradien, lalu dihapus atas permintaan pemilik); urutan dan keterangan di bawah judul yang menunjukkan skill terkuat. Animasi: kartu dibuka `Reveal`, lalu tag muncul berurutan lewat keyframes `chip-in` (varian `in-data-[reveal=shown]`). Tanpa JS, di atas lipatan, atau dengan reduced motion, Reveal tidak pernah menyembunyikan kartu, jadi tag langsung tampil.
+
 ---
 
 ## Context

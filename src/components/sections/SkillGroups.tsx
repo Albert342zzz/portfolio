@@ -1,24 +1,39 @@
 import { clsx } from "clsx";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { Tag } from "@/components/ui/Tag";
 import { TintCard } from "@/components/ui/TintCard";
 import { Wave } from "@/components/ui/Wave";
 import { aboutCopy } from "@/content/copy";
 import { skillGroups } from "@/content/skills";
 
+/*
+ * Bento spans on the 6-column lg grid, by card position: 3+3, 2+2+2, 3+3 for
+ * the CV's seven groups. A group beyond those gets a third of a row.
+ */
+const spans = [
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-3",
+  "lg:col-span-3",
+];
+
 /**
- * Skills as grouped tags on pastel cards, deliberately without percentages
- * (owner's decision, confirmed again for the restyle). Opens with the wave and
- * sits on grey, which ShowcaseBand continues, like Intro does on home.
+ * Skills from the CV as a bento of pastel cards, one per group, in the CV's
+ * order, the best-known skill first. Each card leads with a coloured icon, as
+ * the service cards do. All tags look alike (the owner chose not to single out
+ * the top one); the order and the note under the heading say it.
+ *
+ * Each card opens with Reveal; once it does, its tags pop in one after
+ * another (CSS keyframes, staggered by rank). Without JS, above the fold, or
+ * with reduced motion, Reveal never hides the card, so the tags simply show.
+ * Opens with the wave and sits on grey, which ShowcaseBand continues.
  */
 export function SkillGroups() {
-  // Rows of three on large screens; a short last row splits its width evenly.
-  const lastRowStart = skillGroups.length - (skillGroups.length % 3);
-  const lastRowSpan = {
-    1: "lg:col-span-6",
-    2: "lg:col-span-3",
-  }[skillGroups.length % 3];
+  const { skills } = aboutCopy;
 
   return (
     <section aria-labelledby="skills-heading">
@@ -26,26 +41,47 @@ export function SkillGroups() {
       <div className="bg-surface-alt pt-6 pb-16 sm:pb-20">
         <Container>
           <h2 id="skills-heading" className="text-center text-title font-bold">
-            {aboutCopy.skills.heading}
+            {skills.heading}
           </h2>
+          <p className="mt-3 text-center text-ink-muted">{skills.note}</p>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-            {skillGroups.map((group, i) => (
+            {skillGroups.map((group, gi) => (
               <li
                 key={group.label}
                 className={clsx(
-                  i < lastRowStart ? "lg:col-span-2" : lastRowSpan,
+                  spans[gi] ?? "lg:col-span-2",
+                  // An odd last card fills the two-column row on tablets.
+                  gi === skillGroups.length - 1 &&
+                    skillGroups.length % 2 === 1 &&
+                    "sm:col-span-2",
                 )}
               >
-                <Reveal delay={(i % 3) * 100} className="h-full">
-                  <TintCard index={i} className="h-full">
-                    <h3 className="text-2xl font-bold">{group.label}</h3>
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {group.items.map((item) => (
-                        <li key={item}>
-                          <Tag tone="surface">{item}</Tag>
+                <Reveal delay={(gi % 3) * 100} className="h-full">
+                  <TintCard index={gi} className="group h-full">
+                    {/* alt="": the title right below names the group. */}
+                    <Image
+                      src={group.icon.src}
+                      alt=""
+                      width={group.icon.width}
+                      height={group.icon.height}
+                      className="size-13 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:-rotate-6"
+                    />
+                    <h3 className="mt-6 text-2xl font-bold">{group.label}</h3>
+                    <ol className="mt-6 flex flex-wrap items-center gap-2.5">
+                      {group.items.map((item, i) => (
+                        <li
+                          key={item}
+                          className="in-data-[reveal=hidden]:opacity-0 in-data-[reveal=shown]:animate-chip-in"
+                          style={{
+                            animationDelay: `calc(var(--reveal-delay, 0ms) + ${200 + i * 70}ms)`,
+                          }}
+                        >
+                          <span className="inline-flex rounded-full bg-surface px-3.5 py-1.5 font-medium text-ink shadow-sm transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                            {item}
+                          </span>
                         </li>
                       ))}
-                    </ul>
+                    </ol>
                   </TintCard>
                 </Reveal>
               </li>

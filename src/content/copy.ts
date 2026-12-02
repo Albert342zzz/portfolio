@@ -115,7 +115,11 @@ export const aboutCopy = {
   photoLabel: "Me:",
   personalInfo: { heading: "Personal Information" },
   cv: { label: "Download CV", hint: "Opens Google Drive in a new tab" },
-  skills: { heading: "Skills" },
+  skills: {
+    heading: "Skills",
+    /** Explains why the tags differ in size (they follow the CV's order). */
+    note: "In each group, the one I know best comes first.",
+  },
   whatIDo: {
     heading: ["What I Do ", { em: "&" }, " How I Do"] satisfies RichText,
     body: "I build web and mobile apps that are easy to use and hold up once they're live. I start by making sure I really get what you need, then turn the designs into screens, connect them to the APIs, and keep testing and fixing with QA until it's solid.",

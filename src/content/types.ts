@@ -102,6 +102,8 @@ export interface Service {
 
 export interface SkillGroup {
   label: string;
+  /** Decorative: the card title already names the group. */
+  icon: ImageAsset;
   items: string[];
 }
 

@@ -1,34 +1,63 @@
-import type { SkillGroup } from "./types";
+import type { ImageAsset, SkillGroup } from "./types";
 
-// Replaces the old 8 self-rated percentage bars (Flutter Dart 85, REST API 85,
-// MySQL 80, Java 75, HTML and CSS 75, Vue.js 70, Angular.js 70,
-// TypeScript and JavaScript 70) — an intentional content change agreed with the
-// owner. Groups are completed with tech named in the project descriptions
-// (Spring Boot, Laravel, SQL Server, Selenium, Appium) and in the owner's CV
-// (React, Next.js, PostgreSQL, the AI tools).
+// The owner's CV, in its order: groups as listed, and inside each group the
+// skill they know best first. PostgreSQL and Grok are the owner's own additions
+// to the CV list, so they go last in their groups. No percentages: an owner
+// decision since the migration.
+//
+// The icons are drawn for this site in the style of the service icons (dark
+// outline, pastel fills); they are not template assets. 64px viewBox, shown at
+// 52px.
+const icon = (file: string, alt: string): ImageAsset => ({
+  src: `/images/skills/${file}`,
+  alt,
+  width: 64,
+  height: 64,
+});
+
 export const skillGroups: SkillGroup[] = [
-  { label: "Mobile", items: ["Flutter", "Dart"] },
-  { label: "Backend", items: ["Java", "Spring Boot", "Laravel", "REST API"] },
+  {
+    label: "Programming Languages",
+    icon: icon("languages.svg", "Code window with angle brackets"),
+    items: ["Dart", "TypeScript", "JavaScript", "C", "Java"],
+  },
   {
     label: "Frontend",
+    icon: icon("frontend.svg", "Monitor showing a page layout and a cursor"),
     items: [
-      "TypeScript",
-      "JavaScript",
-      "React",
+      "Flutter",
       "Next.js",
-      "Angular",
-      "Vue.js",
+      "React",
       "HTML",
       "CSS",
+      "Bootstrap",
+      "Vue.js",
+      "Angular",
     ],
   },
   {
-    label: "Database",
-    items: ["PostgreSQL", "MySQL", "Microsoft SQL Server"],
+    label: "Backend",
+    icon: icon("backend.svg", "Stack of three servers"),
+    items: ["Laravel", "Spring Boot", "REST API", "Prisma ORM"],
   },
-  { label: "Testing", items: ["Selenium", "Appium"] },
+  {
+    label: "Database",
+    icon: icon("database.svg", "Database cylinder"),
+    items: ["Microsoft SQL Server", "MySQL", "PostgreSQL"],
+  },
+  {
+    label: "Architecture",
+    icon: icon("architecture.svg", "Diagram of one box linked to three"),
+    items: ["MVVM", "MVC"],
+  },
+  {
+    label: "Tools",
+    icon: icon("tools.svg", "Toolbox"),
+    items: ["Git", "GitHub", "GitLab", "Postman"],
+  },
   {
     label: "AI",
-    items: ["Claude", "Claude Code", "ChatGPT", "Gemini", "Grok"],
+    icon: icon("ai.svg", "Chat bubble with sparkles"),
+    items: ["Claude Code", "Claude", "ChatGPT", "Gemini", "Grok"],
   },
 ];
