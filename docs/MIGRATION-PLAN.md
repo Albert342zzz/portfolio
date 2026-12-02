@@ -75,7 +75,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Intro:** latar abu-abu dibuka gelombang, rata tengah. Emphasis memakai gradien `RichText emphasis="gradient"`.
     - **ShowcaseBand:** band gelap dengan cahaya gradien dan gelombang putih di bawah. Melebar ke full-bleed saat di-scroll lewat `animation-timeline: view()`, hanya ≥ md dan hanya bila motion diizinkan. Animasi drift `.showcase-drift` dan token `text-mega` dihapus.
     - **StatsRow:** angka besar dengan label di sampingnya, garis di bawah.
-    - **Testimonials:** satu kutipan per slide. `Carousel controls="dots"` (titik aktif lebih lebar, tidak hanya beda warna; titik pucat 3,2:1). Di sebelahnya mozaik bentuk geometris berisi foto kelima pemberi testimoni, `aria-hidden`.
+    - **Testimonials:** satu kutipan per slide. `Carousel controls="dots"` (titik aktif lebih lebar, tidak hanya beda warna; titik pucat 3,2:1). Di sebelahnya mozaik bentuk geometris, `aria-hidden`. Awalnya berisi foto kelima pemberi testimoni; sejak Des 2026 hanya bentuk warna, tanpa foto (pilihan pemilik, setelah menimbang `bg.svg` lama yang berisi 17 foto stok orang asing).
     - **FeaturedProjects:** dua kolom, kartu ganjil terakhir di tengah, `ProjectCard variant="overlay"` (judul + role di pita kosong bagian atas cover). Varian `stacked` masih dipakai `/works` sampai 11c.
     - **ServicesGrid:** kartu pastel `tint-*` per posisi, ikon lucide hitam 48 px.
     - **ClientLogos:** dua logo di satu panel abu-abu terang. Field `Client.backdrop` dihapus. Logo Hope kembali ke latar terang seperti situs lama (logotype dikecualikan dari aturan kontras, WCAG 1.4.3).

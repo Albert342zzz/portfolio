@@ -32,34 +32,33 @@ interface Tile {
   col: number;
   row: number;
   shape: keyof typeof shapes;
-  /** A colour, or the index of the testimonial whose photo fills the shape. */
-  fill: keyof typeof fills | number;
+  fill: keyof typeof fills;
 }
 
 // 6 × 5 grid; empty cells are intentional.
 const tiles: Tile[] = [
   { col: 2, row: 1, shape: "arch-l", fill: "blue" },
-  { col: 3, row: 1, shape: "arch-t", fill: 0 },
+  { col: 3, row: 1, shape: "arch-t", fill: "orange" },
   { col: 4, row: 1, shape: "arch-r", fill: "sky" },
   { col: 6, row: 1, shape: "leaf-tl", fill: "orange" },
   { col: 1, row: 2, shape: "arch-b", fill: "ink" },
   { col: 2, row: 2, shape: "dot", fill: "sky" },
   { col: 3, row: 2, shape: "leaf-tr", fill: "orange" },
-  { col: 4, row: 2, shape: "circle", fill: 1 },
+  { col: 4, row: 2, shape: "circle", fill: "yellow" },
   { col: 5, row: 2, shape: "arch-t", fill: "stone" },
   { col: 6, row: 2, shape: "dot", fill: "yellow" },
   { col: 1, row: 3, shape: "leaf-bl", fill: "yellow" },
-  { col: 2, row: 3, shape: "arch-b", fill: 2 },
+  { col: 2, row: 3, shape: "arch-b", fill: "ink" },
   { col: 3, row: 3, shape: "arch-t", fill: "blue" },
   { col: 5, row: 3, shape: "arch-l", fill: "ink" },
-  { col: 6, row: 3, shape: "arch-t", fill: 3 },
+  { col: 6, row: 3, shape: "arch-t", fill: "sky" },
   { col: 1, row: 4, shape: "circle", fill: "orange" },
   { col: 2, row: 4, shape: "arch-t", fill: "stone" },
   { col: 3, row: 4, shape: "leaf-tl", fill: "yellow" },
   { col: 4, row: 4, shape: "arch-r", fill: "blue" },
   { col: 5, row: 4, shape: "leaf-br", fill: "orange" },
   { col: 6, row: 4, shape: "dot", fill: "ink" },
-  { col: 2, row: 5, shape: "circle", fill: 4 },
+  { col: 2, row: 5, shape: "circle", fill: "blue" },
   { col: 3, row: 5, shape: "arch-b", fill: "yellow" },
   { col: 4, row: 5, shape: "dot", fill: "ink" },
   { col: 5, row: 5, shape: "arch-t", fill: "sky" },
@@ -67,9 +66,9 @@ const tiles: Tile[] = [
 
 /**
  * Geometric collage beside the quotes, after the old site's illustration. That
- * one was a template graphic of stock faces; this one uses the photos of the
- * five colleagues quoted. Decorative: the same photos and names are in the
- * carousel, so the whole collage is hidden from assistive tech.
+ * one was a template graphic full of stock faces; this one is coloured shapes
+ * only, no photos (owner's choice: neither strangers nor the colleagues
+ * quoted). Pure decoration, so hidden from assistive tech.
  */
 function Mosaic() {
   return (
@@ -77,31 +76,13 @@ function Mosaic() {
       aria-hidden
       className="hidden aspect-6/5 w-full grid-cols-6 grid-rows-5 lg:grid"
     >
-      {tiles.map((tile) => {
-        const person =
-          typeof tile.fill === "number" ? testimonials[tile.fill] : undefined;
-        return (
-          <div
-            key={`${tile.col}-${tile.row}`}
-            style={{ gridColumn: tile.col, gridRow: tile.row }}
-            className={clsx(
-              "relative overflow-hidden",
-              shapes[tile.shape],
-              typeof tile.fill === "string" && fills[tile.fill],
-            )}
-          >
-            {person && (
-              <Image
-                src={person.avatar.src}
-                alt=""
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
-            )}
-          </div>
-        );
-      })}
+      {tiles.map((tile) => (
+        <div
+          key={`${tile.col}-${tile.row}`}
+          style={{ gridColumn: tile.col, gridRow: tile.row }}
+          className={clsx(shapes[tile.shape], fills[tile.fill])}
+        />
+      ))}
     </div>
   );
 }
