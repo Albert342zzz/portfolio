@@ -116,6 +116,8 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Works** memakai `sections/ProjectTimeline`: garis vertikal, satu `<h2>` tahun mulai per grup, kartu `<h3>` di bawahnya, periode (`ui/PeriodRange`, elemen `<time>`) di bawah tiap kartu. Di HP tahun ada di atas garis; mulai `lg` tahun pindah ke kolom kiri. Home tetap grid biasa tanpa periode.
     - `cover` kini opsional dan `gallery` boleh kosong: `ProjectCard` dan `ProjectGallery` menampilkan panel "Screenshots coming soon". "What I Do" di About hanya memakai project yang punya cover.
 
+47. **Ikon kartu layanan kembali ke ikon situs lama** (keputusan pemilik, setelah diberi tahu soal lisensi). Lucide diganti lima file di `public/images/services/`: dua SVG dari demo SEO template Canvas (disalin apa adanya; tidak berisi skrip), tiga PNG dari folder `asset/` lama yang dikecilkan dari 512px ke 128px (15–129 KB jadi 2–9 KB). `Service.icon` kini `ImageAsset`; tipe `ServiceIcon` dan peta `serviceIcons` dihapus. Ikon dirender dengan `alt=""` karena judul kartu tepat di bawahnya sudah menyebut layanannya.
+
 ---
 
 ## Context

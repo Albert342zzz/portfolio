@@ -149,3 +149,4 @@ Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu ke
 4. **Link CV Google Drive** — pastikan masih bisa diakses publik. Pertimbangkan menyimpan salinan PDF di `public/` sebagai fallback.
 5. **Foto profil** — lihat catatan `me.jpg` di §2.
 6. **Domain produksi** — belum ada. Set `NEXT_PUBLIC_SITE_URL` saat deploy.
+7. **Lisensi ikon layanan.** Tiga PNG di `public/images/services/` (frontend, mobile, miscellaneous) asalnya tidak diketahui; gayanya mirip ikon Flaticon. Kalau memang dari Flaticon dengan lisensi gratis, situs wajib mencantumkan kredit (mis. "Icons by Freepik – Flaticon"). Dua SVG lainnya aset template Canvas.

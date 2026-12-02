@@ -93,13 +93,11 @@ export interface Testimonial {
   avatar: ImageAsset;
 }
 
-export type ServiceIcon =
-  "layers" | "globe" | "monitor" | "smartphone" | "wrench";
-
 export interface Service {
   title: string;
   description: string;
-  icon: ServiceIcon;
+  /** Decorative: the card title already names the service. */
+  icon: ImageAsset;
 }
 
 export interface SkillGroup {
