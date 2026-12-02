@@ -125,6 +125,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Urutan:** dipilih pemilik: Bank Raya, Central Asia Raya, Raja Ampat, Hope.
     - **Ukuran logo:** `ClientLogoList` tidak lagi memberi lebar yang sama untuk semua logo. Tiap logo diberi luas yang sama: lebar = √(rasio) × 9rem, 11rem mulai `sm`, dan 10rem pada susunan satu baris. Dengan begitu, lambang Raja Ampat yang tinggi tidak menjulang dan wordmark CAR yang lebar tidak mengecil.
     - **Tata letak:** flex-wrap diganti grid: satu kolom di ponsel dan 2×2 mulai `sm`, supaya tidak ada logo yang tertinggal sendirian di baris terakhir. Mulai `xl`, keempat logo berjajar sebaris dengan `gap-x-16`. Home dan About memakai susunan dan ukuran yang sama; di About, daftar logo keluar dari kolom teks sempit ke lebar halaman supaya muat satu baris.
+50. **Kartu project bisa diklik penuh (perbaikan bug).** Stretched link di `ProjectCard` (`::after` milik link judul) seharusnya menutupi seluruh kartu, tapi judulnya diposisikan `absolute`, sehingga `::after` hanya seluas teks judul. Sekarang judul ditumpuk di atas cover lewat sel grid yang sama (`[grid-area:1/1]`), tanpa `position`, jadi area klik dan ring fokus mencakup seluruh kartu, termasuk periode di halaman Works. Aturannya: tidak boleh ada elemen berposisi di antara link dan `<article>`.
 
 ---
 

@@ -25,6 +25,11 @@ interface ProjectCardProps {
  * container queries rather than the viewport. The whole card is clickable via a
  * stretched link (the ::after of the title link covers the card), so there is
  * still exactly one link per card, and its focus ring outlines the whole card.
+ *
+ * The title sits on the cover by sharing its grid cell, not by absolute
+ * positioning: a positioned heading would become the ::after's containing
+ * block and shrink the click area to the title text. Nothing between the link
+ * and the <article> may be positioned.
  * The role sits inside the link: two cards share the title "Central Asia Raya",
  * and the role is what tells them apart for screen readers.
  */
@@ -38,8 +43,8 @@ export function ProjectCard({
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article className="group @container relative transition-transform duration-300 ease-out-expo hover:-translate-y-1">
-      <div className="overflow-hidden rounded-xl bg-surface-alt">
+    <article className="group @container relative grid transition-transform duration-300 ease-out-expo hover:-translate-y-1">
+      <div className="overflow-hidden rounded-xl bg-surface-alt [grid-area:1/1]">
         {project.cover ? (
           <Image
             src={project.cover.src}
@@ -60,7 +65,7 @@ export function ProjectCard({
           </div>
         )}
       </div>
-      <Heading className="absolute inset-x-0 top-0 px-4 pt-3 @xs:px-5 @xs:pt-4 @md:px-10 @md:pt-7">
+      <Heading className="self-start px-4 pt-3 [grid-area:1/1] @xs:px-5 @xs:pt-4 @md:px-10 @md:pt-7">
         <Link
           href={`/works/${project.slug}`}
           className="flex flex-col after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
