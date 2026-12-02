@@ -114,7 +114,7 @@ export const aboutCopy = {
   /** Printed over the photo, above the name. */
   photoLabel: "Me:",
   personalInfo: { heading: "Personal Information" },
-  cv: { label: "Download CV", hint: "Opens in Google Drive" },
+  cv: { label: "Download CV", hint: "Opens Google Drive in a new tab" },
   skills: { heading: "Skills" },
   whatIDo: {
     heading: ["What I Do ", { em: "&" }, " How I Do"] satisfies RichText,
@@ -166,4 +166,6 @@ export const uiCopy = {
   /** Prefixed to an image's alt on the button that opens it full size. */
   enlarge: "View full size",
   imageViewer: "Image viewer",
+  /** Read after the name of a link that opens a new tab; not shown. */
+  opensInNewTab: "(opens in a new tab)",
 } as const;

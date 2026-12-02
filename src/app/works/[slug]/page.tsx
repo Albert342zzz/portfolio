@@ -5,8 +5,9 @@ import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { ProjectMeta } from "@/components/sections/ProjectMeta";
 import { ProjectNav } from "@/components/sections/ProjectNav";
 import { Container } from "@/components/ui/Container";
-import { projectCopy } from "@/content/copy";
+import { projectCopy, uiCopy } from "@/content/copy";
 import { getProject, projectSlugs } from "@/content/projects";
+import { newTab } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
@@ -69,9 +70,11 @@ export default async function ProjectPage({
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
+                  {...newTab}
                   className="group mt-8 inline-flex items-center gap-2.5 rounded-md text-lg font-medium text-accent transition-colors hover:text-accent-strong"
                 >
                   {projectCopy.visit}
+                  <span className="sr-only"> {uiCopy.opensInNewTab}</span>
                   <span className="grid size-7 place-items-center rounded-full bg-accent text-surface transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-accent-strong">
                     <ArrowUpRight aria-hidden className="size-4" />
                   </span>

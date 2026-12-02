@@ -1,8 +1,9 @@
 import { Mail, Phone } from "lucide-react";
 import { LinkedInIcon, socialIcons } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
-import { layoutCopy } from "@/content/copy";
+import { layoutCopy, uiCopy } from "@/content/copy";
 import { site } from "@/content/site";
+import { newTab, opensInNewTab } from "@/lib/links";
 import { navItems } from "@/lib/nav";
 import { NavLink } from "./NavLink";
 
@@ -57,11 +58,17 @@ export function Footer() {
           <ul aria-label={footer.socials} className="-mr-2 flex">
             {site.socials.map((social) => {
               const Icon = socialIcons[social.icon];
+              const external = opensInNewTab(social.href);
               return (
                 <li key={social.label}>
                   <a
                     href={social.href}
-                    aria-label={social.label}
+                    {...(external && newTab)}
+                    aria-label={
+                      external
+                        ? `${social.label} ${uiCopy.opensInNewTab}`
+                        : social.label
+                    }
                     className="grid size-10 place-items-center rounded-full transition-colors hover:bg-surface/10 hover:text-surface"
                   >
                     <Icon aria-hidden className="size-4" />
@@ -99,12 +106,14 @@ export function Footer() {
                 </span>
                 <a
                   href={linkedIn.href}
+                  {...newTab}
                   className={`${linkClass} inline-flex items-center gap-1.5`}
                 >
                   <LinkedInIcon aria-hidden className="size-4 shrink-0" />
                   {/* Visible text is just the name; the network goes to screen readers. */}
                   <span className="sr-only">{linkedIn.label}: </span>
                   {site.name}
+                  <span className="sr-only"> {uiCopy.opensInNewTab}</span>
                 </a>
               </>
             )}
