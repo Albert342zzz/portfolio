@@ -126,6 +126,16 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Ukuran logo:** `ClientLogoList` tidak lagi memberi lebar yang sama untuk semua logo. Tiap logo diberi luas yang sama: lebar = √(rasio) × 9rem, 11rem mulai `sm`, dan 10rem pada susunan satu baris. Dengan begitu, lambang Raja Ampat yang tinggi tidak menjulang dan wordmark CAR yang lebar tidak mengecil.
     - **Tata letak:** flex-wrap diganti grid: satu kolom di ponsel dan 2×2 mulai `sm`, supaya tidak ada logo yang tertinggal sendirian di baris terakhir. Mulai `xl`, keempat logo berjajar sebaris dengan `gap-x-16`. Home dan About memakai susunan dan ukuran yang sama; di About, daftar logo keluar dari kolom teks sempit ke lebar halaman supaya muat satu baris.
 50. **Kartu project bisa diklik penuh (perbaikan bug).** Stretched link di `ProjectCard` (`::after` milik link judul) seharusnya menutupi seluruh kartu, tapi judulnya diposisikan `absolute`, sehingga `::after` hanya seluas teks judul. Sekarang judul ditumpuk di atas cover lewat sel grid yang sama (`[grid-area:1/1]`), tanpa `position`, jadi area klik dan ring fokus mencakup seluruh kartu, termasuk periode di halaman Works. Aturannya: tidak boleh ada elemen berposisi di antara link dan `<article>`.
+51. **Screenshot Bank Raya dan Raja Ampat.**
+    - **File:** gambar dari pemilik ditaruh di `public/images/projects/<slug>/` dengan pola nama `<produk>-<platform>-<layar>.jpg`, sama seperti `car/icare-app-login.jpg`:
+      - Raya: `raya-app-splash`, `raya-app-personal`, `raya-app-business`.
+      - Raja Ampat: `elastax-web-login`, `elastax-web-ad-tax`.
+    - **Urutan galeri** dipilih pemilik: Raya splash, personal, bisnis; Raja Ampat login dulu.
+    - **Cover:** cover 1502×1080 disusun dengan sharp dari screenshot itu, meniru gaya cover lama:
+      - Raya: tiga layar HP di latar biru muda.
+      - Raja Ampat: layar login di latar hijau muda.
+    - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP berukuran 718×1600 tidak lagi setinggi 1600 px, sedangkan slide landscape praktis tidak berubah.
+    - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat.
 
 ---
 

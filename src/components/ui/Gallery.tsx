@@ -72,8 +72,12 @@ export function Gallery({ images, labels }: GalleryProps) {
             type="button"
             aria-label={`${labels.enlarge}: ${image.alt}`}
             onClick={() => open(i)}
-            // Never upscaled: the oldest screenshots are narrower than the page.
-            style={{ maxWidth: image.width }}
+            // Never upscaled (the oldest screenshots are narrower than the page),
+            // and never taller than 75% of the screen, which only bites for
+            // portrait phone screenshots.
+            style={{
+              maxWidth: `min(${image.width}px, calc(75svh * ${(image.width / image.height).toFixed(4)}))`,
+            }}
             className="mx-auto block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface-alt focus-visible:-outline-offset-4"
           >
             <Image

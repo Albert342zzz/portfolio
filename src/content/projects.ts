@@ -21,8 +21,10 @@ const cover = (slug: ProjectSlug, alt: string): ImageAsset => ({
 });
 
 const allProjects: Project[] = [
-  // From the owner's CV (Dec 2026). No cover or screenshots yet: cards and the
-  // project page show a "coming soon" panel until the owner supplies them.
+  // From the owner's CV (Dec 2026). Their covers are composed from the owner's
+  // screenshots in the style of the older ones (pastel ground, empty top band
+  // for the card title). Raya's shots are phone screens, so its gallery is
+  // portrait.
   {
     slug: "bank-raya",
     period: { start: "2024-09" },
@@ -35,7 +37,33 @@ const allProjects: Project[] = [
       "Savings features like Saku Bisnis and Uang Saku for the Raya digital banking app, built in Flutter with Next.js web views.",
     description:
       "At Bank Raya I work on Raya, the bank's digital banking app. Most of my time goes into the savings features, like Saku Bisnis and Uang Saku, which are built around the different things people save for day to day. I build the screens in Flutter, plus some web views in Next.js and React that run inside the app, and hook them up to the backend APIs. I also sort out what each API needs with the backend engineers and outside vendors, and test and fix things together with QA until they're stable.",
-    gallery: [],
+    cover: cover(
+      "bank-raya",
+      "Three Raya app screens side by side: splash, personal home and Saku Bisnis home",
+    ),
+    gallery: [
+      shot(
+        "bank-raya",
+        "raya-app-splash.jpg",
+        718,
+        1600,
+        "Raya app splash and sign-in screen",
+      ),
+      shot(
+        "bank-raya",
+        "raya-app-personal.jpg",
+        718,
+        1600,
+        "Raya app home for a personal account, with the main Saku balance",
+      ),
+      shot(
+        "bank-raya",
+        "raya-app-business.jpg",
+        718,
+        1600,
+        "Raya app home for a business account, with the Saku Bisnis balance and QRIS sign-up",
+      ),
+    ],
     stack: ["Flutter", "Dart", "Next.js", "React", "REST API"],
     client: "PT Bank Raya Indonesia Tbk",
     createdBy: "Albert David",
@@ -55,7 +83,23 @@ const allProjects: Project[] = [
       "Freelance frontend work on a web app for managing regional taxes and levies in Raja Ampat, built with Laravel.",
     description:
       "As a freelancer, I worked on the frontend of a web app that the Raja Ampat regional tax agency uses to manage local taxes and levies. It's built with Laravel, HTML, CSS and JavaScript. I made clean, modern screens that stay consistent across the whole app and work on any screen size, and I worked with the client and the backend developers to pin down the requirements and connect the pages to the REST APIs.",
-    gallery: [],
+    cover: cover("raja-ampat", "Raja Ampat regional tax web app login screen"),
+    gallery: [
+      shot(
+        "raja-ampat",
+        "elastax-web-login.jpg",
+        1600,
+        717,
+        "Raja Ampat regional tax web app login screen",
+      ),
+      shot(
+        "raja-ampat",
+        "elastax-web-ad-tax.jpg",
+        1280,
+        623,
+        "Raja Ampat regional tax web app, advertising tax assessment list",
+      ),
+    ],
     stack: ["Laravel", "HTML", "CSS", "JavaScript", "REST API"],
     client: "Badan Pengelola Pajak dan Retribusi Daerah Kabupaten Raja Ampat",
     createdBy: "Albert David",
