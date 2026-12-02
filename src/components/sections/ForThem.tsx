@@ -20,6 +20,10 @@ export function ForThem() {
         <Reveal>
           <p className="mt-6 text-lg/relaxed">{forThem.body}</p>
         </Reveal>
+      </Container>
+      {/* Page width, not the narrow prose column: the logos sit in one row, at
+          the same size as on home. */}
+      <Container>
         <ClientLogoList className="mt-12" />
       </Container>
     </section>

@@ -2,7 +2,7 @@ import type { Testimonial } from "./types";
 
 // Quotes are copied verbatim from the old site — they are other people's words,
 // so spelling and capitalisation are deliberately left untouched.
-const company = "PT. AJ Central Asia Raya";
+const company = "PT AJ Central Asia Raya";
 
 export const testimonials: Testimonial[] = [
   {

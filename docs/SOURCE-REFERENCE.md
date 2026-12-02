@@ -71,21 +71,23 @@ Route lama → baru: `/car` → `/works/car`, `/hope` → `/works/hope`, `/car-i
 
 Semua file asli dari `public/asset/` (33 file). Yang lain di `public/` lama (616 MB) adalah sisa template dan tidak dibawa.
 
-| Asal (`public/asset/…`)                                                                  | Tujuan                                         | Ukuran     | Perlakuan                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | ---------------------------------------------------------------------- |
-| `me.jpg`                                                                                 | `public/images/me.jpg`                         | 1200×1800  | disalin                                                                |
-| `portfolio/logo/logo-me2x.png`                                                           | `public/images/logo/wordmark.png`              | 891×63     | margin putih dipangkas (`sharp.trim`)                                  |
-| `portfolio/logo/logo-me-square.png`                                                      | `src/app/icon.png`                             | 250×250    | disalin → favicon                                                      |
-| `portfolio/logo/logo-me-square.png`                                                      | `src/app/apple-icon.png`                       | 180×180    | di-resize                                                              |
-| `portfolio/logo/logo-me.png`                                                             | —                                              | 500×500    | **tidak dibawa**: wordmark yang sama di kanvas persegi                 |
-| `logo-car.png`                                                                           | `public/images/clients/central-asia-raya.png`  | 300×121    | disalin                                                                |
-| `logo-hope.png`                                                                          | `public/images/clients/hope-indonesia.png`     | 600×487    | di-resize dari 2159 px (522 KB → 38 KB)                                |
-| `works-icare.jpg`                                                                        | `public/images/projects/covers/car.jpg`        | 1502×1080  | disalin                                                                |
-| `works-hope.jpg`                                                                         | `public/images/projects/covers/hope.jpg`       | 1502×1080  | disalin                                                                |
-| `works-icare2.jpg`                                                                       | `public/images/projects/covers/car-intern.jpg` | 1502×1080  | disalin                                                                |
-| `portfolio/{car,hope,car-intern}/*.jpg` (17)                                             | `public/images/projects/{slug}/`               | ≤1600 px   | disalin, nama file tetap                                               |
-| `testimony/*.jpeg` (5)                                                                   | `public/images/testimonials/`                  | 100–200 px | disalin                                                                |
-| `icon-frontend-development.png`, `icon-mobile-development.png`, `icon-miscellaneous.png` | —                                              | 512×512    | **tidak dibawa**: diganti ikon lucide supaya 5 kartu service konsisten |
+| Asal (`public/asset/…`)                                                                  | Tujuan                                         | Ukuran     | Perlakuan                                                                        |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------- | -------------------------------------------------------------------------------- |
+| `me.jpg`                                                                                 | `public/images/me.jpg`                         | 1200×1800  | disalin                                                                          |
+| `portfolio/logo/logo-me2x.png`                                                           | `public/images/logo/wordmark.png`              | 891×63     | margin putih dipangkas (`sharp.trim`)                                            |
+| `portfolio/logo/logo-me-square.png`                                                      | `src/app/icon.png`                             | 250×250    | disalin → favicon                                                                |
+| `portfolio/logo/logo-me-square.png`                                                      | `src/app/apple-icon.png`                       | 180×180    | di-resize                                                                        |
+| `portfolio/logo/logo-me.png`                                                             | —                                              | 500×500    | **tidak dibawa**: wordmark yang sama di kanvas persegi                           |
+| `logo-car.png`                                                                           | `public/images/clients/central-asia-raya.png`  | 300×121    | disalin                                                                          |
+| `logo-hope.png`                                                                          | `public/images/clients/hope-indonesia.png`     | 600×453    | di-resize dari 2159 px (522 KB → 38 KB); margin kosong bawah dipotong (Des 2026) |
+| logo dari pemilik (Des 2026)                                                             | `public/images/clients/bank-raya.png`          | 600×329    | margin dipotong, di-resize dari 2507 px (109 KB → 22 KB)                         |
+| logo dari pemilik (Des 2026), JPEG                                                       | `public/images/clients/raja-ampat.png`         | 345×440    | latar abu-abu dibuat transparan, dipotong, di-resize (83 KB → 67 KB)             |
+| `works-icare.jpg`                                                                        | `public/images/projects/covers/car.jpg`        | 1502×1080  | disalin                                                                          |
+| `works-hope.jpg`                                                                         | `public/images/projects/covers/hope.jpg`       | 1502×1080  | disalin                                                                          |
+| `works-icare2.jpg`                                                                       | `public/images/projects/covers/car-intern.jpg` | 1502×1080  | disalin                                                                          |
+| `portfolio/{car,hope,car-intern}/*.jpg` (17)                                             | `public/images/projects/{slug}/`               | ≤1600 px   | disalin, nama file tetap                                                         |
+| `testimony/*.jpeg` (5)                                                                   | `public/images/testimonials/`                  | 100–200 px | disalin                                                                          |
+| `icon-frontend-development.png`, `icon-mobile-development.png`, `icon-miscellaneous.png` | —                                              | 512×512    | **tidak dibawa**: diganti ikon lucide supaya 5 kartu service konsisten           |
 
 ### Catatan desain dari aset (penting untuk Fase 3, 7, 8)
 
