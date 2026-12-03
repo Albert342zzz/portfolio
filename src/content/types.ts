@@ -107,6 +107,22 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Certification {
+  title: string;
+  /**
+   * "certificate": `issuer` is the organisation that awarded it.
+   * "test": a test score; `issuer` only describes the test.
+   */
+  kind: "certificate" | "test";
+  issuer: string;
+  /** Decorative: the card title already names the certificate. */
+  icon: ImageAsset;
+  /** Extra line after the issuer, e.g. a test score. */
+  detail?: string;
+  /** Where the certificate can be checked (the CV's links). */
+  url: string;
+}
+
 export interface Stat {
   value: number;
   prefix?: string;

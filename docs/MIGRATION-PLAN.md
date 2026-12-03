@@ -136,9 +136,10 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
       - Raja Ampat: layar login di latar hijau muda.
     - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP (718×1540 setelah status bar dipotong) tidak lagi setinggi aslinya, sedangkan slide landscape praktis tidak berubah.
     - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat.
-52. **Teks template diganti dan kursor tangan** (permintaan pemilik, Des 2026).
+52. **Teks template diganti, kursor tangan, sertifikasi** (permintaan pemilik, Des 2026).
     - **Teks:** paragraf Works, Services, dan Clients ditulis ulang dengan gaya santai seperti hero; "our clients / Your success is our success" dihapus. Stats jadi "companies I've worked with"; `completedOn` Bank Raya jadi "Ongoing, updated regularly".
     - **Kursor:** preflight Tailwind v4 memberi `<button>` kursor panah. Aturan di `@layer base` memberi kursor tangan ke `button`, `[role=button]`, `summary`, dan `label[for]` yang tidak disabled; foto galeri pun memakai tangan, bukan `zoom-in`.
+    - **Sertifikasi:** section `Certifications` di About, setelah Personal Information. Data ada di `src/content/certifications.ts` (link dari CV); tiap kartu satu link yang terbuka di tab baru. Tiap sertifikat punya ikon berwarna yang digambar sendiri di `public/images/certifications/`, dengan gaya ikon Skills.
 
 ---
 

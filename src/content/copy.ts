@@ -115,6 +115,11 @@ export const aboutCopy = {
   photoLabel: "Me:",
   personalInfo: { heading: "Personal Information" },
   cv: { label: "Download CV", hint: "Opens Google Drive in a new tab" },
+  certifications: {
+    heading: "Certifications",
+    /** Link text on each card; the card title names the certificate. */
+    view: "View certificate",
+  },
   skills: {
     heading: "Skills",
     /** Explains why the tags differ in size (they follow the CV's order). */

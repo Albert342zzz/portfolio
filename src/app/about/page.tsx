@@ -1,4 +1,5 @@
 import { AboutIntro } from "@/components/sections/AboutIntro";
+import { Certifications } from "@/components/sections/Certifications";
 import { ForThem } from "@/components/sections/ForThem";
 import { PersonalInfo } from "@/components/sections/PersonalInfo";
 import { ShowcaseBand } from "@/components/sections/ShowcaseBand";
@@ -19,6 +20,7 @@ export default function AboutPage() {
     <>
       <AboutIntro />
       <PersonalInfo />
+      <Certifications />
       <SkillGroups />
       <ShowcaseBand />
       <StatsRow />
