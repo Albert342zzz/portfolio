@@ -144,6 +144,18 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+
+  /*
+   * Tailwind v4's preflight gives buttons the default arrow. Everything you can
+   * click here gets the hand, like links; a disabled or aria-disabled control
+   * keeps the arrow (Button's own aria-disabled:cursor-not-allowed still wins).
+   */
+  :where(button, [role="button"], summary, label[for]):not(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+    cursor: pointer;
+  }
 }
 
 /*

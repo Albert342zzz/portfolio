@@ -78,7 +78,7 @@ export function Gallery({ images, labels }: GalleryProps) {
             style={{
               maxWidth: `min(${image.width}px, calc(75svh * ${(image.width / image.height).toFixed(4)}))`,
             }}
-            className="mx-auto block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-surface-alt focus-visible:-outline-offset-4"
+            className="mx-auto block w-full overflow-hidden rounded-2xl border border-line bg-surface-alt focus-visible:-outline-offset-4"
           >
             <Image
               src={image.src}
