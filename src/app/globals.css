@@ -202,6 +202,51 @@
       }
     }
   }
+
+  /*
+   * ShowcaseBand's decorative tag rows: outlined, so the two real hashtags stay
+   * the loudest thing in the band. They are aria-hidden repeats of no meaning,
+   * i.e. pure decoration, which WCAG exempts from the contrast minimum. In
+   * forced colours the stroke is dropped and the text takes the system colour.
+   */
+  .showcase-row {
+    color: transparent;
+    /* A thinner line at phone sizes, where 1.5px blurs the small letters. */
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.5);
+
+    @media (min-width: 48rem) {
+      -webkit-text-stroke-width: 1.5px;
+      -webkit-text-stroke-color: rgb(255 255 255 / 0.45);
+    }
+  }
+
+  /*
+   * As the band scrolls through the screen, the rows slide in opposite
+   * directions. Driven by the reader's scrolling, so nothing autoplays; with
+   * reduced motion, or in browsers without scroll-driven animations (Firefox
+   * stable), the rows stand still, centred.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .showcase-row {
+        animation: row-drift linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+      .showcase-row-reverse {
+        animation-direction: reverse;
+      }
+    }
+  }
+}
+
+@keyframes row-drift {
+  from {
+    translate: 8% 0;
+  }
+  to {
+    translate: -8% 0;
+  }
 }
 
 @keyframes band-expand {

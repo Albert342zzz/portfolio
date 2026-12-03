@@ -56,6 +56,14 @@ export const homeCopy = {
   },
   /** Text over the old parallax band (home and about). */
   showcaseTags: ["#developer", "#programmer"],
+  /**
+   * The two decorative rows above and below showcaseTags, drifting in opposite
+   * directions as the band scrolls past: the stack, then the kind of work.
+   */
+  showcaseRows: [
+    ["#flutter", "#nextjs", "#typescript", "#dart", "#react", "#laravel"],
+    ["#mobile", "#web", "#frontend", "#restapi", "#banking", "#govtech"],
+  ],
   testimonials: {
     heading: "What People Say About Me",
     /** Accessible name of the carousel list. */

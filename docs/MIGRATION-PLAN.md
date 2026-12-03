@@ -153,6 +153,10 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Ikon:** digambar sendiri di `public/images/process/`, dengan gaya ikon Skills.
     - **Tata letak:** `<ol>` berisi `TintCard`, empat sejajar mulai `xl`, 2×2 di tablet, bertumpuk di HP. Nomor langkah besar dan pudar bersifat dekoratif (`aria-hidden`), karena urutan sudah disampaikan oleh `<ol>`.
     - `sections/WhatIDo` tidak lagi memakai `ProjectGrid` atau `featuredProjects`.
+55. **ShowcaseBand diberi dua baris hashtag yang bergeser** (pilihan pemilik, Des 2026). Band "#developer #programmer" terasa kosong.
+    - **Isi:** di atas dan di bawah dua hashtag utama ada satu baris hashtag outline: stack, lalu jenis pekerjaan (`homeCopy.showcaseRows`). Baris diulang tiga kali dan `aria-hidden`, karena hanya dekorasi.
+    - **Gerak:** kedua baris bergeser berlawanan arah (±8%) mengikuti scroll lewat `animation-timeline: view()`, jadi tidak ada yang bergerak sendiri (tidak menyentuh WCAG 2.2.2). Dengan reduced motion, atau di browser tanpa scroll-driven animations, baris diam di tengah.
+    - **Catatan:** band memakai `overflow: clip`, bukan `hidden`; `hidden` menjadikannya scroll container sehingga timeline `view()` baris tidak pernah bergerak. Outline 1px di HP, 1,5px mulai `md`.
 
 ---
 
