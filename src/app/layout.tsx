@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Heebo, PT_Serif } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { GoToTop } from "@/components/layout/GoToTop";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { layoutCopy } from "@/content/copy";
 import { site } from "@/content/site";
 import { skillGroups } from "@/content/skills";
-import { personJsonLd, serializeJsonLd } from "@/lib/jsonld";
+import { siteJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 // The old site's pair: Heebo for everything, PT Serif for quotes.
@@ -67,10 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <GoToTop label={layoutCopy.backToTop} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd()) }}
-        />
+        <JsonLd data={siteJsonLd()} />
       </body>
     </html>
   );

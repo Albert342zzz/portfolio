@@ -7,6 +7,7 @@ export const site: SiteConfig = {
   description:
     "Albert David is a software engineer based in Jakarta, Indonesia, building web and mobile apps with Flutter, Next.js, React, Spring Boot and Laravel.",
   location: "Jakarta, Indonesia",
+  languages: ["Indonesian", "English"],
   address: { locality: "Jakarta", countryCode: "ID" },
   alumniOf: "Atma Jaya Yogyakarta University",
   since: 2021,

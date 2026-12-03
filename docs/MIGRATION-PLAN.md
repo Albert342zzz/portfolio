@@ -142,6 +142,12 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Sertifikasi:** section `Certifications` di About, setelah Personal Information. Data ada di `src/content/certifications.ts` (link dari CV); tiap kartu satu link yang terbuka di tab baru. Tiap sertifikat punya ikon berwarna yang digambar sendiri di `public/images/certifications/`, dengan gaya ikon Skills.
     - **CV:** `src/lib/cv.ts` memilih PDF terbaru di `public/cv/` (urut nama, jadi tanggal `YYYY-MM` ditaruh di nama file) dan mengunduhnya sebagai `Albert-David-CV.pdf`. Kalau folder itu kosong, tombol kembali ke link Google Drive `site.cvUrl`. Memperbarui CV cukup dengan mengganti file, tanpa mengubah kode; nama baru tiap versi juga mencegah cache lama.
     - **Judul home:** `site.headline` ("Software Engineer (Flutter & Next.js) · Jakarta") menggantikan `site.role` di judul default dan judul share home, supaya memuat kata kunci yang dicari recruiter; panjang total 62 karakter.
+53. **Data terstruktur (schema.org) diperluas.** Semua dibangun dari `src/content` di `src/lib/jsonld.ts` dan dirender lewat `ui/JsonLd`:
+    - **Layout:** `@graph` berisi `WebSite` dan `Person` (`@id` `/#person`). Person kini memuat `worksFor` (project tanpa tanggal akhir, URL dari `clients`), `hasCredential` (sertifikasi; `recognizedBy` hanya untuk `kind: "certificate"`), dan `knowsLanguage` (`site.languages`).
+    - **About:** `ProfilePage` dengan Person lengkap sebagai `mainEntity`, plus breadcrumb.
+    - **Works:** `CollectionPage` dengan `ItemList` project sesuai urutan halaman, plus breadcrumb.
+    - **Project:** `CreativeWork` (cover, `creator` → Person, `sourceOrganization` = klien, `temporalCoverage` dari `period` dengan `..` untuk yang masih berjalan, `keywords` = stack, `sameAs` = `liveUrl`), plus breadcrumb Home › Works › project.
+    - Semua URL absolut memakai `site.url`, yang defaultnya `https://albertdavid.my.id`. Setelah online, cek dengan Rich Results Test Google.
 
 ---
 

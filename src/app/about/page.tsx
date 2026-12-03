@@ -6,7 +6,9 @@ import { ShowcaseBand } from "@/components/sections/ShowcaseBand";
 import { SkillGroups } from "@/components/sections/SkillGroups";
 import { StatsRow } from "@/components/sections/StatsRow";
 import { WhatIDo } from "@/components/sections/WhatIDo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { aboutCopy } from "@/content/copy";
+import { aboutJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -26,6 +28,7 @@ export default function AboutPage() {
       <StatsRow />
       <WhatIDo />
       <ForThem />
+      <JsonLd data={aboutJsonLd()} />
     </>
   );
 }

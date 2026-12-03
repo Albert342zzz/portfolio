@@ -5,8 +5,10 @@ import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { ProjectMeta } from "@/components/sections/ProjectMeta";
 import { ProjectNav } from "@/components/sections/ProjectNav";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { projectCopy, uiCopy } from "@/content/copy";
 import { getProject, projectSlugs } from "@/content/projects";
+import { projectJsonLd } from "@/lib/jsonld";
 import { newTab } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -87,6 +89,7 @@ export default async function ProjectPage({
       </article>
 
       <ProjectNav slug={project.slug} />
+      <JsonLd data={projectJsonLd(project)} />
     </>
   );
 }

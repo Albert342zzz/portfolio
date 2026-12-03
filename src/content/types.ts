@@ -44,6 +44,8 @@ export interface SiteConfig {
   /** Default meta description. */
   description: string;
   location: string;
+  /** Spoken languages, for structured data (schema.org knowsLanguage). */
+  languages: string[];
   /** Structured parts of `location`, for JSON-LD (ISO 3166-1 alpha-2 country). */
   address: { locality: string; countryCode: string };
   /** University, for JSON-LD `alumniOf`. */

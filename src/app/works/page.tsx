@@ -1,8 +1,10 @@
 import { ProjectTimeline } from "@/components/sections/ProjectTimeline";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { worksCopy } from "@/content/copy";
 import { projects } from "@/content/projects";
+import { worksJsonLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -26,6 +28,7 @@ export default function WorksPage() {
           className="mb-14 lg:ml-[calc(100%/12)]"
         />
         <ProjectTimeline projects={projects} />
+        <JsonLd data={worksJsonLd()} />
       </Container>
     </section>
   );
