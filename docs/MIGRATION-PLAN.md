@@ -134,7 +134,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Cover:** cover 1502×1080 disusun dengan sharp dari screenshot itu, meniru gaya cover lama:
       - Raya: tiga layar HP di latar biru muda.
       - Raja Ampat: layar login di latar hijau muda.
-    - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP berukuran 718×1600 tidak lagi setinggi 1600 px, sedangkan slide landscape praktis tidak berubah.
+    - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP (718×1540 setelah status bar dipotong) tidak lagi setinggi aslinya, sedangkan slide landscape praktis tidak berubah.
     - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat.
 
 ---
