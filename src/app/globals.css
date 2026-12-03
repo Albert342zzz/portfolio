@@ -91,6 +91,21 @@
   }
 
   /*
+   * animate-letter-hop: one letter of the header wordmark jumping once; the
+   * letters are staggered so together they make a wave (layout/Wordmark).
+   */
+  --animate-letter-hop: letter-hop 0.55s ease-in-out both;
+  @keyframes letter-hop {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    40% {
+      translate: 0 -0.3em;
+    }
+  }
+
+  /*
    * animate-word-cycle: WordCycle, three items taking turns. Each is shown for
    * the first third of the cycle and hidden for the rest; the others start a
    * third and two thirds late. `both` keeps them hidden while they wait.

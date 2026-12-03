@@ -21,7 +21,7 @@ export function Header() {
   return (
     <header>
       <Container className="flex h-20 items-center justify-between gap-6 md:h-24">
-        <Link href="/" className="-mx-2 rounded-md px-2 py-1">
+        <Link href="/" className="group/brand -mx-2 rounded-md px-2 py-1">
           <Wordmark />
         </Link>
 
