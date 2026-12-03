@@ -41,8 +41,12 @@ export const notFoundCopy = {
 export const homeCopy = {
   hero: {
     eyebrow: "Hi, I'm Albert. I'm Experienced as a",
-    /** Shown one at a time, in turn, as on the old site (ui/WordCycle). */
-    rotatingWords: ["Software", "Engineer"],
+    /**
+     * Shown one at a time, in turn, as on the old site (ui/WordCycle). Exactly
+     * three: the keyframes split the cycle in thirds. Software Engineer first,
+     * as it's the title used everywhere else (site.role).
+     */
+    roles: ["Software Engineer", "Full Stack Developer", "Frontend Developer"],
     body: "I build web and mobile apps that feel simple to use, from the interface down to the APIs behind it. Over the past four years I've shipped products for banking, insurance and local government, working side by side with design, backend and QA teams.",
     primaryCta: { label: "View my Works", href: "/works" },
     secondaryCta: { label: "Contact Me", href: "/#contact" },

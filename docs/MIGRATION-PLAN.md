@@ -157,6 +157,11 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Isi:** di atas dan di bawah dua hashtag utama ada satu baris hashtag outline: stack, lalu jenis pekerjaan (`homeCopy.showcaseRows`). Baris diulang tiga kali dan `aria-hidden`, karena hanya dekorasi.
     - **Gerak:** kedua baris bergeser berlawanan arah (±8%) mengikuti scroll lewat `animation-timeline: view()`, jadi tidak ada yang bergerak sendiri (tidak menyentuh WCAG 2.2.2). Dengan reduced motion, atau di browser tanpa scroll-driven animations, baris diam di tengah.
     - **Catatan:** band memakai `overflow: clip`, bukan `hidden`; `hidden` menjadikannya scroll container sehingga timeline `view()` baris tidak pernah bergerak. Outline 1px di HP, 1,5px mulai `md`.
+56. **Hero memutar tiga jabatan** (permintaan pemilik, Des 2026): Software Engineer, Full Stack Developer, Frontend Developer (`homeCopy.hero.roles`). Ketiganya didukung CV: Software Engineer di CAR, Full Stack dari i-CARe (Flutter + Spring Boot + SQL) dan skill backend, Frontend Developer di Bank Raya.
+    - `ui/WordCycle` kini memutar satu jabatan utuh, bukan satu kata. Keyframes `word-cycle` dibagi tiga, `--word-cycle-duration` 9s (3s per jabatan); tipe `items` dikunci tiga elemen supaya tidak lepas dari keyframes.
+    - `text-hero` jadi `clamp(2.5rem, min(0.25rem + 5.6vw, 12svh), 5.5rem)`: satu baris mulai tablet, dua baris di HP. Semua jabatan berbagi satu sel grid setinggi yang tertinggi, jadi tidak ada layout shift.
+    - Screen reader mendengar ketiganya sekali sebagai daftar (`Intl.ListFormat`); dengan reduced motion, hanya jabatan pertama yang tampil diam.
+    - Di 320×568, CTA kini 52px di bawah layar pertama (sebelumnya 10px), karena jabatan dua baris.
 
 ---
 

@@ -63,10 +63,11 @@
   --text-title--letter-spacing: -0.01em;
   --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
   --text-lead--line-height: 1.6;
-  /* text-hero: the home <h1> only, one word at a time. Floor keeps the longer
-     word on one 320px line; the svh cap keeps the whole hero, buttons included,
-     in the first screen of a short laptop window. */
-  --text-hero: clamp(2.5rem, min(0.5rem + 10vw, 16svh), 10rem);
+  /* text-hero: the home <h1> only, one job title at a time. Sized so the longest
+     ("Full Stack Developer") fits one line from tablets up; phones take two,
+     and the floor keeps "Developer" on one 320px line. The svh cap keeps the
+     whole hero, buttons included, in the first screen of a short laptop. */
+  --text-hero: clamp(2.5rem, min(0.25rem + 5.6vw, 12svh), 5.5rem);
   --text-hero--line-height: 1.05;
 
   /* py-section: vertical rhythm between sections */
@@ -90,9 +91,9 @@
   }
 
   /*
-   * animate-word-cycle: WordCycle, two words taking turns. Each is shown for
-   * the first half of the cycle and hidden for the second; the second word
-   * starts half a cycle late. `both` keeps it hidden while it waits.
+   * animate-word-cycle: WordCycle, three items taking turns. Each is shown for
+   * the first third of the cycle and hidden for the rest; the others start a
+   * third and two thirds late. `both` keeps them hidden while they wait.
    */
   --animate-word-cycle: word-cycle var(--word-cycle-duration)
     var(--ease-out-expo) infinite both;
@@ -101,12 +102,12 @@
       opacity: 0;
       translate: 0 0.3em;
     }
-    8%,
-    42% {
+    5%,
+    28% {
       opacity: 1;
       translate: 0 0;
     }
-    50%,
+    33.333%,
     100% {
       opacity: 0;
       translate: 0 -0.3em;
@@ -117,7 +118,7 @@
 @layer base {
   :root {
     color-scheme: light; /* light-only site: keep native controls and scrollbars light */
-    --word-cycle-duration: 6s; /* WordCycle: both words, so 3s each */
+    --word-cycle-duration: 9s; /* WordCycle: three items, 3s each */
   }
 
   /* Scroll lock while a modal <dialog> (mobile menu, lightbox) is open. */

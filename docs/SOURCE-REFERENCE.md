@@ -22,7 +22,7 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 | Baris   | Section lama                                                                       | Komponen baru                                                       | Konten                                   |
 | ------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------- |
-| 48–69   | Hero: eyebrow, 2 kata berputar (Owl), paragraf, 2 CTA                              | `sections/Hero` + `ui/WordCycle` (berputar terus, pause saat hover) | `homeCopy.hero`                          |
+| 48–69   | Hero: eyebrow, kata berputar (Owl; kini 3 jabatan), paragraf, 2 CTA                | `sections/Hero` + `ui/WordCycle` (berputar terus, pause saat hover) | `homeCopy.hero`                          |
 | 77–89   | "Full Stack Developer, Based in **Yogyakarta, Indonesia. Since 2021.**" + paragraf | `sections/Intro`                                                    | `homeCopy.intro`                         |
 | 91–100  | Band parallax "#developer #programmer"                                             | `sections/ShowcaseBand`                                             | `homeCopy.showcaseTags` + `showcaseRows` |
 | 104–128 | 3 counter                                                                          | `sections/StatsRow` + `ui/Counter`                                  | `stats`                                  |

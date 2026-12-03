@@ -27,8 +27,9 @@ function HeroShapes() {
 
 /**
  * Home opener. The eyebrow sits inside the <h1>, so the heading reads as the
- * whole sentence ("Hi, I'm Albert. I'm Experienced as a Software Engineer")
- * and carries the name, rather than just the job title.
+ * whole sentence ("Hi, I'm Albert. I'm Experienced as a Software Engineer,
+ * Full Stack Developer, and Frontend Developer") and carries the name, rather
+ * than just the job titles.
  */
 export function Hero() {
   const { hero } = homeCopy;
@@ -51,8 +52,8 @@ export function Hero() {
           </span>
           <span className="mt-4 block text-hero font-black uppercase">
             <WordCycle
-              words={hero.rotatingWords}
-              wordClassName="text-gradient-spectrum"
+              items={hero.roles}
+              itemClassName="text-gradient-spectrum"
             />
           </span>
         </h1>
