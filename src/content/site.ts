@@ -15,9 +15,9 @@ export const site: SiteConfig = {
     international: "+62-851-5692-4502",
     e164: "6285156924502",
   },
-  // No production domain yet. Set NEXT_PUBLIC_SITE_URL at deploy time so
-  // metadataBase, canonical URLs, OG images and the sitemap point at the real host.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Production origin for metadataBase, canonical URLs, OG images and the
+  // sitemap. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a preview host).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://albertdavid.my.id",
   cvUrl:
     "https://drive.google.com/file/d/107ycOKJjz-hfrmfCM0w1X6Vq2JsosiQJ/view?usp=drive_link",
   logo: {

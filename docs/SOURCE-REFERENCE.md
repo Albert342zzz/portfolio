@@ -152,5 +152,5 @@ Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu ke
 3. **Tanggal lahir dipublikasikan** ("14 September 2000" di Personal Information). Pertimbangkan dari sisi privasi; menghapusnya cukup satu baris di `src/content/personal.ts`.
 4. **Link CV Google Drive** — pastikan masih bisa diakses publik. Pertimbangkan menyimpan salinan PDF di `public/` sebagai fallback.
 5. **Foto profil** — lihat catatan `me.jpg` di §2.
-6. **Domain produksi** — belum ada. Set `NEXT_PUBLIC_SITE_URL` saat deploy.
+6. ~~**Domain produksi.**~~ Dipilih Des 2026: `albertdavid.my.id`, jadi default `site.url`. Tinggal dibeli dan dihubungkan ke host.
 7. **Lisensi ikon layanan.** Tiga PNG di `public/images/services/` (frontend, mobile, miscellaneous) asalnya tidak diketahui; gayanya mirip ikon Flaticon. Kalau memang dari Flaticon dengan lisensi gratis, situs wajib mencantumkan kredit (mis. "Icons by Freepik – Flaticon"). Dua SVG lainnya aset template Canvas.

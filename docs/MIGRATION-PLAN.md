@@ -39,7 +39,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
 8. **`clsx` tetap dipasang** (bukan dibuang seperti saran awal) — dipakai untuk kelas kondisional.
 9. **Content layer bertambah dua modul** di luar §3: `copy.ts` (seluruh prosa halaman, supaya situs lama tidak perlu dibuka) dan `clients.ts` (logo klien).
 10. **Path aset berbeda dari §2** — lihat tabel aset di `docs/SOURCE-REFERENCE.md`. `logo-me.png` (duplikat wordmark) dan 3 PNG ikon service tidak dibawa. `src/app/icon.png` 250×250 (sumbernya memang 250 px, bukan 512).
-11. **`site.url`** dibaca dari env `NEXT_PUBLIC_SITE_URL` dengan fallback `http://localhost:3000`. Set saat deploy.
+11. **`site.url`** dibaca dari env `NEXT_PUBLIC_SITE_URL` dengan fallback `https://albertdavid.my.id` (domain produksi, dipilih pemilik Des 2026). Env hanya perlu diisi untuk menimpanya, mis. di host preview.
 12. Helper global `PageProps<"/route">` dan `LayoutProps<"/route">` di-generate otomatis — pakai itu untuk tipe `params`.
 13. **Aksen di §1 gagal WCAG AA** (`oklch(0.62 0.2 32)` = 4.0:1 di putih) dan `accent-soft` di luar gamut sRGB. Fase 3 menggantinya: `accent` `oklch(0.56 0.19 32)` (5.1:1), `accent-strong` `oklch(0.5 0.17 32)` untuk hover, `accent-soft` `oklch(0.96 0.02 32)`. Angka kontras tercatat di komentar `@theme`. Palet default Tailwind dimatikan (`--color-*: initial`) — hanya token proyek yang ada sebagai utility.
 14. **Keyframes `word-cycle` dan CSS `Reveal` dipindah ke Fase 5**, bersama komponen yang memakainya, supaya Fase 3 tidak membawa CSS yatim.

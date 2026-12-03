@@ -57,7 +57,7 @@ All text and image references live in `src/content/` — never in JSX.
 
 ## Deploying
 
-Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example `https://example.com`) so canonical URLs, Open Graph images, JSON-LD and the sitemap point at the right host.
+The production origin `https://albertdavid.my.id` is the default in `src/content/site.ts`; canonical URLs, Open Graph images, JSON-LD and the sitemap use it. Set `NEXT_PUBLIC_SITE_URL` only to override it, for example on a preview host.
 
 - **Vercel or any Node host:** `npm run build`.
 - **GitHub Pages or another static host:** `npm run build:static` and publish `out/`. For a project page served under a sub-path (`username.github.io/repo-name`), uncomment `basePath` in `next.config.ts`.
