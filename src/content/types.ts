@@ -114,6 +114,13 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface ProcessStep {
+  title: string;
+  description: string;
+  /** Decorative: the step title already says what it is. */
+  icon: ImageAsset;
+}
+
 export interface Certification {
   title: string;
   /**

@@ -135,7 +135,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
       - Raya: tiga layar HP di latar biru muda.
       - Raja Ampat: layar login di latar hijau muda.
     - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP (718×1540 setelah status bar dipotong) tidak lagi setinggi aslinya, sedangkan slide landscape praktis tidak berubah.
-    - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat.
+    - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat. (Kartu project itu kemudian diganti di item 54.)
 52. **Teks template diganti, kursor tangan, sertifikasi, CV PDF** (permintaan pemilik, Des 2026).
     - **Teks:** paragraf Works, Services, dan Clients ditulis ulang dengan gaya santai seperti hero; "our clients / Your success is our success" dihapus. Stats jadi "companies I've worked with"; `completedOn` Bank Raya jadi "Ongoing, updated regularly".
     - **Kursor:** preflight Tailwind v4 memberi `<button>` kursor panah. Aturan di `@layer base` memberi kursor tangan ke `button`, `[role=button]`, `summary`, dan `label[for]` yang tidak disabled; foto galeri pun memakai tangan, bukan `zoom-in`.
@@ -148,6 +148,11 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Works:** `CollectionPage` dengan `ItemList` project sesuai urutan halaman, plus breadcrumb.
     - **Project:** `CreativeWork` (cover, `creator` → Person, `sourceOrganization` = klien, `temporalCoverage` dari `period` dengan `..` untuk yang masih berjalan, `keywords` = stack, `sameAs` = `liveUrl`), plus breadcrumb Home › Works › project.
     - Semua URL absolut memakai `site.url`, yang defaultnya `https://albertdavid.my.id`. Setelah online, cek dengan Rich Results Test Google.
+54. **"What I Do" jadi alur kerja empat langkah** (pilihan pemilik, Des 2026). Kartu project di section ini mengulang project yang sudah ada di home dan Works, jadi diganti empat langkah: Understand, Build, Connect, Test & ship.
+    - **Konten:** `src/content/process.ts` (tipe `ProcessStep`); paragraf `aboutCopy.whatIDo.body` ditulis ulang untuk memperkenalkannya.
+    - **Ikon:** digambar sendiri di `public/images/process/`, dengan gaya ikon Skills.
+    - **Tata letak:** `<ol>` berisi `TintCard`, empat sejajar mulai `xl`, 2×2 di tablet, bertumpuk di HP. Nomor langkah besar dan pudar bersifat dekoratif (`aria-hidden`), karena urutan sudah disampaikan oleh `<ol>`.
+    - `sections/WhatIDo` tidak lagi memakai `ProjectGrid` atau `featuredProjects`.
 
 ---
 

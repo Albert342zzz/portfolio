@@ -133,7 +133,7 @@ export const aboutCopy = {
   },
   whatIDo: {
     heading: ["What I Do ", { em: "&" }, " How I Do"] satisfies RichText,
-    body: "I build web and mobile apps that are easy to use and hold up once they're live. I start by making sure I really get what you need, then turn the designs into screens, connect them to the APIs, and keep testing and fixing with QA until it's solid.",
+    body: "Most of what I build goes through the same four steps, whether it's a banking feature or a company website.",
   },
   forThem: {
     heading: ["I Do It for ", { em: "Them" }] satisfies RichText,
