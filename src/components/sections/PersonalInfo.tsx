@@ -5,15 +5,18 @@ import { Container } from "@/components/ui/Container";
 import { aboutCopy, uiCopy } from "@/content/copy";
 import { personalInfo } from "@/content/personal";
 import { site } from "@/content/site";
+import { cvLink } from "@/lib/cv";
 import { newTab, opensInNewTab } from "@/lib/links";
 
 /**
  * Portrait with the name printed over it, beside the personal details and the
- * CV link (a Google Drive file), as on the old site. Its 3D tilt is a small
+ * CV link, as on the old site. The CV is the newest PDF in public/cv/ when
+ * there is one (lib/cv.ts explains how to update it), else the Drive file. Its 3D tilt is a small
  * zoom here, and the photo no longer links anywhere.
  */
 export function PersonalInfo() {
   const { photo, photoLabel, personalInfo: copy, cv } = aboutCopy;
+  const cvFile = cvLink();
 
   return (
     <section
@@ -76,8 +79,10 @@ export function PersonalInfo() {
               ))}
             </dl>
             <ButtonAnchor
-              href={site.cvUrl}
-              {...newTab}
+              href={cvFile.href}
+              {...(cvFile.kind === "pdf"
+                ? { download: cvFile.fileName }
+                : newTab)}
               size="lg"
               aria-describedby="cv-hint"
               className="mt-10"
@@ -85,9 +90,11 @@ export function PersonalInfo() {
               <Download aria-hidden />
               {cv.label}
             </ButtonAnchor>
-            {/* Visible and announced: the link opens Google Drive in a new tab. */}
+            {/* Visible and announced: what the link does (download or new tab). */}
             <p id="cv-hint" className="mt-3 text-sm text-ink-muted">
-              {cv.hint}
+              {cvFile.kind === "pdf"
+                ? `${cv.pdfHint}, ${cvFile.sizeKb} KB`
+                : cv.hint}
             </p>
           </div>
         </div>

@@ -114,7 +114,13 @@ export const aboutCopy = {
   /** Printed over the photo, above the name. */
   photoLabel: "Me:",
   personalInfo: { heading: "Personal Information" },
-  cv: { label: "Download CV", hint: "Opens Google Drive in a new tab" },
+  cv: {
+    label: "Download CV",
+    /** Under the button when the CV is the Google Drive link (lib/cv.ts). */
+    hint: "Opens Google Drive in a new tab",
+    /** Under the button when it downloads the PDF from this site; then the size. */
+    pdfHint: "PDF",
+  },
   certifications: {
     heading: "Certifications",
     /** Link text on each card; the card title names the certificate. */
