@@ -22,7 +22,7 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const fullTitle = title
     ? `${title} · ${site.name}`
-    : `${site.name} · ${site.role}`;
+    : `${site.name} · ${site.headline}`;
 
   return {
     // Leave the key out entirely without a title: `title: undefined` would

@@ -3,6 +3,7 @@ import type { SiteConfig } from "./types";
 export const site: SiteConfig = {
   name: "Albert David",
   role: "Software Engineer",
+  headline: "Software Engineer (Flutter & Next.js) · Jakarta",
   description:
     "Albert David is a software engineer based in Jakarta, Indonesia, building web and mobile apps with Flutter, Next.js, React, Spring Boot and Laravel.",
   location: "Jakarta, Indonesia",

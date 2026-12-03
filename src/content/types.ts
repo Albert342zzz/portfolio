@@ -36,6 +36,11 @@ export interface SocialLink {
 export interface SiteConfig {
   name: string;
   role: string;
+  /**
+   * Home page <title> after the name: the role plus the keywords recruiters
+   * search for. Keep the whole title near 60 characters so Google shows it all.
+   */
+  headline: string;
   /** Default meta description. */
   description: string;
   location: string;

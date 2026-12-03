@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
-// No title: the home page uses the root layout's default ("Albert David · Software Engineer").
+// No title: the home page uses the root layout's default (name · site.headline).
 export const metadata = pageMetadata({
   description: site.description,
   path: "/",

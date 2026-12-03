@@ -141,6 +141,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Kursor:** preflight Tailwind v4 memberi `<button>` kursor panah. Aturan di `@layer base` memberi kursor tangan ke `button`, `[role=button]`, `summary`, dan `label[for]` yang tidak disabled; foto galeri pun memakai tangan, bukan `zoom-in`.
     - **Sertifikasi:** section `Certifications` di About, setelah Personal Information. Data ada di `src/content/certifications.ts` (link dari CV); tiap kartu satu link yang terbuka di tab baru. Tiap sertifikat punya ikon berwarna yang digambar sendiri di `public/images/certifications/`, dengan gaya ikon Skills.
     - **CV:** `src/lib/cv.ts` memilih PDF terbaru di `public/cv/` (urut nama, jadi tanggal `YYYY-MM` ditaruh di nama file) dan mengunduhnya sebagai `Albert-David-CV.pdf`. Kalau folder itu kosong, tombol kembali ke link Google Drive `site.cvUrl`. Memperbarui CV cukup dengan mengganti file, tanpa mengubah kode; nama baru tiap versi juga mencegah cache lama.
+    - **Judul home:** `site.headline` ("Software Engineer (Flutter & Next.js) · Jakarta") menggantikan `site.role` di judul default dan judul share home, supaya memuat kata kunci yang dicari recruiter; panjang total 62 karakter.
 
 ---
 
