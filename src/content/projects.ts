@@ -67,7 +67,7 @@ const allProjects: Project[] = [
     stack: ["Flutter", "Dart", "Next.js", "React", "REST API"],
     client: "PT Bank Raya Indonesia Tbk",
     createdBy: "Albert David",
-    completedOn: "2024 *Still being updated regularly.",
+    completedOn: "Ongoing, updated regularly",
     liveUrl:
       "https://play.google.com/store/apps/details?id=id.co.bankraya.apps",
   },

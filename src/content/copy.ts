@@ -43,7 +43,7 @@ export const homeCopy = {
     eyebrow: "Hi, I'm Albert. I'm Experienced as a",
     /** Shown one at a time, in turn, as on the old site (ui/WordCycle). */
     rotatingWords: ["Software", "Engineer"],
-    body: "For the past four years I've been building web and mobile apps, mostly with Flutter and Next.js, for banking, insurance and local government. I like screens that are easy to use, and I work closely with backend and QA so features actually ship and keep working.",
+    body: "I build web and mobile apps that feel simple to use, from the interface down to the APIs behind it. Over the past four years I've shipped products for banking, insurance and local government, working side by side with design, backend and QA teams.",
     primaryCta: { label: "View my Works", href: "/works" },
     secondaryCta: { label: "Contact Me", href: "/#contact" },
   },
@@ -52,7 +52,7 @@ export const homeCopy = {
       "Software Engineer since 2021. ",
       { em: "Based in Jakarta." },
     ] satisfies RichText,
-    body: "I studied Informatics at Atma Jaya Yogyakarta University on a scholarship backed by an insurance company and graduated in 2022. Right now I'm at Bank Raya, building savings features like Saku Bisnis and Uang Saku for the Raya app. I'm proactive, I care about the small details, I pick up new things fast, and I'm just as happy working solo as in a team.",
+    body: "I studied Informatics at Atma Jaya Yogyakarta University on a scholarship and graduated in 2022. Since then I've been building web and mobile apps, and what I enjoy most is turning a design into something people actually use, then making sure it holds up once it's live. I'm proactive, I care about the small details, I pick up new things fast, and I'm just as happy working solo as in a team.",
   },
   /** Text over the old parallax band (home and about). */
   showcaseTags: ["#developer", "#programmer"],
@@ -65,16 +65,16 @@ export const homeCopy = {
   },
   works: {
     heading: "Latest Creative Works, and Selected Projects",
-    body: "Explore my most recent and impactful projects where creativity meets functionality. From cutting-edge web applications to seamless mobile experiences, each project showcases my commitment to innovation and excellence in digital solutions.",
+    body: "A mix of what I've built at work and on the side: banking and insurance apps, a regional tax system and a company website. Open any of them to see the screens and the part I played.",
     viewAll: { label: "View All Works", href: "/works" },
   },
   services: {
     heading: "The ways I can help you",
-    body: "Whether you need a robust web application or a sleek mobile solution, I can turn your ideas into reality with custom development and expert design. From initial consultation to final deployment, I provide end-to-end services that ensure your project is tailored to your specific needs and goals.",
+    body: "Need a web app, a mobile app, or a website that's easy to keep up to date? I can help from the first chat about what you need to the day it goes live, and I'm still around when something needs fixing.",
   },
   clients: {
     heading: "I value our relationships",
-    body: "I prioritize building strong, long-lasting relationships with our clients, ensuring open communication, trust, and collaboration. Your success is our success, and I am committed to supporting you every step of the way.",
+    body: "I like working with people for the long run. I keep you in the loop, I'm upfront when something's off, and I'm easy to reach when you need a hand.",
   },
 } as const;
 

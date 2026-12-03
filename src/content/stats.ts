@@ -7,6 +7,6 @@ import type { Stat } from "./types";
 // site, written out rather than CSS-lowercased so "I" keeps its capital.
 export const stats: Stat[] = [
   { value: 4, suffix: "+", label: "years of experience" },
-  { value: 4, label: "companies I work with" },
+  { value: 4, label: "companies I've worked with" },
   { value: 2, label: "platforms: web & mobile" },
 ];

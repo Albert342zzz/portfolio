@@ -136,6 +136,8 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
       - Raja Ampat: layar login di latar hijau muda.
     - **Galeri:** slide galeri sekarang dibatasi setinggi 75svh. Screenshot HP (718×1540 setelah status bar dipotong) tidak lagi setinggi aslinya, sedangkan slide landscape praktis tidak berubah.
     - **Efek samping:** karena kedua project kini punya cover, "What I Do" di About (dua project unggulan terbaru yang punya cover) sekarang menampilkan Bank Raya dan Raja Ampat.
+52. **Teks template diganti** (permintaan pemilik, Des 2026).
+    - **Teks:** paragraf Works, Services, dan Clients ditulis ulang dengan gaya santai seperti hero; "our clients / Your success is our success" dihapus. Stats jadi "companies I've worked with"; `completedOn` Bank Raya jadi "Ongoing, updated regularly".
 
 ---
 
