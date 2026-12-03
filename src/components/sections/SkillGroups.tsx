@@ -8,22 +8,24 @@ import { aboutCopy } from "@/content/copy";
 import { skillGroups } from "@/content/skills";
 
 /*
- * Bento spans on the 6-column lg grid, by card position: 3+3, 2+2+2, 3+3 for
- * the CV's seven groups. A group beyond those gets a third of a row.
+ * Spans on the 12-column xl grid, by card position: three cards on the first
+ * row (AI, languages, frontend), four on the second (backend, database,
+ * architecture, tools). Below xl the four would be too narrow for "Microsoft
+ * SQL Server", so cards stay two to a row. A group beyond those gets a third.
  */
 const spans = [
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-3",
-  "lg:col-span-3",
+  "xl:col-span-4",
+  "xl:col-span-4",
+  "xl:col-span-4",
+  "xl:col-span-3",
+  "xl:col-span-3",
+  "xl:col-span-3",
+  "xl:col-span-3",
 ];
 
 /**
- * Skills from the CV as a bento of pastel cards, one per group, in the CV's
- * order, the best-known skill first. Each card leads with a coloured icon, as
+ * Skills from the CV as a bento of pastel cards, one per group, in the
+ * owner's chosen order, the best-known skill first in each. Each card leads with a coloured icon, as
  * the service cards do. All tags look alike (the owner chose not to single out
  * the top one); the order and the note under the heading say it.
  *
@@ -44,20 +46,20 @@ export function SkillGroups() {
             {skills.heading}
           </h2>
           <p className="mt-3 text-center text-ink-muted">{skills.note}</p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-12">
             {skillGroups.map((group, gi) => (
               <li
                 key={group.label}
                 className={clsx(
-                  spans[gi] ?? "lg:col-span-2",
+                  spans[gi] ?? "xl:col-span-4",
                   // An odd last card fills the two-column row on tablets.
                   gi === skillGroups.length - 1 &&
                     skillGroups.length % 2 === 1 &&
                     "sm:col-span-2",
                 )}
               >
-                <Reveal delay={(gi % 3) * 100} className="h-full">
-                  <TintCard index={gi} className="group h-full">
+                <Reveal delay={(gi < 3 ? gi : gi - 3) * 100} className="h-full">
+                  <TintCard index={gi} className="group h-full xl:p-7">
                     {/* alt="": the title right below names the group. */}
                     <Image
                       src={group.icon.src}
@@ -76,7 +78,7 @@ export function SkillGroups() {
                             animationDelay: `calc(var(--reveal-delay, 0ms) + ${200 + i * 70}ms)`,
                           }}
                         >
-                          <span className="inline-flex rounded-full bg-surface px-3.5 py-1.5 font-medium text-ink shadow-sm transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                          <span className="inline-flex rounded-full bg-surface px-3.5 py-1.5 font-medium whitespace-nowrap text-ink shadow-sm transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md">
                             {item}
                           </span>
                         </li>

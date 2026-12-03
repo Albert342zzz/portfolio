@@ -1,7 +1,8 @@
 import type { ImageAsset, SkillGroup } from "./types";
 
-// The owner's CV, in its order: groups as listed, and inside each group the
-// skill they know best first. PostgreSQL and Grok are the owner's own additions
+// Groups in the owner's chosen order (Dec 2026): AI, languages and frontend on
+// the first row, then backend, database, architecture and tools. Inside each
+// group the skill they know best comes first, as in their CV. PostgreSQL and Grok are the owner's own additions
 // to the CV list, so they go last in their groups. No percentages: an owner
 // decision since the migration.
 //
@@ -16,6 +17,11 @@ const icon = (file: string, alt: string): ImageAsset => ({
 });
 
 export const skillGroups: SkillGroup[] = [
+  {
+    label: "AI",
+    icon: icon("ai.svg", "Chat bubble with sparkles"),
+    items: ["Claude Code", "Claude", "ChatGPT", "Gemini", "Grok"],
+  },
   {
     label: "Programming Languages",
     icon: icon("languages.svg", "Code window with angle brackets"),
@@ -54,10 +60,5 @@ export const skillGroups: SkillGroup[] = [
     label: "Tools",
     icon: icon("tools.svg", "Toolbox"),
     items: ["Git", "GitHub", "GitLab", "Postman"],
-  },
-  {
-    label: "AI",
-    icon: icon("ai.svg", "Chat bubble with sparkles"),
-    items: ["Claude Code", "Claude", "ChatGPT", "Gemini", "Grok"],
   },
 ];
