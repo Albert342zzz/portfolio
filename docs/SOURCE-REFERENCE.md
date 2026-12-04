@@ -33,16 +33,16 @@ Nomor baris mengacu ke file Blade lama, untuk berjaga-jaga kalau perlu dicek ula
 
 ### About (`about.blade.php`)
 
-| Baris   | Section lama                                           | Komponen baru                            | Konten                                                                    |
-| ------- | ------------------------------------------------------ | ---------------------------------------- | ------------------------------------------------------------------------- |
-| 52–70   | Pernyataan besar dengan 14 frasa gradient-text         | `sections/AboutIntro`                    | `aboutCopy.statement` (RichText)                                          |
-| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David" | `sections/PersonalInfo` (tanpa lightbox) | `aboutCopy.photo` — tilt jadi zoom kecil                                  |
-| 87–99   | "Personal Information" (7 item) + tombol Download CV   | `sections/PersonalInfo`                  | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv`    |
-| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px   | `sections/SkillGroups`                   | `aboutCopy.skills`, `skillGroups`                                         |
-| 226–238 | Band parallax (sama dengan home)                       | `sections/ShowcaseBand` (pakai ulang)    | `homeCopy.showcaseTags` + `showcaseRows`                                  |
-| 240–264 | 3 counter (sama dengan home)                           | `sections/StatsRow` (pakai ulang)        | `stats`                                                                   |
-| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar       | `sections/WhatIDo`                       | `aboutCopy.whatIDo` + `processSteps` — 2 foto stok diganti alur 4 langkah |
-| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien       | `sections/ForThem` + `ClientLogoList`    | `aboutCopy.forThem`, `clients`                                            |
+| Baris   | Section lama                                                                | Komponen baru                            | Konten                                                                    |
+| ------- | --------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| 52–70   | Pernyataan besar dengan 14 frasa gradient-text                              | `sections/AboutIntro`                    | `aboutCopy.statement` (RichText)                                          |
+| 76–85   | Foto + lightbox + tilt 3D + overlay "Me: Albert David"                      | `sections/PersonalInfo` (tanpa lightbox) | `aboutCopy.photo` — tilt jadi zoom kecil                                  |
+| 87–99   | "Personal Information" (7 item, isinya diubah pemilik) + tombol Download CV | `sections/PersonalInfo`                  | `aboutCopy.personalInfo`, `personalInfo`, `site.cvUrl`, `aboutCopy.cv`    |
+| 101–222 | "Skills": 8 bar persen dalam kontainer scroll 470 px                        | `sections/SkillGroups`                   | `aboutCopy.skills`, `skillGroups`                                         |
+| 226–238 | Band parallax (sama dengan home)                                            | `sections/ShowcaseBand` (pakai ulang)    | `homeCopy.showcaseTags` + `showcaseRows`                                  |
+| 240–264 | 3 counter (sama dengan home)                                                | `sections/StatsRow` (pakai ulang)        | `stats`                                                                   |
+| 268–284 | "What I Do **&** How I Do" + paragraf + 2 gambar                            | `sections/WhatIDo`                       | `aboutCopy.whatIDo` + `processSteps` — 2 foto stok diganti alur 4 langkah |
+| 286–302 | "I Do It for **Them**" + paragraf + 2 logo klien                            | `sections/ForThem` + `ClientLogoList`    | `aboutCopy.forThem`, `clients`                                            |
 
 ### Works (`works.blade.php`)
 
@@ -149,7 +149,7 @@ Konten ini disalin apa adanya, tapi kemungkinan sudah tidak akurat atau perlu ke
 
 1. ~~**Statistik basi.**~~ Selesai Des 2026: diganti pemilik dari CV (lihat §4).
 2. ~~**Project dari CV masih placeholder.**~~ Selesai Des 2026: `bank-raya` dan `raja-ampat` sudah punya cover, screenshot, logo klien, dan link. Panel "Screenshots coming soon" tetap ada untuk project baru yang belum punya gambar. Data pribadi di screenshot sudah dimosaik atas permintaan pemilik: nama dan saldo di Raya (termasuk nama di banner VISA), nama admin dan nama wajib/objek pajak di Raja Ampat. Cover Raya disusun ulang dari versi yang sudah dimosaik. Status bar HP (jam, ikon notifikasi) dipotong 60 px dari atas, jadi screenshot Raya berukuran 718×1540. Nama "Raja Ampat Regional Tax Agency" adalah terjemahan sementara.
-3. **Tanggal lahir dipublikasikan** ("14 September 2000" di Personal Information). Pertimbangkan dari sisi privasi; menghapusnya cukup satu baris di `src/content/personal.ts`.
+3. ~~**Tanggal lahir dipublikasikan.**~~ Selesai Des 2026: dihapus pemilik dari Personal Information (lihat MIGRATION-PLAN item 58).
 4. ~~**Link CV Google Drive.**~~ Selesai Des 2026: CV kini PDF di `public/cv/` (`lib/cv.ts`); link Drive `site.cvUrl` hanya dipakai kalau folder itu kosong.
 5. **Foto profil** — lihat catatan `me.jpg` di §2.
 6. ~~**Domain produksi.**~~ Dipilih Des 2026: `albertdavid.my.id`, jadi default `site.url`. Tinggal dibeli dan dihubungkan ke host.

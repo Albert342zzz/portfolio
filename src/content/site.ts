@@ -12,11 +12,8 @@ export const site: SiteConfig = {
   alumniOf: "Atma Jaya Yogyakarta University",
   since: 2021,
   email: "albertdavidmulyadi@gmail.com",
-  phone: {
-    display: "0851-5692-4502",
-    international: "+62-851-5692-4502",
-    e164: "6285156924502",
-  },
+  // Only builds the wa.me link; the number itself is shown nowhere (owner's wish).
+  phone: { e164: "6285156924502" },
   // Production origin for metadataBase, canonical URLs, OG images and the
   // sitemap. NEXT_PUBLIC_SITE_URL overrides it (e.g. for a preview host).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://albertdavid.my.id",

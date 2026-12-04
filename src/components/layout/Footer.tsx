@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { LinkedInIcon, socialIcons } from "@/components/icons";
 import { Container } from "@/components/ui/Container";
 import { layoutCopy, uiCopy } from "@/content/copy";
@@ -11,9 +11,10 @@ const linkClass = "transition-colors hover:text-surface";
 
 /**
  * Site footer and the `/#contact` target, after the old dark copyright bar:
- * copyright left; social icons and an email · phone · LinkedIn line right. The
- * small nav under the copyright is new: it is the mobile fallback when JS (and
- * so the menu dialog) is unavailable. Focus rings switch to white here, since
+ * copyright left; social icons and an email · LinkedIn line right. The phone
+ * number is left out on the owner's wish; WhatsApp is among the social icons.
+ * The small nav under the copyright is new: it is the mobile fallback when JS
+ * (and so the menu dialog) is unavailable. Focus rings switch to white here, since
  * the accent ring is too dark on this background.
  */
 export function Footer() {
@@ -88,16 +89,6 @@ export function Footer() {
                 {emailUser}
                 <wbr />@{emailDomain}
               </span>
-            </a>
-            <span aria-hidden className="hidden lg:inline">
-              ·
-            </span>
-            <a
-              href={`tel:+${site.phone.e164}`}
-              className={`${linkClass} inline-flex items-center gap-1.5`}
-            >
-              <Phone aria-hidden className="size-4 shrink-0" />
-              {site.phone.international}
             </a>
             {linkedIn && (
               <>

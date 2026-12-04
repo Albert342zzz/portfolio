@@ -53,7 +53,8 @@ export interface SiteConfig {
   /** Year the career started; the old copy says "Since 2021". */
   since: number;
   email: string;
-  phone: { display: string; international: string; e164: string };
+  /** For the WhatsApp link only (digits, no +); never displayed. */
+  phone: { e164: string };
   /** Canonical origin, used by metadataBase, sitemap and robots. */
   url: string;
   cvUrl: string;

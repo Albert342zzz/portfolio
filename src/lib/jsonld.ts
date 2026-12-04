@@ -41,7 +41,7 @@ function person() {
     url: absolute("/"),
     image: absolute(aboutCopy.photo.src),
     email: `mailto:${site.email}`,
-    telephone: `+${site.phone.e164}`,
+    // No telephone: the owner keeps the number off the pages (WhatsApp link only).
     address: {
       "@type": "PostalAddress",
       addressLocality: site.address.locality,

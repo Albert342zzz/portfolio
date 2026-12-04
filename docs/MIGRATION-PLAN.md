@@ -166,8 +166,11 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - Saat link home di-hover atau difokus, huruf meloncat bergantian seperti ombak (keyframes `letter-hop`) dan warna gradien horizon menyapu dari kiri ke kanan. Tiap huruf mendapat potongan warnanya sendiri lewat `color-mix`, karena `background-clip: text` tidak mengikuti huruf yang bergerak; semua ≥ 4,75:1.
     - Titik di ujung selalu berwarna oranye horizon, jadi di HP pun tidak terlihat seperti teks biasa.
     - Screen reader mendengar nama sekali (`sr-only`); huruf yang dipecah di-`aria-hidden`. Dengan reduced motion hanya warnanya yang berubah. Di menu HP wordmark tetap diam (tidak ada induk `group/brand`).
-58. **CV PDF dipasang** (keputusan pemilik, Des 2026).
+58. **CV PDF dipasang, Personal Information dirampingkan** (keputusan pemilik, Des 2026).
     - **CV:** `public/cv/albert-david-cv-2026-12.pdf` (nama diberi tanggal sesuai konvensi `lib/cv.ts`), jadi tombol About dan home kini mengunduh PDF, bukan membuka Google Drive. Isinya sudah dicek aman untuk publik: tanpa alamat rumah, tanggal lahir, atau nomor identitas.
+    - **Personal Information:** tanggal lahir dan universitas dihapus (universitas tetap disebut di intro dan `alumniOf`); nomor HP diganti link "Chat on WhatsApp"; lokasi jadi "Jakarta, Indonesia"; ditambah Availability ("Open to remote & relocation") dan Languages (`site.languages`).
+    - **Data terstruktur:** `telephone` dihapus dari Person di `lib/jsonld.ts`, supaya nomor HP tidak ada di markup halaman (yang tersisa hanya link WhatsApp).
+    - **Footer:** link telepon (`tel:`) dan nomornya dihapus; WhatsApp tetap ada di ikon sosial. `site.phone` kini hanya `e164` untuk link `wa.me`.
 
 ---
 
