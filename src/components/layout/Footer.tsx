@@ -33,7 +33,12 @@ export function Footer() {
       <h2 id="contact-heading" className="sr-only">
         {footer.heading}
       </h2>
-      <Container className="flex flex-col items-center gap-8 py-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
+      {/*
+       * Extra bottom space below xl keeps the last line clear of the fixed
+       * GoToTop button (44px, 20px/32px from the corner); from xl the page
+       * margin is wide enough that the two never meet.
+       */}
+      <Container className="flex flex-col items-center gap-8 pt-10 pb-20 text-center sm:pb-24 md:flex-row md:items-start md:justify-between md:text-left xl:pb-10">
         <div>
           <p>
             © {year} {site.name}. {footer.rights}

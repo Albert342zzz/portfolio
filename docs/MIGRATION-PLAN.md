@@ -171,6 +171,7 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Personal Information:** tanggal lahir dan universitas dihapus (universitas tetap disebut di intro dan `alumniOf`); nomor HP diganti link "Chat on WhatsApp"; lokasi jadi "Jakarta, Indonesia"; ditambah Availability ("Open to remote & relocation") dan Languages (`site.languages`).
     - **Data terstruktur:** `telephone` dihapus dari Person di `lib/jsonld.ts`, supaya nomor HP tidak ada di markup halaman (yang tersisa hanya link WhatsApp).
     - **Footer:** link telepon (`tel:`) dan nomornya dihapus; WhatsApp tetap ada di ikon sosial. `site.phone` kini hanya `e164` untuk link `wa.me`.
+    - **GoToTop:** di bawah `xl` tombol melayang itu menutupi link LinkedIn atau ikon sosial di footer saat halaman di-scroll sampai bawah (terukur di 320–1180px). Footer kini diberi `pb-20`/`sm:pb-24` sampai `xl`.
 
 ---
 
