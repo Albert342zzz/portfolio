@@ -172,6 +172,14 @@ Plan di bawah ditulis sebelum scaffold dijalankan. Poin-poin berikut **mengganti
     - **Data terstruktur:** `telephone` dihapus dari Person di `lib/jsonld.ts`, supaya nomor HP tidak ada di markup halaman (yang tersisa hanya link WhatsApp).
     - **Footer:** link telepon (`tel:`) dan nomornya dihapus; WhatsApp tetap ada di ikon sosial. `site.phone` kini hanya `e164` untuk link `wa.me`.
     - **GoToTop:** di bawah `xl` tombol melayang itu menutupi link LinkedIn atau ikon sosial di footer saat halaman di-scroll sampai bawah (terukur di 320–1180px). Footer kini diberi `pb-20`/`sm:pb-24` sampai `xl`.
+59. **Teks pembuka dibuat lebih profesional** (pilihan pemilik, Des 2026): beasiswa dan tahun lulus dianggap sudah tidak relevan.
+    - **Statement About:** "4+ years of building web and mobile apps, from the first design to the final release. I'm a Software Engineer in Jakarta who's proactive, sweats the details, and is just as good on my own as in a team."
+    - **Intro home:** kalimat pertama kini "I work across mobile and web, in-house and freelance, using today's most popular stacks." (sengaja tanpa menyebut framework); sisanya tetap.
+    - **Meta description About** ikut diganti, tanpa "Informatics graduate" (150 karakter). Pendidikan tetap tercatat di Personal Information (Degree) dan `alumniOf`.
+60. **Sentuhan AI di teks pembuka** (permintaan pemilik, Des 2026), didukung grup skill AI (Claude Code, Claude, ChatGPT, Gemini, Grok):
+    - Statement About: "…to the final release, now with AI-assisted workflows to ship faster."
+    - Intro home: "…using today's most popular stacks, with AI as part of my everyday workflow."
+    - Meta description About: "…now with AI-assisted workflows." (155 karakter).
 
 ---
 
